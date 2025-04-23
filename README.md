@@ -1,23 +1,53 @@
-# NIST Open-Source Software Repository Template
+# Meta-Framework Implementation
 
-Use of GitHub by NIST employees for government work is subject to
-the [Rules of Behavior for GitHub][gh-rob]. This is the
-recommended template for NIST employees, since it contains
-required files with approved text. For details, please consult
-the Office of Data & Informatics' [Quickstart Guide to GitHub at
-NIST][gh-odi].
+## Purpose and Maturity
+This repository provides a reference implementation of the Meta-Framework for supply chain traceability, as described in [NIST IR 8536](https://csrc.nist.gov/pubs/ir/8536/ipd). The implementation is intended to support laboratory research, prototyping, and experimentation with traceability chain construction, event recording, and data validation across trusted data repositories.
 
-Please click on the green **Use this template** button above to
-create a new repository under the [usnistgov][gh-nst]
-organization for your own open-source work. Please do not "fork"
-the repository directly, and do not create the templated
-repository under your individual account.
-
-The key files contained in this repository -- which will also
-appear in templated copies -- are listed below, with some things
-to know about each.
+> **Maturity Level:** Early-stage research artifact.<br />
+> This codebase is not production-grade software. It is intended for experimentation, community review, and to demonstrate the concepts described in the IR.
 
 ---
+
+## Repository Contents
+The repository includes:
+
+* /docs/ — Design documentation, implementation guidance, and example scenarios.
+* /specs/ — JSON schemas, data model definitions, and event structure mappings based on NIST IR 8536.
+* /code/ — Reference implementation code for traceability record generation, linkage, and validation.
+* /examples/ — Sample traceability records and metadata demonstrating end-to-end traceability chains.
+* /tests/ — Basic validation scripts and test harnesses for verifying conformance to the data model.
+
+## Installation and Technical Requirements
+
+### Operating System
+This implementation has been tested on:
+* Ubuntu 22.04 LTS
+* macOS 13+
+* Windows 11 (with WSL 2 or Docker)
+
+Cross-platform support may vary depending on how the code is deployed (e.g., local scripts vs. containerized environments).
+
+### Software Dependencies
+The reference implementation is built using:
+* Python 3.10+
+* Poetry or pip for dependency management
+* jsonschema for schema validation
+* cryptography for hash and signature support
+
+To install dependencies:
+```
+# Clone the repo
+git clone https://github.com/usnistgov/ir8536-reference-implementation.git
+cd ir8536-reference-implementation
+
+# (Option 1) Install via Poetry
+poetry install
+
+# (Option 2) Install via pip
+pip install -r requirements.txt
+```
+
+***TODO: Remove Instructions Below***
 
 ## README
 
