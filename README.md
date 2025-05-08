@@ -11,7 +11,7 @@ This repository provides a reference implementation of the Meta-Framework for su
 ## Repository Contents
 The repository includes:
 
-* /docs/ — Sphinx-based documentation (source files located under /docs/source/), including implementation guidance and rendered web content.
+* /docs/source — Sphinx-based documentation (source files located under /docs/source/), including implementation guidance and rendered web content.
 * /specs/ — JSON schemas, data model definitions, and event structure mappings based on NIST IR 8536.
 * /code/ — Reference implementation code for traceability record generation, linkage, and validation.
 * /examples/ — Sample traceability records and metadata demonstrating end-to-end traceability chains.
