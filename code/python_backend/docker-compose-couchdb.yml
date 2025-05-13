@@ -1,0 +1,15 @@
+volumes:
+  couchdb_data:
+
+services:
+  couchdb:
+    image: couchdb:latest
+    ports:
+      - "5984:5984"
+    environment:
+      - COUCHDB_USER=admin
+      - COUCHDB_PASSWORD=A25CE71E8FF8976E55
+    volumes:
+      - couchdb_data:/opt/couchdb/data
+
+
