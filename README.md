@@ -9,6 +9,9 @@ This repository provides a reference implementation of the Meta-Framework for su
 ---
 
 ## Repository Contents
+
+https://github.com/usnistgov/ir8536-internal
+
 The repository includes:
 
 * /docs/source — Sphinx-based documentation (source files located under /docs/source/), including implementation guidance and rendered web content.
