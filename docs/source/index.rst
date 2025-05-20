@@ -1,18 +1,22 @@
-Sphinx Base Template 
-=========================================
+Meta-Framework Reference Implementation Documentation
+======================================================
 
-This repository contains a starting point for creating a deployable NIST Pages site using Sphinx. It is intended for use with internal collaborators.
+This documentation supports the reference implementation (RI) of the Meta-Framework described in [NIST IR 8536](https://csrc.nist.gov/publications/detail/nistir/8536/draft), which enables traceability across independently governed manufacturing supply chain ecosystems.
 
-Contact information
- - Co-PI: Murugiah Souppaya, ITL, CSD, murugiah.souppaya@nist.gov
- - Co-PI: Alper Kerman, ITL, ACD, alper.kerman@nist.gov 
- - Task Lead: Parisa Grayeli, ITL, ACD, parisa.grayeli@nist.gov
- - Repository Maintainer: Joshua Klosterman, ITL, ACD, joshua.klosterman@nist.gov
+The RI serves as a platform for:
+- Validating traceability data models
+- Simulating cross-ecosystem linkages
+- Experimenting with identity, access control, and data validation
+
+**Maintained by**:  
+Michael Pease, CTL, SCSD, michael.pease@nist.gov
 
 .. toctree::
-   :maxdepth: 1
-   :titlesonly:
-   :glob:
-   :hidden:
+   :maxdepth: 2
+   :caption: Documentation Sections
 
-   Subfolder/index.rst
+   sections/overview
+   sections/architecture
+   sections/identity
+   sections/traceability
+   sections/deployment

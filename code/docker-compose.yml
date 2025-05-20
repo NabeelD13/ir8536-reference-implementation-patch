@@ -1,0 +1,58 @@
+services:
+
+  ecosystem_a:
+    build: ./ecosystem-a
+    container_name: ecosystem_a
+    ports:
+      - "8001:8000"
+    environment:
+      - ECOSYSTEM_NAME=Microelectronics
+      - DATA_STORE_TYPE=sqlite
+    networks:
+      - ri_net
+
+  ecosystem_b:
+    build: ./ecosystem-b
+    container_name: ecosystem_b
+    ports:
+      - "8002:8000"
+    environment:
+      - ECOSYSTEM_NAME=OperationalTech
+      - DATA_STORE_TYPE=couchdb
+    networks:
+      - ri_net
+
+  ecosystem_c:
+    build: ./ecosystem-c
+    container_name: ecosystem_c
+    ports:
+      - "8003:8000"
+    environment:
+      - ECOSYSTEM_NAME=CriticalInfra
+      - DATA_STORE_TYPE=ethereum
+    networks:
+      - ri_net
+
+  identity_provider:
+    image: jboss/keycloak:21.1.1
+    container_name: keycloak
+    ports:
+      - "8080:8080"
+    environment:
+      - KEYCLOAK_ADMIN=${KEYCLOAK_ADMIN}
+      - KEYCLOAK_ADMIN_PASSWORD=a${KEYCLOAK_ADMIN_PASSWORD}
+    command: start-dev
+    networks:
+      - ri_net
+
+  dashboard:
+    build: ./dashboard
+    container_name: dashboard
+    ports:
+      - "8501:8501"
+    networks:
+      - ri_net
+
+networks:
+  ri_net:
+    driver: bridge
