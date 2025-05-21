@@ -11,6 +11,7 @@ name = "pypi"
 fastapi = {extras = ["standard"], version = "*"}
 toml = "*"
 couchdb = "*"
+streamlit = "*"
 
 [dev-packages]
 

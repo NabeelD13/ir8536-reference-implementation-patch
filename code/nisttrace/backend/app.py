@@ -1,0 +1,84 @@
+# -*- coding: utf-8 -*-
+"""
+Ecosystem backed with json-formatted text files, basically a key-value store where the
+key is part of the file name, so it's easy to retrieve.
+
+NOTICE
+
+This software (or technical data) was produced for the U. S.
+Government under contract SB-1341-14-CQ-0010, and is subject to the
+Rights in Data-General Clause 52.227-14, Alt. IV (DEC 2007)
+
+© 2025 The MITRE Corporation.
+"""
+import argparse
+import base64
+import json
+import logging
+import re
+from collections import defaultdict
+from hashlib import sha256
+from pathlib import Path
+from typing import Optional, Dict, List, Annotated
+from urllib.parse import urljoin
+
+import couchdb
+import uvicorn
+from fastapi import FastAPI, Response, Request, HTTPException, Query, APIRouter
+from starlette.responses import RedirectResponse
+
+from nisttrace.data_models import TraceabilityLink, TraceabilityRecord, EventTypeMapping, \
+    RecordLocationPair
+
+logger = logging.getLogger(__name__)
+
+__author__ = "Robert Harder, PhD"
+__email__ = "rharder@mitre.org"
+
+
+class BackendRouter(APIRouter):
+    def __init__(self, ):
+        """ """
+        super().__init__()
+        self.app: Optional[couchdb.Server] = None
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--host", type=str, default="127.0.0.1", help="Host address")
+    parser.add_argument("-p", "--port", type=int, default=8000, help="Port number")
+    # parser.add_argument("--reload", action="store_true", help="Enable auto-reload")
+    parser.add_argument("-n", "--name", default="Unnamed", type=str, help="Name of this ecosystem")
+    parser.add_argument("--dir", type=str, help="Data directory")
+    parser.add_argument("--couchdb", action="store_true", help="Use CouchDB")
+    args = parser.parse_args()
+
+    dir = args.dir or Path(f"data/text-based-port-{args.port}")
+
+    app = FastAPI(
+        title=f"{args.name} NIST Traceability Ecosystem",
+        description="""A very streamlined example of a traceability ecosystem backend.""",
+        version="0.1.0",
+    )
+
+    # Run CouchDB version
+    if args.couchdb:
+        from nisttrace.backend.router_couchdb_based import router as couchdb_router
+
+        couchdb_router.app = app
+        couchdb_router.configure()
+        app.include_router(couchdb_router)
+
+    # Run Text-file version
+    else:
+        from nisttrace.backend.router_text_based import router as text_router
+
+        text_router.app = app
+        text_router.configure(data_dir=dir)
+        app.include_router(text_router)
+
+    print(f"Starting {app.title}")
+    uvicorn.run(app, host=args.host, port=args.port)  # , reload=args.reload)
+
+
+if __name__ == "__main__":
+    main()

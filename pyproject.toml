@@ -1,0 +1,37 @@
+[project]
+name = "nisttrace"
+version = "1.0.1"
+description = "NIST Traceability"
+keywords = ["nist", "traceability"]
+authors = [
+    { name = "Robert Harder", email = "rharder@mitre.org" },
+]
+readme = "README.md"
+requires-python = ">=3.12"
+classifiers = [
+    "Programming Language :: Python :: 3",
+]
+dynamic = ["dependencies"]
+
+[project.urls]
+"Homepage" = "https://github.com/usnistgov/ir8536-internal"
+
+[project.scripts]
+neco = "nist.backend.backend:app"
+
+[build-system]
+requires = [
+    "setuptools>=64.0",
+    "wheel",
+    "pipenv",
+    "setuptools_scm>=1.15",
+    "setuptools_scm_git_archive>=1.0",
+    "setuptools-pipfile"
+]
+build-backend = "setuptools.build_meta"
+[tool.setuptools-pipfile]
+
+[tool.setuptools.packages.find]
+where = ["code"]
+
+
