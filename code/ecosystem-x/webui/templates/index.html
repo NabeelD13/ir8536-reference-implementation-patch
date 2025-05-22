@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ecosystem X Web UI</title>
+</head>
+<body>
+    <h1>Traceability Record Scripting</h1>
+    <ul id="script-list"></ul>
+    <input type="hidden" id="script-id" />
+    <input type="text" id="script-name" placeholder="Script Name" />
+    <br/>
+    <textarea id="script-body" rows="10" cols="60" placeholder="Script body (e.g., API JSON payload)"></textarea>
+    <br/>
+    <button onclick="saveScript()">Save</button>
+    <script src="/static/js/main.js"></script>
+    <script>loadScripts();</script>
+</body>
+</html>

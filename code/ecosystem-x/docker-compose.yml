@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  ecosystem_x:
+    build: .
+    container_name: ecosystem_x
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./db:/app/db
+    networks:
+      - ri_net
+
+networks:
+  ri_net:
+    driver: bridge
