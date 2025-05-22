@@ -1,6 +1,14 @@
 # -*- coding: utf-8 -*-
 """
 Pydantic models for the data.
+
+NOTICE
+
+This software (or technical data) was produced for the U. S.
+Government under contract SB-1341-14-CQ-0010, and is subject to the
+Rights in Data-General Clause 52.227-14, Alt. IV (DEC 2007)
+
+© 2025 The MITRE Corporation.
 """
 import json
 import logging
@@ -283,11 +291,6 @@ class ErrorNote(BaseSchema):
     data: Any = Field(default=None, title="Associated data with the error")
 
 
-class FetchRecordsResponse(BaseSchema):
-    rec_loc_pairs: List[RecordLocationPair] = Field(default=[])
-    errors: Optional[List[ErrorNote]] = Field(default=[])
-
-
 EventTypeMapping: Dict[str, type[TraceabilityRecord]] = {
     "make": MakeRecord,
     "assemble": AssembleRecord,
@@ -296,8 +299,3 @@ EventTypeMapping: Dict[str, type[TraceabilityRecord]] = {
     "employ": EmployRecord,
     "default": TraceabilityRecord,
 }
-
-
-# class MakeTypeId(BaseSchema):
-#     id: str = Field(title="The unique make type id")
-#     field_names: List[str] = Field(default_factory=list, title="List of field names for this make type id")
