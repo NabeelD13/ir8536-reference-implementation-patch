@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  dashboard_config:
+    build: .
+    container_name: ri_dashboard_config
+    ports:
+      - "8501:8501"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    networks:
+      - ri_net
+
+networks:
+  ri_net:
+    driver: bridge

@@ -2,7 +2,8 @@
 
 ## Purpose and Maturity
 
-This repository provides a reference implementation of the Meta-Framework for manufacturing supply chain traceability, as described in [NIST IR 8536](https://csrc.nist.gov/publications/detail/nistir/8536/draft). The implementation supports laboratory research, prototyping, and experimentation with traceability chain construction, event recording, and data validation across independently governed and heterogeneous data repositories.
+This repository provides a reference implementation of the Meta-Framework for manufacturing supply chain traceability, as described in [NIST IR 8536](https://csrc.nist.gov/publications/detail/nistir/8536/draft). The implementation supports laboratory research, prototyping, and experimentation with traceability chain construction, event recording, and data validation across independently governed and heterogeneous data repositories. It is designed to be modular and configuration-driven, enabling easy customization of ecosystems, identity providers, and data flows.
+
 
 > **Maturity Level:** Early-stage research artifact  
 > This codebase is not production-grade software. It is intended for experimentation, community feedback, and demonstration of concepts from the Meta-Framework.
@@ -16,6 +17,7 @@ This repository includes:
 - `/docs/source/` — Sphinx-based documentation and implementation guidance.
 - `/specs/` — JSON Schemas, data model definitions, and traceability event structure mappings based on NIST IR 8536.
 - `/code/` — Core implementation code for traceability record generation, linkage, and validation.
+- `/config/` — Centralized configuration file (`ri_config.yaml`) used to define and customize ecosystems, IAM settings, and dashboard behavior.
 - `/examples/` — Sample traceability records and metadata demonstrating end-to-end chain construction.
 - `/tests/` — Validation scripts and test harnesses for verifying data model conformance.
 
@@ -101,3 +103,13 @@ If this repository includes third-party dependencies, their licensing terms will
   - **Categories**: Simulation, Tools
 
 ---
+
+## Planned Enhancements
+
+- Scenario execution and visualization tools
+- Pluggable backend integration for ecosystems (e.g., CouchDB, Ethereum, IPFS)
+- Expanded IAM management capabilities via config-driven and GUI-based tools
+- Dynamic ecosystem/service discovery in the dashboard
+
+---
+
