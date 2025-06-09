@@ -35,7 +35,7 @@ Cross-platform support may vary depending on local vs. containerized deployment.
 
 ### Software Dependencies
 
-- Python 3.10+
+- Python 3.12+
 - Poetry or pip for dependency management
 - `jsonschema` for schema validation
 - `cryptography` for hashing and digital signatures
@@ -44,7 +44,7 @@ Cross-platform support may vary depending on local vs. containerized deployment.
 
 ```bash
 # Clone the repository
-git clone https://github.com/usnistgov/ir8536-reference-implementation.git
+git clone https://github.com/usnistgov/ir8536-internal.git
 cd ir8536-reference-implementation
 
 # (Option 1) Install via Poetry
