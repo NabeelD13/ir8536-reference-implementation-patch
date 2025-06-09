@@ -19,7 +19,7 @@ from collections import defaultdict
 from hashlib import sha256
 from os import PathLike
 from pathlib import Path
-from typing import Optional, Dict, List, Annotated, Union
+from typing import Optional, Dict, List, Annotated, Union, Any
 from urllib.parse import urljoin
 
 from fastapi import Response, Request, HTTPException, Query, APIRouter
@@ -27,7 +27,7 @@ from starlette.responses import RedirectResponse
 
 from nisttrace.backend.app import BackendRouter
 from nisttrace.data_models import TraceabilityLink, TraceabilityRecord, EventTypeMapping, \
-    RecordLocationPair
+    RecordLocationPair, ShipRecord, RecordTypes
 
 logger = logging.getLogger(__name__)
 
@@ -68,7 +68,7 @@ def info(request: Request) -> Dict:
     This can help if you're firing up a lot of backends."""
     meta = load_record_count_meta()
     response = {
-        "title":router.app.title,
+        "title": router.app.title,
         "description": "A text file-backed ecosystem",
         "baseUrl": str(request.base_url),
         "recordCounts": meta,
@@ -129,10 +129,14 @@ def records_fetch_path(hash_value: str) -> Optional[TraceabilityRecord]:
 
 
 @router.post("/records/create")
-def records_create(request: Request, record: TraceabilityRecord) -> TraceabilityLink:
+def records_create(request: Request, record: RecordTypes) -> TraceabilityLink:
     """
     Creates a new TraceabilityRecord object that is posted to it and returns a
     TraceabilityLink object in response.
+
+
+    Note, the Type Hinting is important here. If we just have the super class TraceabilityRecord
+    then FastAPI ignores the subclass fields. Weird.
     """
     # Step 1: Set up permanent data and hash
     perm_json_string = record.model_dump_json(indent=2)

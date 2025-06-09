@@ -69,7 +69,7 @@ def handle_default_page():
 def show_choose_ecosystem_widget() -> Tuple[Optional[EcoMeta], Optional[ApiClient]]:
     """Lets users add ecosystems by adding the base url or port"""
     ecosystems = load_ecosystems()
-    add_eco = st.text_input("Add ecosystem base URL or port (on localhost)")
+    add_eco = st.text_input("Add an ecosystem base URL or a port number for localhost access.")
     if add_eco:
         try:
             _port = int(add_eco)
