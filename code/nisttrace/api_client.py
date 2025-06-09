@@ -13,11 +13,13 @@ Rights in Data-General Clause 52.227-14, Alt. IV (DEC 2007)
 
 © 2025 The MITRE Corporation.
 """
+import json
 import logging
 import time
 from contextlib import contextmanager
 from hashlib import sha256
 from http import HTTPStatus
+from pprint import pprint
 from typing import List, Any, Union, Optional, Dict, Generator
 from urllib.parse import urljoin
 
@@ -56,11 +58,14 @@ class ApiClient:
                 yield r
 
     @contextmanager
-    def post(self, path: str, params: dict = None, data: Any = None) -> Generator[requests.Response, None, None]:
+    def post(self, path: str,
+             params: dict = None,
+             data: Any = None) -> Generator[requests.Response, None, None]:
         """Helper for executing HTTP POST requests"""
         url = urljoin(self.baseurl, path)
 
         with requests.Session() as s:
+            print(f"POSTING {data}")
             with s.post(url, params=params, data=data) as r:
                 yield r
 
@@ -104,8 +109,8 @@ class ApiClient:
         points to the permanent resource."""
         if induce_delay_for_demo:
             time.sleep(induce_delay_for_demo)
-
         endpoint = urljoin(self.baseurl, "records/create")
+
         with self.post(path=endpoint, data=record.model_dump_json()) as r:
             if 200 <= r.status_code <= 299:
                 # Create link

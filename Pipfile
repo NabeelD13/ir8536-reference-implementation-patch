@@ -12,6 +12,8 @@ fastapi = {extras = ["standard"], version = "*"}
 toml = "*"
 couchdb = "*"
 streamlit = "*"
+datamodel-code-generator = "*"
+streamlit-agraph = "*"
 
 [dev-packages]
 

@@ -272,6 +272,8 @@ class EmployRecord(TraceabilityRecord):
 
 T = TypeVar("T")
 
+RecordTypes = Union[TraceabilityRecord, MakeRecord, AssembleRecord, ShipRecord, ReceiveRecord, EmployRecord]
+
 
 class RecordLocationPair(BaseSchema, Generic[T]):
     """This construct is used to gather both a TraceabilityObject and a TraceabilityLink
