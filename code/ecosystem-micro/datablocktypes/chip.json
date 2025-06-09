@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/product.schema.json",
+  "title": "chip",
+  "description": "A chip that has been fabricated",
+  "type": "object",
+  "properties": {
+    "architecture": {
+      "description": "The chip architecture, eg, x64 or arm",
+      "type": "string"
+    },
+    "speed": {
+      "description": "The speed of the chip, in some units",
+      "type": "number"
+    },
+    "speedUnits": {
+      "description": "The units used to describe the speed, eg, Ghz",
+      "type": "string"
+    }
+  }
+}
