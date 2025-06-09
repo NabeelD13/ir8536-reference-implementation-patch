@@ -24,6 +24,7 @@ from urllib.parse import urljoin
 
 import couchdb
 import uvicorn
+import yaml
 from fastapi import FastAPI, Response, Request, HTTPException, Query, APIRouter
 from starlette.responses import RedirectResponse
 
@@ -42,21 +43,28 @@ class BackendRouter(APIRouter):
         super().__init__()
         self.app: Optional[couchdb.Server] = None
 
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--host", type=str, default="127.0.0.1", help="Host address")
     parser.add_argument("-p", "--port", type=int, default=8000, help="Port number")
     # parser.add_argument("--reload", action="store_true", help="Enable auto-reload")
     parser.add_argument("-n", "--name", default="Unnamed", type=str, help="Name of this ecosystem")
-    parser.add_argument("--dir", type=str, help="Data directory")
     parser.add_argument("--couchdb", action="store_true", help="Use CouchDB")
+    parser.add_argument("-e", "--eco-dir", type=str, help="Ecosystem configuration directory")
     args = parser.parse_args()
 
-    dir = args.dir or Path(f"data/text-based-port-{args.port}")
+    # Need to get a few parameters from the config file
+    config_dir: Path = Path(args.eco_dir) if args.eco_dir else Path()
+    config_file = config_dir / "ecoconfig.yml"
+    with open(config_file, "r") as f:
+        config_data = yaml.safe_load(f)
 
+    app_title = config_data.get("name")
+    app_descr = config_data.get("description")
     app = FastAPI(
-        title=f"{args.name} NIST Traceability Ecosystem",
-        description="""A very streamlined example of a traceability ecosystem backend.""",
+        title=app_title,
+        description=app_descr,
         version="0.1.0",
     )
 
@@ -65,7 +73,7 @@ def main():
         from nisttrace.backend.router_couchdb_based import router as couchdb_router
 
         couchdb_router.app = app
-        couchdb_router.configure()
+        couchdb_router.configure(config_dir=config_dir)
         app.include_router(couchdb_router)
 
     # Run Text-file version
@@ -73,10 +81,10 @@ def main():
         from nisttrace.backend.router_text_based import router as text_router
 
         text_router.app = app
-        text_router.configure(data_dir=dir)
+        text_router.configure(config_dir=config_dir)
         app.include_router(text_router)
 
-    print(f"Starting {app.title}")
+    print(f"Starting {app_title}")
     uvicorn.run(app, host=args.host, port=args.port)  # , reload=args.reload)
 
 

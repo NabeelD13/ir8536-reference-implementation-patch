@@ -22,6 +22,7 @@ from pathlib import Path
 from typing import Optional, Dict, List, Annotated, Union, Any
 from urllib.parse import urljoin
 
+import yaml
 from fastapi import Response, Request, HTTPException, Query, APIRouter
 from starlette.responses import RedirectResponse
 
@@ -38,15 +39,27 @@ __email__ = "rharder@mitre.org"
 class TextRouter(BackendRouter):
     def __init__(self, ):
         super().__init__()
-        self.data_dir: Path = Path()
+        self.config_dir: Path = Path()
+        self.config_data: Dict = {}
 
-    def configure(self, data_dir: Union[str, bytes, PathLike] = None) -> "TextRouter":
-        data_dir = Path(data_dir) if data_dir is not None else Path()
+    def configure(self, config_dir: Path) -> "TextRouter":
+        self.config_dir: Path = Path(config_dir) if config_dir is not None else Path()
+        config_file = self.config_dir / "ecoconfig.yml"
+        with open(config_file, "r") as f:
+            self.config_data = yaml.safe_load(f)
+        logger.info(f"Using data directory: {self.data_dir}")
+
+    @property
+    def data_dir(self) -> Path:
+        data_dir_val = self.config_data.get("dataDir")
+        data_dir = Path(data_dir_val) if data_dir_val is not None else Path()
+        if not data_dir.is_absolute():
+            data_dir = self.config_dir / data_dir
         if data_dir.exists() and not data_dir.is_dir():
             raise RuntimeWarning(f"The data directory {data_dir} exists but is not a directory.")
         elif not data_dir.exists():
             data_dir.mkdir(parents=True, exist_ok=True)
-        self.data_dir = data_dir
+        return data_dir
 
 
 router = TextRouter()
@@ -68,11 +81,12 @@ def info(request: Request) -> Dict:
     This can help if you're firing up a lot of backends."""
     meta = load_record_count_meta()
     response = {
-        "title": router.app.title,
-        "description": "A text file-backed ecosystem",
+        "title": router.config_data.get("name"),
+        "description": router.config_data.get("description"),
         "baseUrl": str(request.base_url),
         "recordCounts": meta,
     }
+
 
     return response
 
