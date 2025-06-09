@@ -1,17 +1,23 @@
-from flask import Flask, request, jsonify
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+from typing import Dict
 
-app = Flask(__name__)
+app = FastAPI(title="Ecosystem-X Traceability API")
 
-@app.route('/records', methods=['POST'])
-def create_record():
-    data = request.json
-    # Placeholder logic to accept and return the data
-    return jsonify({"status": "record received", "data": data}), 201
+# In-memory store (temporary placeholder)
+record_store: Dict[str, dict] = {}
 
-@app.route('/records/<record_id>', methods=['GET'])
-def get_record(record_id):
-    # Placeholder logic to retrieve a record
-    return jsonify({"record_id": record_id, "data": "example record"}), 200
+class Record(BaseModel):
+    id: str
+    data: dict
 
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=8000)
+@app.post("/records", status_code=201)
+def create_record(record: Record):
+    record_store[record.id] = record.data
+    return {"status": "record received", "data": record.data}
+
+@app.get("/records/{record_id}")
+def get_record(record_id: str):
+    if record_id not in record_store:
+        raise HTTPException(status_code=404, detail="Record not found")
+    return {"record_id": record_id, "data": record_store[record_id]}
