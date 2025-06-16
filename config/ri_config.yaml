@@ -6,6 +6,16 @@ ecosystems:
   id: eco-x
   name: Ecosystem X
   ui_port: 5000
+- api_port: 8001
+  description: Starter ecosystem template
+  id: eco-x
+  name: Ecosystem Y
+  ui_port: 5001
+- api_port: 8002
+  description: Starter ecosystem template
+  id: eco-x
+  name: Ecosystem Z
+  ui_port: 5002
 iam:
   provider_url: http://localhost:8080
   realm: traceability-ri

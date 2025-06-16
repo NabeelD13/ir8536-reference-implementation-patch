@@ -111,5 +111,12 @@ If this repository includes third-party dependencies, their licensing terms will
 - Expanded IAM management capabilities via config-driven and GUI-based tools
 - Dynamic ecosystem/service discovery in the dashboard
 
+## How to Contribute
+
+We welcome contributions from the community, including issue reports, feature suggestions, and documentation feedback.
+
+- To propose changes or report issues, please use one of our [GitHub issue templates](https://github.com/usnistgov/ir8536-reference-implementation/issues/new/choose).
+- See [`CONTRIBUTING.md`](CONTRIBUTING.md) for contribution guidance and project collaboration norms.
+
 ---
 
