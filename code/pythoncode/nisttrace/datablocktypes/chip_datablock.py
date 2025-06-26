@@ -17,12 +17,12 @@ from typing import Optional
 
 from pydantic import Field
 
-from nisttrace.datablocktypes.datablock_base import (DataBlockSchemaBase)
+from nisttrace.pydantic_models import BaseSchema
 
 logger = logging.getLogger(__name__)
 
 
-class ChipDataBlock(DataBlockSchemaBase):
+class ChipDataBlock(BaseSchema):
     """A data block definition for typeId=chip"""
     data_block_type_id:str = "chip"
     arch: Optional[str] = Field(default=None, title="The architecture type")

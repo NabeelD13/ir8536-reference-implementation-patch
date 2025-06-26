@@ -1,3 +1,18 @@
+shipment:
+  eventTypes: [ ship, receive ]
+  properties:
+    agent:
+      description: "The shipping agent, eg, UPS, FedEx, etc"
+      type: string
+    tracking:
+      description: "The tracking identifier, format varies by agent"
+      type: string
+    destination:
+      description: "Where the shipment is going"
+      type: "#address"
+    sender:
+      description: "Where the shipment came from"
+      type: "#address"
 address:
   properties:
     recipient:
@@ -24,20 +39,4 @@ address:
     country:
       description: "Country of the address"
       type: string
-shipment:
-  eventTypes: [ ship, receive ]
-  properties:
-    agent:
-      description: "The shipping agent, eg, UPS, FedEx, etc"
-      type: string
-    tracking:
-      description: "The tracking identifier, format varies by agent"
-      type: string
-    destination:
-      description: "Where the shipment is going"
-      type: "#address"
-    sender:
-      description: "Where the shipment came from"
-      type: "#address"
-
 

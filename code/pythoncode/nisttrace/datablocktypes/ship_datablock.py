@@ -18,7 +18,6 @@ from typing import Optional
 from pydantic import Field
 
 from nisttrace.pydantic_models import BaseSchema
-from nisttrace.datablocktypes.datablock_base import DataBlockSchemaBase
 
 logger = logging.getLogger(__name__)
 
@@ -34,7 +33,7 @@ class Address(BaseSchema):
     country: Optional[str] = Field(default=None, title="Country of the address")
 
 
-class ShipmentDataBlock(DataBlockSchemaBase):
+class ShipmentDataBlock(BaseSchema):
     """A data block definition for typeId=software"""
     data_block_type_id: str = "shipment"
     agent: Optional[str] = Field(default=None, title="The shipping agent, eg, UPS, FedEx, etc")

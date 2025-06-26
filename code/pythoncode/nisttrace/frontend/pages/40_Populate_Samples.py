@@ -11,22 +11,23 @@ Rights in Data-General Clause 52.227-14, Alt. IV (DEC 2007)
 
 © 2025 The MITRE Corporation.
 """
+import json
 import logging
 import uuid
 from typing import List, Tuple
 
+import requests
 import streamlit as st
 
-from nisttrace.pydantic_models import RecordLocationPair, MakeRecord, ShipRecord, ReceiveRecord, \
-    AssembleRecord, EmployRecord
-from nisttrace.datablocktypes.chip_datablock import ChipDataBlock
-from nisttrace.datablocktypes.ship_datablock import ShipmentDataBlock, Address
-from nisttrace.datablocktypes.wafer_datablock import WaferDataBlock
-
 from nisttrace.api_client import ApiClient, EcoMeta
+from nisttrace.datablocktypes.chip_datablock import ChipDataBlock
+from nisttrace.datablocktypes.ship_datablock import Address
 from nisttrace.datablocktypes.ship_datablock import ShipmentDataBlock
+from nisttrace.datablocktypes.wafer_datablock import WaferDataBlock
 from nisttrace.frontend.ecosystems import show_all_ecosystem_widget
 from nisttrace.frontend.graph import show_graph
+from nisttrace.pydantic_models import RecordLocationPair, MakeRecord, ShipRecord, ReceiveRecord, \
+    AssembleRecord, EmployRecord
 
 logger = logging.getLogger(__name__)
 
@@ -138,7 +139,7 @@ def populate_sample_data_figure_1(
     chip_make_link = client_elect.post_traceability_record(chip_make)
     st.caption(f"{chip_make.primary_name_id} {chip_make_link.resource_link}")
     records.append(RecordLocationPair(record=chip_make, link=chip_make_link))
-    st.json(chip_make.model_dump_json(), expanded=False)
+    st.json(requests.get(chip_make_link.resource_link).json(), expanded=False)
 
     st.write(f"{micro_company_name} ships the chip to {optech_company_name}…")
     ship_chip = ShipRecord(
@@ -171,7 +172,7 @@ def populate_sample_data_figure_1(
     ship_chip_link = client_elect.post_traceability_record(ship_chip)
     st.caption(f"{ship_chip.primary_name_id} {ship_chip_link.resource_link}")
     records.append(RecordLocationPair(record=ship_chip, link=ship_chip_link))
-    st.json(ship_chip.model_dump_json(), expanded=False)
+    st.json(requests.get(ship_chip_link.resource_link).json(), expanded=False)
 
     # Ecosystem 2: Op Tech
     st.markdown("""
@@ -207,6 +208,7 @@ def populate_sample_data_figure_1(
     recv_chip_link = client_optech.post_traceability_record(recv_chip)
     st.caption(f"{recv_chip.primary_name_id} {recv_chip_link.resource_link}")
     records.append(RecordLocationPair(record=recv_chip, link=recv_chip_link))
+    st.json(requests.get(recv_chip_link.resource_link).json(), expanded=False)
 
     # Optech makes an additional element that will combine with shipped item
     st.write(f"{optech_company_name} manufactures its own firmware…")
@@ -217,7 +219,7 @@ def populate_sample_data_figure_1(
     firmware_make_link = client_optech.post_traceability_record(firmware_make)
     st.caption(f"{firmware_make.primary_name_id} {firmware_make_link.resource_link}")
     records.append(RecordLocationPair(record=firmware_make, link=firmware_make_link))
-    st.json(firmware_make.model_dump_json(),expanded=False)
+    st.json(requests.get(firmware_make_link.resource_link).json(), expanded=False)
 
     st.write(f"{optech_company_name} assembles chip and firmware into Control Panel product…")
     control_panel_asy = AssembleRecord(
@@ -229,7 +231,7 @@ def populate_sample_data_figure_1(
     st.caption(f"Assembles firmware and chip into "
                f"{control_panel_asy.primary_name_id} {control_panel_link.resource_link}")
     records.append(RecordLocationPair(record=control_panel_asy, link=control_panel_link))
-    st.json(control_panel_asy.model_dump_json(),expanded=False)
+    st.json(requests.get(control_panel_link.resource_link).json(), expanded=False)
 
     st.write(f"{optech_company_name} ships control panel to {crit_company_name}…")
     ship_control_panel = ShipRecord(
@@ -262,7 +264,7 @@ def populate_sample_data_figure_1(
     ship_control_panel_link = client_optech.post_traceability_record(ship_control_panel)
     st.caption(f"{ship_control_panel.primary_name_id} {ship_control_panel_link.resource_link}")
     records.append(RecordLocationPair(record=ship_control_panel, link=ship_control_panel_link))
-    st.json(ship_control_panel.model_dump_json(),expanded=False)
+    st.json(requests.get(ship_control_panel_link.resource_link).json(), expanded=False)
 
     # Ecosystem 3: Critical Infrastructure
     st.markdown("""
@@ -298,6 +300,7 @@ def populate_sample_data_figure_1(
     recv_panel_link = client_crit.post_traceability_record(recv_panel)
     st.caption(f"{recv_panel.primary_name_id} {recv_panel_link.resource_link}")
     records.append(RecordLocationPair(record=recv_panel, link=recv_panel_link))
+    st.json(requests.get(recv_panel_link.resource_link).json(), expanded=False)
 
     # Crit Infra employs the control panel
     st.write(f"{crit_company_name} employs Control Panel at a secure entry point…")
@@ -313,7 +316,7 @@ def populate_sample_data_figure_1(
     emp_door1_link = client_crit.post_traceability_record(emp_door1)
     st.caption(f"{emp_door1.primary_name_id} {emp_door1_link.resource_link}")
     records.append(RecordLocationPair(record=emp_door1, link=emp_door1_link))
-    st.json(emp_door1.model_dump_json(),expanded=False)
+    st.json(requests.get(emp_door1_link.resource_link).json(), expanded=False)
 
     return records
 
