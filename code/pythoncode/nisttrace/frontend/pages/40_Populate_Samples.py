@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Populate some data
+Populate some data.
 
 
 NOTICE
