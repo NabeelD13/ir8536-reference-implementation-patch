@@ -18,7 +18,7 @@ import pandas as pd
 import streamlit as st
 
 from nisttrace.api_client import EcoMeta, ApiClient
-from nisttrace.data_models import RecordLocationPair
+from nisttrace.pydantic_models import RecordLocationPair
 
 logger = logging.getLogger(__name__)
 
@@ -133,8 +133,11 @@ def part1_display_ecosystems(ecosystems: Dict[str, EcoMeta], suppress_choice: bo
         }
         if e.info:
             for evt in ("make", "assemble", "ship", "receive", "employ"):
-                row[f"{evt}"] = e.info.get("numberOfRecords", {}).get(evt)
+                row[f"{evt}"] = e.info.get("recordCounts", {}).get(evt)
+                print(row)
             row["description"] = e.info.get("description")
+        else:
+            logger.warning(f"No info for {e.name}")
 
         table_data.append(row)
     df = pd.DataFrame(table_data)
@@ -234,9 +237,13 @@ def local_fetch_traceability_records(eco: EcoMeta,
 
 
 def load_ecosystems() -> Dict[str, EcoMeta]:
-    with open("ecosystems.json", "r") as f:
-        data = json.load(f)
-        ecos = [EcoMeta(**x) for x in data]
+    try:
+        with open("ecosystems.json", "r") as f:
+            data = json.load(f)
+            ecos = [EcoMeta(**x) for x in data]
+    except Exception as ex:
+        logger.warning(f"Could not open ecosystems.json: {ex}")
+        ecos = []
 
     # Fetch info for each ecosystem
     for e in ecos:

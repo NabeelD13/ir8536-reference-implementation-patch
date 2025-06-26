@@ -17,7 +17,7 @@ from typing import Dict, Tuple
 import pandas as pd
 import streamlit as st
 
-from nisttrace.data_models import MakeRecord, TraceabilityLink, TraceabilityRecord
+from nisttrace.pydantic_models import MakeRecord, TraceabilityLink, TraceabilityRecord
 from nisttrace.frontend.ecosystems import show_choose_ecosystem_widget
 
 logger = logging.getLogger(__name__)

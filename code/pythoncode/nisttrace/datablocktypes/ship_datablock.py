@@ -17,7 +17,7 @@ from typing import Optional
 
 from pydantic import Field
 
-from nisttrace.data_models import BaseSchema
+from nisttrace.pydantic_models import BaseSchema
 from nisttrace.datablocktypes.datablock_base import DataBlockSchemaBase
 
 logger = logging.getLogger(__name__)

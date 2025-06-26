@@ -17,7 +17,8 @@ dynamic = ["dependencies"]
 "Homepage" = "https://github.com/usnistgov/ir8536-internal"
 
 [project.scripts]
-neco = "nist.backend.backend:app"
+nist-eco = "nisttrace.backend.app:main"
+nist-web = "nisttrace.frontend.app:main"
 
 [build-system]
 requires = [
@@ -32,6 +33,6 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools-pipfile]
 
 [tool.setuptools.packages.find]
-where = ["code"]
+where = ["nistrace"]
 
 

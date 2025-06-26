@@ -22,12 +22,12 @@ from urllib.parse import urljoin
 
 import couchdb
 import toml
-from fastapi import Response, Request, HTTPException, Query, APIRouter
+from fastapi import Response, Request, HTTPException, Query
 from pydantic import BaseModel, Field
 from starlette.responses import RedirectResponse
 
 from .app import BackendRouter
-from ..data_models import TraceabilityLink, TraceabilityRecord, EventTypeMapping, \
+from nisttrace.pydantic_models import TraceabilityLink, TraceabilityRecord, EventTypeMapping, \
     RecordLocationPair
 
 logger = logging.getLogger(__name__)
@@ -188,7 +188,7 @@ async def records_create(request: Request, record: TraceabilityRecord) -> Tracea
     TraceabilityLink object in response.
     """
     # Step 1: Set up permanent data and hash
-    perm_json_string = record.model_dump_json(indent=2)
+    perm_json_string = record.model_dump_json(indent=2, by_alias=True)
     perm_bytes = perm_json_string.encode('utf-8')
     perm_hash = sha256(perm_bytes).digest().hex().upper()
 

@@ -17,7 +17,7 @@ from typing import List, Tuple
 
 import streamlit as st
 
-from nisttrace.data_models import RecordLocationPair, MakeRecord, ShipRecord, ReceiveRecord, \
+from nisttrace.pydantic_models import RecordLocationPair, MakeRecord, ShipRecord, ReceiveRecord, \
     AssembleRecord, EmployRecord
 from nisttrace.datablocktypes.chip_datablock import ChipDataBlock
 from nisttrace.datablocktypes.ship_datablock import ShipmentDataBlock, Address
@@ -150,8 +150,8 @@ def populate_sample_data_figure_1(
             agent="UPS",
             tracking=str(uuid.uuid4())[:12],
             destination=Address(
-                recipient="John Doe",
-                recipient2=optech_company_name,
+                recipient=optech_company_name,
+                recipient2="John Doe",
                 street="123 Main St",
                 city="Normalville",
                 state="CO",
@@ -249,8 +249,8 @@ def populate_sample_data_figure_1(
                 country="USA"
             ),
             destination=Address(
-                recipient="Michael Smith",
-                recipient2=crit_company_name,
+                recipient=crit_company_name,
+                recipient2="Michael Smith",
                 street="123 Industrial Lane",
                 city="Austin",
                 state="TX",

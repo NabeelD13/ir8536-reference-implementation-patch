@@ -16,6 +16,7 @@ import base64
 import json
 import logging
 import re
+import sys
 from collections import defaultdict
 from hashlib import sha256
 from pathlib import Path
@@ -28,7 +29,7 @@ import yaml
 from fastapi import FastAPI, Response, Request, HTTPException, Query, APIRouter
 from starlette.responses import RedirectResponse
 
-from nisttrace.data_models import TraceabilityLink, TraceabilityRecord, EventTypeMapping, \
+from nisttrace.pydantic_models import TraceabilityLink, TraceabilityRecord, EventTypeMapping, \
     RecordLocationPair
 
 logger = logging.getLogger(__name__)
@@ -57,8 +58,12 @@ def main():
     # Need to get a few parameters from the config file
     config_dir: Path = Path(args.eco_dir) if args.eco_dir else Path()
     config_file = config_dir / "ecoconfig.yml"
-    with open(config_file, "r") as f:
-        config_data = yaml.safe_load(f)
+    try:
+        with open(config_file, "r") as f:
+            config_data = yaml.safe_load(f)
+    except FileNotFoundError:
+        print(f"Could not find config file {config_file.resolve()}", file=sys.stderr)
+        sys.exit(1)
 
     app_title = config_data.get("name")
     app_descr = config_data.get("description")
