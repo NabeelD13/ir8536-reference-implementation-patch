@@ -301,3 +301,15 @@ EventTypeMapping: Dict[str, type[TraceabilityRecord]] = {
     "employ": EmployRecord,
     "default": TraceabilityRecord,
 }
+
+
+class DataBlockProperty(BaseSchema):
+    description: str = Field(title="Description of the data field")
+    type: str = Field(title="Type of the data block, eg, string or number")
+
+
+class DataBlockDefinition(BaseSchema):
+    name: str = Field(title="Name of the dataBlockType", default=None)
+    event_types: list[str] = Field(title="List of record types, eg, make, assemble that use this data block type",
+                                   default_factory=list)
+    properties: dict[str, DataBlockProperty] = Field(title="List of fields used in the datablock", default_factory=dict)

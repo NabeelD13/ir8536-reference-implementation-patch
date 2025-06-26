@@ -17,12 +17,12 @@ from typing import Optional
 
 from pydantic import Field
 
-from nisttrace.datablocktypes.datablock_base import DataBlockSchemaBase
+from nisttrace.pydantic_models import BaseSchema
 
 logger = logging.getLogger(__name__)
 
 
-class SoftwareDataBlock(DataBlockSchemaBase):
+class SoftwareDataBlock(BaseSchema):
     """A data block definition for typeId=software"""
     data_block_type_id:str = "software"
     name: Optional[str] = Field(default=None, title="The name of the software")

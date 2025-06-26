@@ -1,0 +1,42 @@
+shipment:
+  eventTypes: [ ship, receive ]
+  properties:
+    agent:
+      description: "The shipping agent, eg, UPS, FedEx, etc"
+      type: string
+    tracking:
+      description: "The tracking identifier, format varies by agent"
+      type: string
+    destination:
+      description: "Where the shipment is going"
+      type: "#address"
+    sender:
+      description: "Where the shipment came from"
+      type: "#address"
+address:
+  properties:
+    recipient:
+      description: "Line 1 of name"
+      type: string
+    recipient2:
+      description: "Line 2 of name"
+      type: string
+    street:
+      description: "Line 1 of street address"
+      type: string
+    street2:
+      description: "Line 2 of street address"
+      type: string
+    city:
+      description: "City of the address"
+      type: string
+    state:
+      description: "State of the address"
+      type: string
+    zip:
+      description: "Zip/postal code of the address"
+      type: string
+    country:
+      description: "Country of the address"
+      type: string
+

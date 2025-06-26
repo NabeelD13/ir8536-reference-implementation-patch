@@ -17,21 +17,17 @@ import logging
 import re
 from collections import defaultdict
 from hashlib import sha256
-from os import PathLike
 from pathlib import Path
-from pprint import pprint
-from random import random
-from typing import Optional, Dict, List, Annotated, Union, Any
+from typing import Optional, Dict, List, Annotated
 from urllib.parse import urljoin
 
 import yaml
-from fastapi import Response, Request, HTTPException, Query, APIRouter
+from fastapi import Response, Request, HTTPException, Query
 from starlette.responses import RedirectResponse
 
 from nisttrace.backend.app import BackendRouter
-from nisttrace.datablocktypes.datablock_definitions import DataBlockDefinition
 from nisttrace.pydantic_models import TraceabilityLink, TraceabilityRecord, EventTypeMapping, \
-    RecordLocationPair, ShipRecord, RecordTypes
+    RecordLocationPair, RecordTypes, DataBlockDefinition
 
 logger = logging.getLogger(__name__)
 
