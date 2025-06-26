@@ -1,0 +1,129 @@
+volumes:
+  # For production, you probably want to set up a persistent volume
+  # on the host machine instead of this "inside docker" volume.
+  nist-eco-data:
+
+services:
+
+  eco-base: # All the Python code in this repository
+    build:
+      context: .
+      dockerfile: Dockerfile
+      network: host
+    working_dir: /app
+    #    volumes:
+    #      - nist-eco-data:/app/data
+#    command: "true"
+    #    healthcheck:
+    #      test: curl --fail http://localhost:8000/docs || exit 1
+    #      interval: 5s
+    #      retries: 3
+    #      start_period: 20s
+    #      timeout: 10s
+    #    restart: always
+
+  eco-a-micro:
+    extends:
+      service: eco-base
+    ports:
+      - "8303:8303"
+    volumes:
+      - ./ecosystem-c/data-dir:/app/data
+    entrypoint: [ ./venv/bin/python3, -m, pipenv, run, nist-eco, --eco-dir, /app/data, --port, "8303" ]
+#    entrypoint: [ls, -l]
+#    healthcheck:
+#      test: curl --fail http://localhost:8303/health || exit 1
+#      interval: 5s
+#      retries: 3
+#      start_period: 20s
+#      timeout: 10s
+#    restart: always
+#
+#  fastapi-optech: # Text file based
+#    extends:
+#      service: nist-base
+#    ports:
+#      - "8002:8000"
+#    entrypoint: [ ./venv/bin/python3, -m, fastapi, run, src/webfastapi/text_file_fastapi.py, --port, "8000" ]
+
+#  fastapi-crit: # Blockchain based, requires blockchain node also to get fired up
+#    extends:
+#      service: nist-base
+#    ports:
+#      - "8003:8000"
+#    entrypoint: [ ./venv/bin/python3, -m, fastapi, run, src/webfastapi/blockchain_fastapi.py, --port, "8000" ]
+
+
+#  blockchain-crit: # Blockchain based, requires blockchain node also to get fired up
+#    extends:
+#      service: nist-base
+#    entrypoint: [
+#      ./venv/bin/python3, src/nistblockchain/run_nist_node.py,
+#      --verbose, --homedir, data/nist-node, node, eco-id, nist, --eco-name, "NIST Prototype Blockchain"
+#    ]
+#    healthcheck:
+#      test: curl --fail http://localhost:26657/health || exit 1
+#      interval: 20s
+#      timeout: 10s
+#      retries: 3
+#      start_period: 5s
+
+#  web-interface:
+#    extends:
+#      service: hva-base
+#    healthcheck:
+#      test: curl --fail http://localhost:8501/_stcore/health || exit 1
+#      interval: 20s
+#      timeout: 10s
+#      retries: 3
+#      start_period: 5s
+#    ports:
+#      - "8501:8501"
+#    entrypoint: [ ./venv/bin/python3, -m, streamlit, run, src/frontend_webapp.py]
+
+
+
+
+# src/nistblockchain/run_nist_node.py
+# --verbose --homedir data-nistnode node --eco-id nist --eco-name "NIST Prototype Blockchain"
+
+#  oscbc-base:
+#    build:
+#      context: .
+#      dockerfile: Dockerfile
+#      network: host
+#    restart: on-failure
+#    healthcheck:
+#      test: curl --fail http://localhost:26657/health || exit 1
+#      interval: 20s
+#      timeout: 10s
+#      retries: 3
+#      start_period: 5s
+#
+#  oscbc-main:
+#    extends:
+#      service: oscbc-base
+#    volumes:
+#      - oscbc-main-vol:/app/data
+#    ports:
+#      - 26657:26657
+#    entrypoint: [ "python3", "-m", "oscblockchain.run_osc_node" ]
+#    command: [
+#      --verbose, --homedir, /app/data,
+#      node, --eco-id, osc, --eco-name, "OSC Prototype Blockchain"
+#    ]
+#
+
+#  couchdb:
+#    image: couchdb:latest
+#    ports:
+#      - "5984:5984"
+#    environment:
+#      - COUCHDB_USER=admin
+#      - COUCHDB_PASSWORD=A25CE71E8FF8976E55
+#    volumes:
+#      - couchdb_data:/opt/couchdb/data
+
+
+
+

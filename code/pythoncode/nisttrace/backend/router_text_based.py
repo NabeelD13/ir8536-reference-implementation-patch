@@ -19,6 +19,7 @@ from collections import defaultdict
 from hashlib import sha256
 from os import PathLike
 from pathlib import Path
+from random import random
 from typing import Optional, Dict, List, Annotated, Union, Any
 from urllib.parse import urljoin
 
@@ -27,7 +28,7 @@ from fastapi import Response, Request, HTTPException, Query, APIRouter
 from starlette.responses import RedirectResponse
 
 from nisttrace.backend.app import BackendRouter
-from nisttrace.data_models import TraceabilityLink, TraceabilityRecord, EventTypeMapping, \
+from nisttrace.pydantic_models import TraceabilityLink, TraceabilityRecord, EventTypeMapping, \
     RecordLocationPair, ShipRecord, RecordTypes
 
 logger = logging.getLogger(__name__)
@@ -43,6 +44,9 @@ class TextRouter(BackendRouter):
         self.config_data: Dict = {}
 
     def configure(self, config_dir: Path) -> "TextRouter":
+        """After instantiating, call this to configure the router based on the config file.
+        It cannot be during instantiation because of some funny business with FastAPI.
+        """
         self.config_dir: Path = Path(config_dir) if config_dir is not None else Path()
         config_file = self.config_dir / "ecoconfig.yml"
         with open(config_file, "r") as f:
@@ -51,15 +55,22 @@ class TextRouter(BackendRouter):
 
     @property
     def data_dir(self) -> Path:
+        """Returns the path to the directory where all the records are saved as text files.
+        This is great during development, because it's easy to see the records you just saved,
+        but you probably want something more secure for a production implementation."""
         data_dir_val = self.config_data.get("dataDir")
-        data_dir = Path(data_dir_val) if data_dir_val is not None else Path()
-        if not data_dir.is_absolute():
-            data_dir = self.config_dir / data_dir
-        if data_dir.exists() and not data_dir.is_dir():
-            raise RuntimeWarning(f"The data directory {data_dir} exists but is not a directory.")
-        elif not data_dir.exists():
-            data_dir.mkdir(parents=True, exist_ok=True)
-        return data_dir
+        if data_dir_val and self.config_dir:
+            path = self.config_dir.joinpath(data_dir_val).resolve()
+            path.mkdir(parents=True, exist_ok=True)
+            return path
+        elif self.config_dir.is_dir():
+            val = self.config_dir
+            logger.warning(f"No data dir specified - using config directory {val}")
+            return val
+        else:
+            val = Path()
+            logger.warning(f"No data dir specified - using current working directory {val}")
+            return val
 
 
 router = TextRouter()
@@ -72,13 +83,34 @@ router = TextRouter()
 @router.get("/")
 def root():
     """Redirects to /docs"""
+    # Probably don't need to redirect to docs in production, lol!
     return RedirectResponse(url='/docs')
+
+
+@router.get("/health")
+async def health_check():
+    """Health check to help with Docker deployments."""
+
+    def pretend_extensive_health_check():
+        """You should have something more extensive here probably
+        (and not an inline function probably).
+        Here's a small example:"""
+        try:
+            _ = router.data_dir
+            return {"detail": {"status": "ok"}}
+        except Exception as _:
+            raise HTTPException(401, {"status": "degraded"})
+
+    return pretend_extensive_health_check()
 
 
 @router.get("/info")
 def info(request: Request) -> Dict:
     """Return some basic info about this ecosystem.
-    This can help if you're firing up a lot of backends."""
+    This can help if you're firing up a lot of backends.
+    THIS ENDPOINT IS NOT PART OF THE TRACEABILITY ECOSYSTEM REQUIREMENTS.
+    It's just handy for development - probably should be stripped way down for production.
+    """
     meta = load_record_count_meta()
     response = {
         "title": router.config_data.get("name"),
@@ -86,7 +118,6 @@ def info(request: Request) -> Dict:
         "baseUrl": str(request.base_url),
         "recordCounts": meta,
     }
-
 
     return response
 
@@ -106,7 +137,7 @@ def records_fetch_query(hash_value: str = Query(alias="hash")) -> Optional[Trace
 
 
 @router.get("/records/fetch/{hash_value}")
-def records_fetch_path(hash_value: str) -> Optional[TraceabilityRecord]:
+def records_fetch_path(hash_value: str) -> TraceabilityRecord:
     """Retrieves the permanent record for a TraceabilityRecord object.
     Links to this endpoint are the Traceability Links that show
     up in records such as AssembleRecord or ShipRecord.
@@ -119,7 +150,7 @@ def records_fetch_path(hash_value: str) -> Optional[TraceabilityRecord]:
     retrieved_hash = sha256(perm_bytes).digest().hex().upper()
 
     # If hashes do not match, return an HTTP 500 error with some information
-    if hash_value.upper() != retrieved_hash.upper():
+    if hash_value.upper() != retrieved_hash:
         try:
             json_model = json.loads(perm_bytes.decode())
             json_error = None
@@ -152,27 +183,39 @@ def records_create(request: Request, record: RecordTypes) -> TraceabilityLink:
     Note, the Type Hinting is important here. If we just have the super class TraceabilityRecord
     then FastAPI ignores the subclass fields. Weird.
     """
+
+    def pretend_validate_record(record: RecordTypes):
+        """It's super important that these records be validated -- always double and triple
+        scrub internet-supplied data!  What do you want, a SQL injection attack, lol?
+        This function is empty, but it's here to draw your attention to the importance."""
+        ...
+        # Do some validating here
+        if record.event_type not in EventTypeMapping:  # eg, not 'make' or 'assemble' etc
+            raise HTTPException(401,
+                                {"msg": f"Invalid eventType field: {record.event_type}",
+                                 "record": json.loads(record.model_dump_json(by_alias=True)),
+                                 })
+        # Do more validation here.
+
+    pretend_validate_record(record)
+
     # Step 1: Set up permanent data and hash
-    perm_json_string = record.model_dump_json(indent=2)
+    perm_json_string = record.model_dump_json(indent=2, by_alias=True)
     perm_bytes = perm_json_string.encode('utf-8')
     perm_hash = sha256(perm_bytes).digest().hex().upper()
 
     # Step 2: Write to file
-    file_raw = new_path_from_hash(hash=perm_hash, event_type=record.event_type).resolve()
+    try:
+        file_raw = new_path_from_hash(hash=perm_hash, event_type=record.event_type).resolve()
+    except Exception as ex:
+        raise HTTPException(status_code=401, detail=str(ex))
     try:
         with open(file_raw, "wb") as f:
             f.write(perm_bytes)
     except Exception as ex:
         raise HTTPException(500, detail=f"Could not save data: {type(ex)} {str(ex)}")
-    #
-    # # Step 3: Update metadata
-    # meta = load_metadata()
-    # if record.event_type not in meta.hashes_by_event_type:
-    #     meta.hashes_by_event_type[record.event_type] = []
-    # meta.hashes_by_event_type[record.event_type].append(perm_hash)
-    # save_metadata(meta)
 
-    # Step 4: Create traceability link
+    # Step 3: Create traceability link
     link = create_traceability_link(request=request, hash=perm_hash)
     return link
 
@@ -181,7 +224,9 @@ def records_create(request: Request, record: RecordTypes) -> TraceabilityLink:
 def records_fetch_all_query(request: Request,
                             event_types: Annotated[str, Query(alias="types")] = None
                             ) -> List[RecordLocationPair]:
-    """ """
+    """You probably do not want a fetch-all kind of function in production, but
+    it is really useful during development."""
+    logger.warning(f"This endpoint {request.url.path} should probably be removed in production.")
     return records_fetch_all_path(request=request, event_types=event_types)
 
 
@@ -194,6 +239,8 @@ def records_fetch_all_path(request: Request, event_types: str = None) -> List[Re
     Possibly a layer of features could be added to view an organization's own records, but
     that is not addressed here.
     """
+    logger.warning(f"This endpoint {request.url.path} should probably be removed in production.")
+
     # Step 1: If the type 'all' is used, then include all the types
     if not event_types or event_types.lower() == "all":
         event_types = ",".join(EventTypeMapping.keys())
@@ -228,7 +275,7 @@ def create_traceability_link(request: Request, hash: str) -> TraceabilityLink:
 
 
 def new_path_from_hash(hash: str, event_type: str = None) -> Path:
-    """Returns a file pathname based on the hash provided."""
+    """Returns a proposed file pathname based on the hash provided."""
 
     candidate_file = router.data_dir.joinpath(f"permanent_data-{event_type}-{hash}.json").resolve()
     if not candidate_file.is_relative_to(router.data_dir.resolve()):
@@ -237,7 +284,7 @@ def new_path_from_hash(hash: str, event_type: str = None) -> Path:
     return candidate_file
 
 
-def find_path_from_hash(hash: str) -> Path:
+def find_path_from_hash(hash: str) -> Optional[Path]:
     """When looking up a file based on a hash, search the data directory for the correctly-named
     file, regardless of the event_type that is embedded in the file."""
 
@@ -246,13 +293,17 @@ def find_path_from_hash(hash: str) -> Path:
         return candidate_files[0].resolve()
 
 
-def read_record_file(hash) -> Optional[bytes]:
+def read_record_file(hash: str) -> Optional[bytes]:
+    """
+    Reads the file represented by the given hash string but DOES NOT verify that hash values match.
+    That happens outside this function.
+    """
+    # Step 1: Find the file represented by that hash value
     candidate_file_raw = find_path_from_hash(hash)
-
     if not candidate_file_raw:
         raise HTTPException(status_code=404, detail=f"Record not found for hash={hash}")
 
-    # Step 1: Make sure file is not outside base directory
+    # Step 2: Make sure file is not outside data directory
     logger.debug(f"Examing file {candidate_file_raw}")
     if not candidate_file_raw.is_relative_to(router.data_dir.resolve()):
         logger.warning(f"The hash value {hash} resulted in a filename outside the base directory.\n"
@@ -261,7 +312,7 @@ def read_record_file(hash) -> Optional[bytes]:
         raise HTTPException(status_code=404,
                             detail=f"Refusing suspicious hash value, which resulted in bad filename: {hash}")
 
-    # Step 2: Read the file
+    # Step 3: Read the file
     try:
         with open(candidate_file_raw, "rb") as f:
             perm_bytes = f.read()
@@ -284,7 +335,6 @@ def load_record_hashes() -> Dict[str, List[str]]:
             _event_type = m.group(1)
             _hash = m.group(2)
             grouping[_event_type].append(_hash)
-
     return grouping
 
 

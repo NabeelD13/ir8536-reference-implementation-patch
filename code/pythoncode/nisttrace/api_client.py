@@ -1,8 +1,11 @@
 # -*- coding: utf-8 -*-
 """
-A Pythonic client for accessing the API HTTP endpoints.
+A very basic Pythonic client for accessing the API HTTP endpoints.
 This represents code that would be for implementing the traceability features
-in some kind of industry application.
+in some kind of industry application.  We are using it in the "front end"
+web app that's sort of an exploratory tool.
+
+You could of course use any HTTP library and probably make your own client code.
 
 
 NOTICE
@@ -26,7 +29,7 @@ from urllib.parse import urljoin
 import requests
 from pydantic import BaseModel, Field
 
-from .data_models import TraceabilityRecord, TraceabilityLink, RecordLocationPair
+from .pydantic_models import TraceabilityRecord, TraceabilityLink, RecordLocationPair
 
 logger = logging.getLogger(__name__)
 
