@@ -199,7 +199,7 @@ class TraceabilityRecord(BaseSchema):
             data = json.loads(data)
 
         # Step 2: Instantiate based on event type
-        evt_type_lower = data.get("event_type", "").lower()
+        evt_type_lower = data.get("eventType", "").lower()
         record: Optional[Type[TraceabilityRecord]]
 
         # Step 3: Look up class for event type

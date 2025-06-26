@@ -19,6 +19,7 @@ from collections import defaultdict
 from hashlib import sha256
 from os import PathLike
 from pathlib import Path
+from pprint import pprint
 from random import random
 from typing import Optional, Dict, List, Annotated, Union, Any
 from urllib.parse import urljoin
@@ -28,6 +29,7 @@ from fastapi import Response, Request, HTTPException, Query, APIRouter
 from starlette.responses import RedirectResponse
 
 from nisttrace.backend.app import BackendRouter
+from nisttrace.datablocktypes.datablock_definitions import DataBlockDefinition
 from nisttrace.pydantic_models import TraceabilityLink, TraceabilityRecord, EventTypeMapping, \
     RecordLocationPair, ShipRecord, RecordTypes
 
@@ -261,6 +263,31 @@ def records_fetch_all_path(request: Request, event_types: str = None) -> List[Re
     return response
 
 
+@router.get("/datablocktypes/fetch-all")
+def data_block_types_fetch_all_query() -> dict[str, DataBlockDefinition]:
+    """Find all the data block types that this ecosystem supports, and return their definitions."""
+    result: dict[str, DataBlockDefinition] = {}
+    type_dir = router.config_dir / "datablocktypes"
+    if type_dir.is_dir():
+        for candidate_file in type_dir.glob("*.yml"):
+            try:
+                with open(candidate_file) as f:
+                    data = yaml.safe_load(f)
+
+                if isinstance(data, dict):
+                    # Build dictionary, adding the name field as we go
+                    for name, defn in data.items():
+                        model = DataBlockDefinition.model_validate(defn)
+                        model.name = name
+                        result[name] = model
+
+            except Exception as ex:
+                logger.warning(f"Error while attempting to load data block type definitions "
+                               f"from {candidate_file}: {type(ex)} {str(ex)}")
+
+    return result
+
+
 # ########################
 # S U P P O R T
 #
@@ -304,7 +331,7 @@ def read_record_file(hash: str) -> Optional[bytes]:
         raise HTTPException(status_code=404, detail=f"Record not found for hash={hash}")
 
     # Step 2: Make sure file is not outside data directory
-    logger.debug(f"Examing file {candidate_file_raw}")
+    logger.debug(f"Examining file {candidate_file_raw}")
     if not candidate_file_raw.is_relative_to(router.data_dir.resolve()):
         logger.warning(f"The hash value {hash} resulted in a filename outside the base directory.\n"
                        f"Base directory: {router.data_dir.resolve()}\n"

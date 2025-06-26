@@ -10,6 +10,7 @@ Rights in Data-General Clause 52.227-14, Alt. IV (DEC 2007)
 
 © 2025 The MITRE Corporation.
 """
+import json
 import logging
 
 import streamlit as st
@@ -36,7 +37,8 @@ def run():
     _hash = st.text_input("Enter a hash value")
     if _hash:
         rec_loc = api_client.fetch_record(_hash)
-        st.json(rec_loc.model_dump_json(),expanded=True)
+        # st.json(rec_loc.model_dump_json(),expanded=True)
+        st.json(json.loads(rec_loc.model_dump_json(by_alias=True)), expanded=True)
 
 
 
