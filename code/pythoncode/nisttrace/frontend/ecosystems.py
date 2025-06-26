@@ -48,7 +48,6 @@ def handle_default_page():
     if selected_ecosystem:
         rec_loc = part2_display_single_ecosystem(selected_ecosystem)
         if rec_loc:
-            print("selected", rec_loc)
             st.session_state.eclient = ApiClient(baseurl=selected_ecosystem.baseurl)
             part3_display_single_record(rec_loc)
 
@@ -88,7 +87,6 @@ def show_choose_ecosystem_widget() -> Tuple[Optional[EcoMeta], Optional[ApiClien
             eco.name = eco.info.get("title")
             ecosystems[eco.name] = eco
             save_ecosystems(ecosystems.values())
-
 
     selected_ecosystem = part1_display_ecosystems(ecosystems)
     if selected_ecosystem:
@@ -202,7 +200,7 @@ def part3_display_single_record(rec_loc: RecordLocationPair):
     st.link_button(label=f"View Permanent Traceability Link for {rec_loc.record.event_type} record",
                    url=rec_loc.link.resource_link)
 
-    st.code(rec_loc.record.model_dump_json(indent=2))
+    st.json(json.loads(rec_loc.record.model_dump_json(by_alias=True)), expanded=True)
 
     # Display Traceability link table
     if rec_loc.record.event_type in ("assemble", "ship", "receive", "employ"):
@@ -256,7 +254,8 @@ def load_ecosystems() -> Dict[str, EcoMeta]:
 
     return {e.name: e for e in ecos}
 
-def save_ecosystems(ecos:Iterable[EcoMeta]):
+
+def save_ecosystems(ecos: Iterable[EcoMeta]):
     with open('ecosystems.json', 'w') as f:
         json.dump([e.model_dump() for e in ecos], f, indent=2)
 

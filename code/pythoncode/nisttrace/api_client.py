@@ -29,6 +29,7 @@ from urllib.parse import urljoin
 import requests
 from pydantic import BaseModel, Field
 
+from .datablocktypes.datablock_definitions import DataBlockDefinition
 from .pydantic_models import TraceabilityRecord, TraceabilityLink, RecordLocationPair
 
 logger = logging.getLogger(__name__)
@@ -151,20 +152,20 @@ class ApiClient:
             record = TraceabilityRecord.validate_based_on_event_type(text)
             return record
 
-    def fetch_data_block_definitions(
-            self, block_type: Union[str, List[str]] = None) -> Dict[str, Union[str, Dict]]:
+    def fetch_data_block_definitions(self, event_type:str=None) -> dict[str, DataBlockDefinition]:
         """Returns the data block definitions that are supported by this ecosystem.
         For this example code, all of the ecosystems return the same static list of data block definitions,
         but in production it would make sense that this would reference a dynamic list of data block definitions
         as defined by various industries."""
-        return {}
-        if isinstance(block_type, list):
-            block_type = ",".join(str(s) for s in block_type)
 
-        endpoint = urljoin(urljoin(self.baseurl, "TBD"), block_type or "all")
+        endpoint = urljoin(self.baseurl, "/datablocktypes/fetch-all")
         with self.get(endpoint) as r:
             if r.status_code == 200:
-                return r.json()
+                data = r.json()
+                definitions= {n: DataBlockDefinition.model_validate(d) for n, d in data.items()}
+                if event_type:
+                    definitions = {k:v for k,v in definitions.items() if event_type in v.event_types}
+                return definitions
             else:
                 stat = HTTPStatus(r.status_code)
                 return {"error": f"{stat.value} {stat.name} {stat.description}"}

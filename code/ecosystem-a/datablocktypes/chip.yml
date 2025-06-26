@@ -1,0 +1,15 @@
+chip:
+  eventTypes: [ make, ]
+  properties:
+    architecture:
+      description: "The chip architecture, eg, x64 or arm"
+      type: string
+    speed:
+      description: "The speed of the chip, in some units"
+      type: number
+    speedUnits:
+      description: "The units used to describe the speed, eg, Ghz"
+      type: string
+
+
+
