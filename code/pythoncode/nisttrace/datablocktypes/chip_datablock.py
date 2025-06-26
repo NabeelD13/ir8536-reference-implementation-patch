@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Data block type for id=software
-
+This is an example of making a Pydantic model manually based on the chip.yml file.
 
 NOTICE
 
@@ -24,7 +23,7 @@ logger = logging.getLogger(__name__)
 
 class ChipDataBlock(BaseSchema):
     """A data block definition for typeId=chip"""
-    data_block_type_id:str = "chip"
+    # data_block_type_id: str = "chip"
     arch: Optional[str] = Field(default=None, title="The architecture type")
     speed: Optional[float] = Field(default=None, title="The speed of the chip")
     units: Optional[str] = Field(default=None, title="The units used to describe the speed")

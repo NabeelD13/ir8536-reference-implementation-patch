@@ -152,6 +152,12 @@ def step2_make_chip(eco1_url: str) -> dict:
         "eventType": "make",
         "productId": f"chip-2000-{str(uuid.uuid4())[:8]}",
         "organizationId": micro_company_name,
+        "makeTypeId": "chip",
+        "makeDataBlock": {
+            "arch": "arm64",
+            "speed": 1.2,
+            "units": "Ghz"
+        }
     }
     resp = requests.post(urljoin(eco1_url, "/records/create"), json=chip_make_record)
     if 200 > resp.status_code or resp.status_code >= 300:

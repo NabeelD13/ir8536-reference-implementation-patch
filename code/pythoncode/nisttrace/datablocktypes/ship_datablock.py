@@ -35,7 +35,7 @@ class Address(BaseSchema):
 
 class ShipmentDataBlock(BaseSchema):
     """A data block definition for typeId=software"""
-    data_block_type_id: str = "shipment"
+    # data_block_type_id: str = "shipment"
     agent: Optional[str] = Field(default=None, title="The shipping agent, eg, UPS, FedEx, etc")
     tracking: Optional[str] = Field(default=None, title="The tracking identifier, format varies by agent")
     destination: Optional[Address] = Field(default=None, title="Address where shipment is going")
