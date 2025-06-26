@@ -38,6 +38,8 @@ logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.DEBUG)
 for hush in ("PIL", "urllib3", "sqlitedict", "spaceutils", "astrostandards"):
     logging.getLogger(hush).setLevel(logging.WARNING)
+
+
 def run():
     st.set_page_config(page_title="Populate Some Data")
     st.header("Populate Some Data")
@@ -135,7 +137,13 @@ def populate_sample_data_figure_1(
     st.write(f"{micro_company_name} makes a chip…")
     chip_make = MakeRecord(
         product_id=f"chip-2000-{str(uuid.uuid4())[:8]}",
-        organization_id=micro_company_name, )
+        organization_id=micro_company_name,
+        make_type_id="chip",
+        make_data_block=ChipDataBlock(
+            arch="arm64",
+            speed=1.2,
+            units="Ghz"
+        ).model_dump(by_alias=True))
     chip_make_link = client_elect.post_traceability_record(chip_make)
     st.caption(f"{chip_make.primary_name_id} {chip_make_link.resource_link}")
     records.append(RecordLocationPair(record=chip_make, link=chip_make_link))
@@ -167,7 +175,7 @@ def populate_sample_data_figure_1(
                 zip="82414",
                 country="USA"
             )
-        ).model_dump(),
+        ).model_dump(by_alias=True),
     )
     ship_chip_link = client_elect.post_traceability_record(ship_chip)
     st.caption(f"{ship_chip.primary_name_id} {ship_chip_link.resource_link}")
@@ -259,7 +267,7 @@ def populate_sample_data_figure_1(
                 zip="73301",
                 country="USA"
             )
-        ).model_dump(),
+        ).model_dump(by_alias=True),
     )
     ship_control_panel_link = client_optech.post_traceability_record(ship_control_panel)
     st.caption(f"{ship_control_panel.primary_name_id} {ship_control_panel_link.resource_link}")
@@ -379,7 +387,7 @@ def populate_sample_data_additional_example(
                 zip="80918",
                 country="USA"
             )
-        ).model_dump(),
+        ).model_dump(by_alias=True),
     )
     ship_raw1_link = client_elect.post_traceability_record(ship_raw1)
     st.caption(f"{ship_raw1.primary_name_id} {ship_raw1_link.resource_link}")
@@ -430,7 +438,7 @@ def populate_sample_data_additional_example(
         organization_id="ACME Wafer, Inc",
         organization_unit_id="Chip Division",
         assemble_type_id="wafer",
-        assemble_data_block=WaferDataBlock(material="c-Si", size=350, units="mm").model_dump(),
+        assemble_data_block=WaferDataBlock(material="c-Si", size=350, units="mm").model_dump(by_alias=True),
         assemble_component_event_links=[recv1_link, ],
         assemble_supplemental_links=None,
     )
@@ -444,7 +452,7 @@ def populate_sample_data_additional_example(
         organization_id="ACME Wafer, Inc",
         organization_unit_id="Chip Division",
         assemble_type_id="wafer",
-        assemble_data_block=WaferDataBlock(material="c-Si", size=450, units="mm").model_dump(),
+        assemble_data_block=WaferDataBlock(material="c-Si", size=450, units="mm").model_dump(by_alias=True),
         assemble_component_event_links=[recv1_link, ],
         assemble_supplemental_links=None,
     )
@@ -459,7 +467,7 @@ def populate_sample_data_additional_example(
         organization_id="ACME Wafer, Inc",
         organization_unit_id="Chip Division",
         assemble_type_id="chip",
-        assemble_data_block=ChipDataBlock(arch="arm64", speed=1.2, units="ghz").model_dump(),
+        assemble_data_block=ChipDataBlock(arch="arm64", speed=1.2, units="ghz").model_dump(by_alias=True),
         assemble_component_event_links=[wafer1_link, ],
         assemble_supplemental_links=None,
     )
@@ -484,7 +492,7 @@ def populate_sample_data_additional_example(
                 zip="73301",
                 country="USA"
             )
-        ).model_dump(),
+        ).model_dump(by_alias=True),
     )
     ship_chip1_link = client_elect.post_traceability_record(ship_chip1)
     st.caption(f"{ship_chip1.primary_name_id} {ship_chip1_link.resource_link}")
@@ -555,7 +563,7 @@ def populate_sample_data_additional_example(
                 zip="82414",
                 country="USA"
             )
-        ).model_dump(),
+        ).model_dump(by_alias=True),
     )
     ship_door1_link = client_optech.post_traceability_record(ship_door1)
     st.caption(f"{ship_door1.primary_name_id} {ship_door1_link.resource_link}")

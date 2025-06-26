@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 
 class WaferDataBlock(BaseSchema):
     """A data block definition for typeId=wafer"""
-    data_block_type_id: str = "wafer"
+    # data_block_type_id: str = "wafer"
     material: Optional[str] = Field(default=None, title="The material used in the wafer")
     size: Optional[float] = Field(default=None, title="The size of the wafer")
     units: Optional[str] = Field(default=None, title="The units used to describe the size")

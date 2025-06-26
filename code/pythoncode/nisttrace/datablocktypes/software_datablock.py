@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 
 class SoftwareDataBlock(BaseSchema):
     """A data block definition for typeId=software"""
-    data_block_type_id:str = "software"
+    # data_block_type_id:str = "software"
     name: Optional[str] = Field(default=None, title="The name of the software")
     version: Optional[str] = Field(default=None, title="The version number, usually in 1.2.3 form")
     supplier: Optional[str] = Field(default=None, title="The supplier or maker of the software")
