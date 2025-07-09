@@ -18,7 +18,7 @@ dynamic = ["dependencies"]
 
 [project.scripts]
 nist-eco = "nisttrace.backend.app:main"
-nist-web = "nisttrace.frontend.app:main"
+nist-web = "nisttrace.frontend.Home:main"
 
 [build-system]
 requires = [

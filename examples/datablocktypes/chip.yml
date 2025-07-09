@@ -10,6 +10,3 @@ chip:
     units:
       description: "The units used to describe the speed, eg, Ghz"
       type: string
-
-
-

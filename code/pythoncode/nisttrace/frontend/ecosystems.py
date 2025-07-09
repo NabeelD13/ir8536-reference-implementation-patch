@@ -174,7 +174,7 @@ def part2_display_single_ecosystem(selected_ecosystem) -> Optional[RecordLocatio
     df = pd.json_normalize([r.model_dump() for r in rec_locs])
     df = pd.DataFrame([r.record.model_dump() for r in rec_locs])
     if not df.empty:
-        df = df.sort_values(by='event_occurrence_timestamp')
+        df = df.sort_values(by='eventOccurrenceTimestamp')
     column_config = {
         "link.resource_link": st.column_config.LinkColumn(),
     }
@@ -192,7 +192,7 @@ def part2_display_single_ecosystem(selected_ecosystem) -> Optional[RecordLocatio
     rows = event.selection.rows
     filtered_df = df.iloc[rows]
     for index, row in filtered_df.iterrows():
-        loc = loc_by_record_id.get(row.get("record_id"))
+        loc = loc_by_record_id.get(row.get("recordId"))
         return loc
 
 

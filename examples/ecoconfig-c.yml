@@ -1,0 +1,17 @@
+name: "Critical Infrastructure"
+description: "An ecosystem for a notional critical infrastructure industry"
+port: 8303
+
+dataBlockTypesDir: ./datablocktypes
+
+#storage: couchDb
+storage: textFileBased
+
+textFileBased:
+  dataDir: "./data/eco-c-crit-files"  # Relative to this config file
+
+couchDb:
+  username: "admin"
+  password: "A25CE71E8FF8976E55"
+  hostname: "localhost"
+  dbName: "db-eco-a"

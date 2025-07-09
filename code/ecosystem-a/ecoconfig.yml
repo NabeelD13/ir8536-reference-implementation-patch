@@ -1,3 +1,0 @@
-name: "Micro Electronics"
-description: "An ecosystem for a notional micro electronics industry"
-dataDir: "./data-files"  # Relative to this config file

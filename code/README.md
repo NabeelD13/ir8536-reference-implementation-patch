@@ -1,33 +1,24 @@
 # Code Directory for Meta-Framework Reference Implementation
 
-This directory contains modular, configurable components of the Reference Implementation.
+This directory contains reference code that you can use to see how
+multiple ecosystems can communicate with each other.
 
-## Configuration-Driven Architecture
-
-All components (dashboard, ecosystems) reference a shared configuration file:
-```
-config/ri_config.yaml
-```
-
-### Benefits:
-- Centralized control of service names, ports, and metadata
-- Easy to add new ecosystems by updating the config
-- Shared IAM and dashboard settings
-- Enables scalable traceability experimentation
-
-## Structure
+## Structure of the `code` directory
 
 - `dashboard/` — Admin UI (Streamlit-based)
-- `ecosystem-x/` — Starter ecosystem (Flask-based UI)
-- `config/` — Shared YAML config used by all services
+- `ecosystem-x/` — Starter ecosystems backend API
+- `pythoncode` — The codebase on which the ecosystem backends and dashboard are run
 
 ## How to Launch
 
-Navigate to any service and run:
+To launch the demo with three ecosystems and a dashboard, try launching
+the `docker-compose.yml` file with Docker or Podman:
 
-```bash
-docker build -t [service] .
-docker run -p [port]:[port] -v $(pwd)/../config:/app/config [service]
+```shell
+code/ $ podman compose -f docker-compose build
+code/ $ podman compose -f docker-compose up
 ```
 
-Future versions will include Compose templates and orchestration tools.
+And then point a local web browser to http://localhost:1234
+to view the dashboard.
+

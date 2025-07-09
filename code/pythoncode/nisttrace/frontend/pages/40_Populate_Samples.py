@@ -47,30 +47,30 @@ def run():
     eco_clients = show_all_ecosystem_widget()
     eco_clients_online: List[Tuple[EcoMeta, ApiClient]] = [c for c in eco_clients if c[1].check_online()]
 
-    client_elect = None
+    client_micro = None
     client_optech = None
     client_crit = None
 
     # Need to find which client to use for each of populating data
     for _eco, _client in eco_clients_online:
-        if "lectronic" in _eco.name:
-            client_elect = _client
-        elif "perational" in _eco.name:
+        if "icro" in _eco.name:
+            client_micro = _client
+        elif "anufactur" in _eco.name:
             client_optech = _client
         elif "ritical" in _eco.name:
             client_crit = _client
 
     # If any were blank, then see if we can grab at least *some* eco system to use for demo
-    if client_elect is None:
-        client_elect = next(iter(eco_clients_online), (None, None))[1]
+    if client_micro is None:
+        client_micro = next(iter(eco_clients_online), (None, None))[1]
     if client_optech is None:
         client_optech = next(iter(eco_clients_online), (None, None))[1]
     if client_crit is None:
         client_crit = next(iter(eco_clients_online), (None, None))[1]
 
-    if client_elect is None or client_optech is None or client_crit is None:
+    if client_micro is None or client_optech is None or client_crit is None:
         st.warning("Could not load all the ecosystems")
-        st.code(client_elect)
+        st.code(client_micro)
         st.code(client_optech)
         st.code(client_crit)
         st.stop()
@@ -79,7 +79,7 @@ def run():
     records = None
     go_doc = st.button("Populate Manufacturing Value Chain Example")
     if go_doc and not records:
-        records = populate_sample_data_figure_1(client_elect=client_elect,
+        records = populate_sample_data_figure_1(client_elect=client_micro,
                                                 client_optech=client_optech,
                                                 client_crit=client_crit)
 
