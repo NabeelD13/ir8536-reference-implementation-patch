@@ -1,3 +1,0 @@
-name: "Critical Infrastructure"
-description: "An ecosystem for a notional critical infrastructure industry"
-dataDir: "./data-files"  # Relative to this config file

@@ -6,7 +6,7 @@ investigating those links.
 
 The output of the script should look something like this:
 
-
+```
 Example, populating three ecosystems with linked records
 Please enter three base URLs to the APIs of three ecosystems.
 You can also enter just a port number, if you mean that the ecosystem API resides on localhost.
@@ -48,7 +48,7 @@ Employ link: http://localhost:8303/records/fetch/87F0AA8B37DBF5AAD5D810EE8B3FD5F
 					'ship': Microelectronics MEP-001 shipped item to: Operational Technology OT-001
 						'make': Microelectronics MEP-001 made 'chip-2000-0a888001'
 				'make': Operational Technology OT-001 made 'firmware-f8cd6cd2'
-
+```
 
 NOTICE
 

@@ -1,3 +1,0 @@
-name: "Arbitrary Additional Ecosystem"
-description: "An extra ecosystem for testing"
-dataDir: "./data-files"  # Relative to this config file

@@ -8,7 +8,7 @@ services:
       - "5984:5984"
     environment:
       - COUCHDB_USER=admin
-      - COUCHDB_PASSWORD=A25CE71E8FF8976E55
+      - COUCHDB_PASSWORD=changeme
     volumes:
       - couchdb_data:/opt/couchdb/data
 

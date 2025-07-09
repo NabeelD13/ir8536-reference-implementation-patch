@@ -22,13 +22,14 @@ from urllib.parse import urljoin
 
 import couchdb
 import toml
+import yaml
 from fastapi import Response, Request, HTTPException, Query
 from pydantic import BaseModel, Field
 from starlette.responses import RedirectResponse
 
 from .app import BackendRouter
 from nisttrace.pydantic_models import TraceabilityLink, TraceabilityRecord, EventTypeMapping, \
-    RecordLocationPair
+    RecordLocationPair, RecordTypes
 
 logger = logging.getLogger(__name__)
 
@@ -44,6 +45,7 @@ class CouchDbRouter(BackendRouter):
         super().__init__()
         self.couch: Optional[couchdb.Server] = None
         self.db_name: Optional[str] = None
+        self.config_file: Optional[Path] = None
 
     def configure(self,
                   username: str = None,
@@ -55,18 +57,19 @@ class CouchDbRouter(BackendRouter):
                   ) -> "CouchDbRouter":
 
         config = {}
-        config_file = Path(config_file) if config_file is not None else None
-        if config_file is None and Path("couchdb.toml").is_file():
-            config_file = Path("couchdb.toml")
-        if config_file and config_file.is_file():
-            logger.info(f"Reading CouchDB config from {config_file}")
-            config = toml.load(config_file)
+        if config_file is not None:
+            self.config_file = Path(config_file)
+            try:
+                with open(self.config_file) as r:
+                    config = yaml.safe_load(r)
+            except Exception as ex:
+                logger.warning(f"Could not load config file {self.config_file}: {ex}")
 
         username = username if username is not None else config.get("couchdb", {}).get("username")
         password = password if password is not None else config.get("couchdb", {}).get("password")
         hostname = hostname if hostname is not None else config.get("couchdb", {}).get("hostname", "localhost")
         port = port if port is not None else config.get("couchdb", {}).get("port", 5984)
-        self.db_name = db_name if db_name is not None else config.get("couchdb", {}).get("db_name", "ecodb")
+        self.db_name = db_name if db_name is not None else config.get("couchdb", {}).get("dbName", "ecodb")
         self.couch = couchdb.Server(f"http://{username}:{password}@{hostname}:{port}")
         try:
             with self.db_connect() as _:
@@ -115,7 +118,7 @@ async def info(request: Request) -> Dict:
         couchdb_msg = str(ex)
 
     response = {
-        "title":router.app.title,
+        "title": router.app.title,
         "description": "A CouchDB-backed ecosystem",
         "baseUrl": str(request.base_url),
         "recordCounts": meta,
@@ -182,7 +185,7 @@ async def records_fetch_path(hash_value: str) -> Optional[TraceabilityRecord]:
 
 
 @router.post("/records/create")
-async def records_create(request: Request, record: TraceabilityRecord) -> TraceabilityLink:
+async def records_create(request: Request, record: RecordTypes) -> TraceabilityLink:
     """
     Creates a new TraceabilityRecord object that is posted to it and returns a
     TraceabilityLink object in response.

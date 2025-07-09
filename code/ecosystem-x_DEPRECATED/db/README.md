@@ -1,1 +1,0 @@
-the DB folder is the persistent storage location for the ecosystem trusted data repository.

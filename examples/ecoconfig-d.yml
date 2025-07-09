@@ -1,0 +1,17 @@
+name: "Arbitrary Additional Ecosystem"
+description: "An extra ecosystem for testing"
+port: 8304
+
+dataBlockTypesDir: ./datablocktypes
+
+#storage: couchDb
+storage: textFileBased
+
+textFileBased:
+  dataDir: "./data/eco-d-files"  # Relative to this config file
+
+couchDb:
+  username: "admin"
+  password: "A25CE71E8FF8976E55"
+  hostname: "localhost"
+  dbName: "db-eco-a"

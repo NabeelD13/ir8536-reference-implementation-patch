@@ -18,3 +18,6 @@ COPY nisttrace nisttrace/
 COPY pyproject.toml setup.cfg ./
 RUN ./venv/bin/python3 -m pip install .
 
+ENTRYPOINT [ "./venv/bin/python3", "-m" ]
+#ENTRYPOINT [ "./venv/bin/python3", "-m", "nisttrace.backend.app", "-h" ]
+CMD [  "nisttrace.backend.app", "-h"  ]

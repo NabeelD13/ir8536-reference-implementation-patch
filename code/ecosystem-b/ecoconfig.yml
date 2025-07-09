@@ -1,3 +1,0 @@
-name: "Operational Technology"
-description: "An ecosystem for a notional optech industry"
-dataDir: "./data-files"  # Relative to this config file

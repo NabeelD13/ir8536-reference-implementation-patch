@@ -17,8 +17,9 @@ import logging
 import re
 from collections import defaultdict
 from hashlib import sha256
+from os import PathLike
 from pathlib import Path
-from typing import Optional, Dict, List, Annotated
+from typing import Optional, Dict, List, Annotated, Union
 from urllib.parse import urljoin
 
 import yaml
@@ -38,37 +39,39 @@ __email__ = "rharder@mitre.org"
 class TextRouter(BackendRouter):
     def __init__(self, ):
         super().__init__()
-        self.config_dir: Path = Path()
+        self.base_dir: Path = Path()  # Set later from config file if available
+        self.config_file: Optional[Path] = None
         self.config_data: Dict = {}
+        self._data_dir: Optional[Path] = None  # Cached value
 
-    def configure(self, config_dir: Path) -> "TextRouter":
+    def configure(self, config_file: Union[str, bytes, PathLike]) -> "TextRouter":
         """After instantiating, call this to configure the router based on the config file.
         It cannot be during instantiation because of some funny business with FastAPI.
         """
-        self.config_dir: Path = Path(config_dir) if config_dir is not None else Path()
-        config_file = self.config_dir / "ecoconfig.yml"
-        with open(config_file, "r") as f:
+        self.config_file = Path(config_file)
+        self.base_dir = self.config_file.parent
+        with open(self.config_file, "r") as f:
             self.config_data = yaml.safe_load(f)
-        logger.info(f"Using data directory: {self.data_dir}")
+        logger.info(f"Using config file: {self.config_file}")
 
     @property
     def data_dir(self) -> Path:
         """Returns the path to the directory where all the records are saved as text files.
         This is great during development, because it's easy to see the records you just saved,
         but you probably want something more secure for a production implementation."""
-        data_dir_val = self.config_data.get("dataDir")
-        if data_dir_val and self.config_dir:
-            path = self.config_dir.joinpath(data_dir_val).resolve()
-            path.mkdir(parents=True, exist_ok=True)
-            return path
-        elif self.config_dir.is_dir():
-            val = self.config_dir
-            logger.warning(f"No data dir specified - using config directory {val}")
-            return val
-        else:
-            val = Path()
-            logger.warning(f"No data dir specified - using current working directory {val}")
-            return val
+        if self._data_dir is None:
+            data_dir_val = self.config_data.get("textFileBased", {}).get("dataDir")
+
+            if data_dir_val is not None:
+                path = self.base_dir / data_dir_val
+                path.mkdir(parents=True, exist_ok=True)
+                self._data_dir = path
+            else:
+                path = self.base_dir / "data"
+                logger.warning(f"No data directory specified - using directory: {path.resolve()}")
+                self._data_dir = path
+
+        return self._data_dir
 
 
 router = TextRouter()
@@ -263,7 +266,8 @@ def records_fetch_all_path(request: Request, event_types: str = None) -> List[Re
 def data_block_types_fetch_all_query() -> dict[str, DataBlockDefinition]:
     """Find all the data block types that this ecosystem supports, and return their definitions."""
     result: dict[str, DataBlockDefinition] = {}
-    type_dir = router.config_dir / "datablocktypes"
+    type_dir = router.config_data.get("dataBlockTypesDir")
+    type_dir = router.base_dir / type_dir if type_dir is not None else router.base_dir
     if type_dir.is_dir():
         for candidate_file in type_dir.glob("*.yml"):
             try:

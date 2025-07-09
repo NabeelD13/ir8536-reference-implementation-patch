@@ -1,0 +1,17 @@
+name: "Name of Ecosystem or Industry"
+description: "An ecosystem for a notional industry"
+port: 8301
+
+dataBlockTypesDir: ./datablocktypes
+
+#storage: couchdb
+storage: textFileBased
+
+textFileBased:
+  dataDir: "./data/eco-x-files"  # Relative to this config file
+
+couchdb:
+  username: "admin"
+  password: "changeme"
+  hostname: "localhost"
+  dbName: "db-eco-a"

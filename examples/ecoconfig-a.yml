@@ -1,0 +1,17 @@
+name: "Micro Electronics"
+description: "An ecosystem for a notional micro electronics industry"
+port: 8301
+
+dataBlockTypesDir: ./datablocktypes
+
+#storage: couchdb
+storage: textFileBased
+
+textFileBased:
+  dataDir: "./data/eco-a-micro-files"  # Relative to this config file
+
+couchdb:
+  username: "admin"
+  password: "changeme"
+  hostname: "localhost"
+  dbName: "db-eco-a"

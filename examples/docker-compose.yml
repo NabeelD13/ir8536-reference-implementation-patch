@@ -5,15 +5,26 @@ volumes:
 
 services:
 
+  couchdb:
+    image: couchdb:latest
+    ports:
+      - "5984:5984"
+    environment:
+      - COUCHDB_USER=admin
+      - COUCHDB_PASSWORD=changeme
+    volumes:
+      - couchdb_data:/opt/couchdb/data
+
+
   eco-base: # All the Python code in this repository
     build:
-      context: .
-      dockerfile: Dockerfile
+      context: ../code
+      dockerfile: ../code/pythoncode/Dockerfile
       network: host
     working_dir: /app
     #    volumes:
     #      - nist-eco-data:/app/data
-#    command: "true"
+    #    command: "true"
     #    healthcheck:
     #      test: curl --fail http://localhost:8000/docs || exit 1
     #      interval: 5s
@@ -29,7 +40,9 @@ services:
       - "8303:8303"
     volumes:
       - ./ecosystem-c/data-dir:/app/data
-    entrypoint: [ ./venv/bin/python3, -m, pipenv, run, nist-eco, --eco-dir, /app/data, --port, "8303" ]
+    command: [ "nisttrace.backend.app", "--eco-dir", "/app/data", "--port", "8303" ]
+#    entrypoint: [ ./venv/bin/python3, -m, pipenv, run, nist-eco, --eco-dir, /app/data, --port, "8303" ]
+
 #    entrypoint: [ls, -l]
 #    healthcheck:
 #      test: curl --fail http://localhost:8303/health || exit 1
@@ -113,17 +126,6 @@ services:
 #      node, --eco-id, osc, --eco-name, "OSC Prototype Blockchain"
 #    ]
 #
-
-#  couchdb:
-#    image: couchdb:latest
-#    ports:
-#      - "5984:5984"
-#    environment:
-#      - COUCHDB_USER=admin
-#      - COUCHDB_PASSWORD=A25CE71E8FF8976E55
-#    volumes:
-#      - couchdb_data:/opt/couchdb/data
-
 
 
 

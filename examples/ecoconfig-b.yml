@@ -1,0 +1,17 @@
+name: "Operational Technology"
+description: "An ecosystem for a notional optech industry"
+port: 8302
+
+dataBlockTypesDir: ./datablocktypes
+
+#storage: couchDb
+storage: textFileBased
+
+textFileBased:
+  dataDir: "./data/eco-b-optech-files"  # Relative to this config file
+
+couchDb:
+  username: "admin"
+  password: "A25CE71E8FF8976E55"
+  hostname: "localhost"
+  dbName: "db-eco-a"
