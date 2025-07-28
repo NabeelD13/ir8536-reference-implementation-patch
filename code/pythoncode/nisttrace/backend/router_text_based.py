@@ -19,7 +19,7 @@ from collections import defaultdict
 from hashlib import sha256
 from os import PathLike
 from pathlib import Path
-from typing import Optional, Dict, List, Annotated, Union
+from typing import Optional, Dict, List, Annotated, Union, Any
 from urllib.parse import urljoin
 
 import yaml
@@ -70,7 +70,8 @@ class TextRouter(BackendRouter):
                 path = self.base_dir / "data"
                 logger.warning(f"No data directory specified - using directory: {path.resolve()}")
                 self._data_dir = path
-
+        else:
+            self._data_dir.mkdir(parents=True, exist_ok=True)
         return self._data_dir
 
 
@@ -89,7 +90,7 @@ def root():
 
 
 @router.get("/health")
-async def health_check():
+def health_check():
     """Health check to help with Docker deployments."""
 
     def pretend_extensive_health_check():
