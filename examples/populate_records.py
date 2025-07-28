@@ -4,6 +4,11 @@ Here is standalone example of posting records to three ecosystems,
 collecting their traceability links, linking them together, and
 investigating those links.
 
+This example uses none of the codebase provided in this repository.
+It is 100% restful HTTP calls with manually-created JSON records.
+It would be a good example to follow if you wanted to try this in
+another programming language.
+
 The output of the script should look something like this:
 
 ```
@@ -66,8 +71,6 @@ from typing import Tuple
 from urllib.parse import urljoin
 
 import requests
-
-logger = logging.getLogger(__name__)
 
 __author__ = "Robert Harder, PhD"
 __email__ = "rharder@mitre.org"

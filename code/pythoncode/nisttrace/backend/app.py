@@ -45,6 +45,7 @@ class BackendRouter(APIRouter):
         self.app: Optional[couchdb.Server] = None
 
 
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--host", type=str, default="127.0.0.1", help="Host address")
@@ -88,6 +89,8 @@ def main():
         description=app_descr,
         version="0.1.0",
     )
+
+
 
     # Run CouchDB version
     if config_data.get("storage") == "couchdb":
