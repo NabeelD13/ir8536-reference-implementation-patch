@@ -29,6 +29,7 @@ import yaml
 from fastapi import FastAPI, Response, Request, HTTPException, Query, APIRouter
 from starlette.responses import RedirectResponse
 
+from nisttrace.config_data import ConfigData
 from nisttrace.pydantic_models import TraceabilityLink, TraceabilityRecord, EventTypeMapping, \
     RecordLocationPair
 
@@ -45,76 +46,72 @@ class BackendRouter(APIRouter):
         self.app: Optional[couchdb.Server] = None
 
 
-
 def main():
+    DEFAULT_NAME = "Untitled"
+    DEFAULT_DESCRIPTION = "No description"
+    DEFAULT_HOST = "0.0.0.0"
+    DEFAULT_PORT = 8000
+
     parser = argparse.ArgumentParser()
-    parser.add_argument("--host", type=str, default="127.0.0.1", help="Host address")
-    # parser.add_argument("-p", "--port", type=int, default=8000, help="Port number")
-    # parser.add_argument("--reload", action="store_true", help="Enable auto-reload")
-    # parser.add_argument("-n", "--name", default="Unnamed", type=str, help="Name of this ecosystem")
-    # parser.add_argument("--couchdb", action="store_true", help="Use CouchDB")
-    # parser.add_argument("-e", "--eco-dir", type=str, help="Ecosystem configuration directory")
+    parser.add_argument("--host", type=str, help="Host address")
+    parser.add_argument("-p", "--port", type=int, help="Port number")
+    parser.add_argument("-n", "--name", type=str, help="Name of this ecosystem")
+    parser.add_argument("-d", "--description", type=str, help="Description of this ecosystem")
     parser.add_argument("-c", "--config", type=str, help="Configuration file location")
+    parser.add_argument("--data-dir", type=str,
+                        help="Data directory if using file-based storage")
+    parser.add_argument("--data-blocks", type=str,
+                        help="Directory where data block type definitions are stored")
     args = parser.parse_args()
 
-    # Need to get a few parameters from the config file
-    # if args.eco_dir:
-    #     config_dir: Path = Path(args.eco_dir) if args.eco_dir else Path()
-    #     config_file = config_dir / "ecoconfig.yml"
-    #     try:
-    #         with open(config_file, "r") as f:
-    #             config_data = yaml.safe_load(f)
-    #     except FileNotFoundError:
-    #         print(f"Could not find config file {config_file.resolve()}", file=sys.stderr)
-    #         parser.print_help()
-    #         sys.exit(1)
     if args.config:
-        config_file = Path(args.config)
-        try:
-            with open(config_file, "r") as f:
-                config_data = yaml.safe_load(f)
-        except FileNotFoundError:
-            print(f"Could not load config file {config_file.resolve()}", file=sys.stderr)
-            parser.print_help()
-            sys.exit(2)
+        # Load from config file
+        config_data = ConfigData(filename=args.config)
     else:
-        print("No configuration file specified or found.", file=sys.stderr)
-        parser.print_help()
-        sys.exit(3)
+        # Else load defaults
+        config_data = ConfigData()
+        config_data.set_runtime_override("name", DEFAULT_NAME)
+        config_data.set_runtime_override("description", DEFAULT_DESCRIPTION)
+        config_data.set_runtime_override("port", DEFAULT_PORT)
+        config_data.set_runtime_override("host", DEFAULT_HOST)
 
-    app_title = config_data.get("name")
-    app_descr = config_data.get("description")
+    # Command Line options override config file
+    if args.name:
+        config_data.set_runtime_override("name", args.name)
+    if args.description:
+        config_data.set_runtime_override("description", args.description)
+    if args.port:
+        config_data.set_runtime_override("port", args.port)
+    if args.host:
+        config_data.set_runtime_override("host", args.host)
+    if args.data_dir:
+        config_data.set_runtime_override("/textFileBased/dataDir", args.data_dir)
+    if args.data_blocks:
+        config_data.set_runtime_override("dataBlockTypesDir", args.data_blocks)
+
     app = FastAPI(
-        title=app_title,
-        description=app_descr,
+        title=config_data.get("name"),
+        description=config_data.get("description"),
         version="0.1.0",
     )
-
-
 
     # Run CouchDB version
     if config_data.get("storage") == "couchdb":
         from nisttrace.backend.router_couchdb_based import router as couchdb_router
-
         couchdb_router.app = app
-        couchdb_router.configure(config_file=config_file)
+        couchdb_router.configure(config=config_data)
         app.include_router(couchdb_router)
 
     # Run Text-file version
-    elif config_data.get("storage") == "textFileBased":
+    elif config_data.get("storage") == "textFileBased" or not config_data.get("storage"):
         from nisttrace.backend.router_text_based import router as text_router
 
         text_router.app = app
-        text_router.configure(config_file=config_file)
+        text_router.configure(config=config_data)
         app.include_router(text_router)
-    else:
-        print("No storage specified or found.", file=sys.stderr)
-        sys.exit(5)
 
-    port = int(config_data.get("port"))
-
-    print(f"Starting {app_title}")
-    uvicorn.run(app, host=args.host, port=port)
+    print(f"Starting {config_data.get('name')}")
+    uvicorn.run(app, host=config_data.get('host'), port=config_data.get('port'))
 
 
 if __name__ == "__main__":

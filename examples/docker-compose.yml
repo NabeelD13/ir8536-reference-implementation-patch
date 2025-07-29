@@ -9,8 +9,8 @@ services:
     build:
       context: ../code/pythoncode
       dockerfile: Dockerfile
-    network: "slirp4netns:allow_host_loopback=true"
-#    network: host
+      network: "slirp4netns:allow_host_loopback=true"
+    #      network: host
     working_dir: /app
     healthcheck:
       test: curl --fail http://localhost:8301/health || exit 1
@@ -26,3 +26,13 @@ services:
       - ./data:/app/data
       - ./ecoconfig-a.yml:/app/ecoconfig.yml:r
 
+
+#  couchdb:
+#    image: couchdb:latest
+#    ports:
+#      - "5984:5984"
+#    environment:
+#      - COUCHDB_USER=admin
+#      - COUCHDB_PASSWORD=changeme
+#    volumes:
+#      - couchdb-data:/opt/couchdb/data
