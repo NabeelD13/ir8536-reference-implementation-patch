@@ -8,8 +8,8 @@ services:
 
   web-frontend:
     build:
-      context: ../code/pythoncode
-      dockerfile: Dockerfile
+      context: ../../code/pythoncode
+      dockerfile: ../../code/pythoncode/Dockerfile
       network: "slirp4netns:allow_host_loopback=true"
     #      network: host
     working_dir: /app
@@ -22,8 +22,8 @@ services:
 
   eco-a-micro:
     build:
-      context: ../code/pythoncode
-      dockerfile: Dockerfile
+      context: ../../code/pythoncode
+      dockerfile: ../../code/pythoncode/Dockerfile
       network: "slirp4netns:allow_host_loopback=true"
     #      network: host
     working_dir: /app
@@ -37,8 +37,8 @@ services:
 
   eco-b-micro:
     build:
-      context: ../code/pythoncode
-      dockerfile: Dockerfile
+      context: ../../code/pythoncode
+      dockerfile: ../../code/pythoncode/Dockerfile
       network: "slirp4netns:allow_host_loopback=true"
     #      network: host
     working_dir: /app
@@ -52,8 +52,8 @@ services:
 
   eco-c-micro:
     build:
-      context: ../code/pythoncode
-      dockerfile: Dockerfile
+      context: ../../code/pythoncode
+      dockerfile: ../../code/pythoncode/Dockerfile
       network: "slirp4netns:allow_host_loopback=true"
     #      network: host
     working_dir: /app
