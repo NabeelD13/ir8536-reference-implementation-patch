@@ -27,6 +27,7 @@ from fastapi import Response, Request, HTTPException, Query
 from starlette.responses import RedirectResponse
 
 from nisttrace.backend.app import BackendRouter
+from nisttrace.config_data import ConfigData
 from nisttrace.pydantic_models import TraceabilityLink, TraceabilityRecord, EventTypeMapping, \
     RecordLocationPair, RecordTypes, DataBlockDefinition
 
@@ -39,20 +40,17 @@ __email__ = "rharder@mitre.org"
 class TextRouter(BackendRouter):
     def __init__(self, ):
         super().__init__()
-        self.base_dir: Path = Path()  # Set later from config file if available
-        self.config_file: Optional[Path] = None
-        self.config_data: Dict = {}
+        self.config_data: ConfigData = ConfigData()
         self._data_dir: Optional[Path] = None  # Cached value
 
-    def configure(self, config_file: Union[str, bytes, PathLike]) -> "TextRouter":
+    def configure(self, config: ConfigData = None) -> "TextRouter":
         """After instantiating, call this to configure the router based on the config file.
         It cannot be during instantiation because of some funny business with FastAPI.
         """
-        self.config_file = Path(config_file)
-        self.base_dir = self.config_file.parent
-        with open(self.config_file, "r") as f:
-            self.config_data = yaml.safe_load(f)
-        logger.info(f"Using config file: {self.config_file}")
+        if config is not None:
+            self.config_data = config
+            self._data_dir = None  # Clear cached value
+        logger.info(f"Using data directory {self.data_dir}")
 
     @property
     def data_dir(self) -> Path:
@@ -60,14 +58,11 @@ class TextRouter(BackendRouter):
         This is great during development, because it's easy to see the records you just saved,
         but you probably want something more secure for a production implementation."""
         if self._data_dir is None:
-            data_dir_val = self.config_data.get("textFileBased", {}).get("dataDir")
-
+            data_dir_val = self.config_data.get_directory_relative_to_config_file(("/textFileBased/dataDir"))
             if data_dir_val is not None:
-                path = self.base_dir / data_dir_val
-                path.mkdir(parents=True, exist_ok=True)
-                self._data_dir = path
+                self._data_dir = data_dir_val
             else:
-                path = self.base_dir / "data"
+                path = self.config_data.base_directory / "data"
                 logger.warning(f"No data directory specified - using directory: {path.resolve()}")
                 self._data_dir = path
         else:

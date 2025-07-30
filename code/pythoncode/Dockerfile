@@ -5,9 +5,6 @@ RUN python3 -m venv venv
 RUN ./venv/bin/python3 -m pip install --upgrade pip
 RUN ./venv/bin/python3 -m pip install pipenv
 
-#COPY lib lib
-RUN #./venv/bin/python3 -m pip install lib/*.whl
-
 COPY Pipfile  ./
 RUN ./venv/bin/python3 -m pipenv lock
 RUN ./venv/bin/python3 -m pipenv sync

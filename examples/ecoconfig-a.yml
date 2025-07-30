@@ -1,6 +1,7 @@
 name: "Micro Electronics"
 description: "An ecosystem for a notional micro electronics industry"
 port: 8301
+host: 0.0.0.0
 
 dataBlockTypesDir: ./datablocktypes
 

@@ -5,20 +5,28 @@ volumes:
   couchdb-data:
 
 services:
+
+  web-frontend:
+    build:
+      context: ../code/pythoncode
+      dockerfile: Dockerfile
+      network: "slirp4netns:allow_host_loopback=true"
+    #      network: host
+    working_dir: /app
+    ports:
+      - "8300:8300"
+    command: [ "streamlit", "run", "nisttrace/frontend/Home.py", "--server.port", "8300" ]
+    volumes:
+      - ./data:/app/data
+
+
   eco-a-micro:
     build:
       context: ../code/pythoncode
       dockerfile: Dockerfile
-    network: "slirp4netns:allow_host_loopback=true"
-#    network: host
+      network: "slirp4netns:allow_host_loopback=true"
+    #      network: host
     working_dir: /app
-    healthcheck:
-      test: curl --fail http://localhost:8301/health || exit 1
-      interval: 60s
-      retries: 3
-      start_period: 20s
-      timeout: 10s
-    restart: on-failure
     ports:
       - "8301:8301"
     command: [ "nisttrace.backend.app", "--config", "ecoconfig.yml" ]
@@ -26,3 +34,44 @@ services:
       - ./data:/app/data
       - ./ecoconfig-a.yml:/app/ecoconfig.yml:r
 
+
+  eco-b-micro:
+    build:
+      context: ../code/pythoncode
+      dockerfile: Dockerfile
+      network: "slirp4netns:allow_host_loopback=true"
+    #      network: host
+    working_dir: /app
+    ports:
+      - "8302:8302"
+    command: [ "nisttrace.backend.app", "--config", "ecoconfig.yml" ]
+    volumes:
+      - ./data:/app/data
+      - ./ecoconfig-b.yml:/app/ecoconfig.yml:r
+
+
+  eco-c-micro:
+    build:
+      context: ../code/pythoncode
+      dockerfile: Dockerfile
+      network: "slirp4netns:allow_host_loopback=true"
+    #      network: host
+    working_dir: /app
+    ports:
+      - "8303:8303"
+    command: [ "nisttrace.backend.app", "--config", "ecoconfig.yml" ]
+    volumes:
+      - ./data:/app/data
+      - ./ecoconfig-c.yml:/app/ecoconfig.yml:r
+
+
+
+#  couchdb:
+#    image: couchdb:latest
+#    ports:
+#      - "5984:5984"
+#    environment:
+#      - COUCHDB_USER=admin
+#      - COUCHDB_PASSWORD=changeme
+#    volumes:
+#      - couchdb-data:/opt/couchdb/data

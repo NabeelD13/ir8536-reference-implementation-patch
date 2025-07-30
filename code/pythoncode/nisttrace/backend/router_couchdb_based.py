@@ -30,6 +30,7 @@ from starlette.responses import RedirectResponse
 from .app import BackendRouter
 from nisttrace.pydantic_models import TraceabilityLink, TraceabilityRecord, EventTypeMapping, \
     RecordLocationPair, RecordTypes
+from ..config_data import ConfigData
 
 logger = logging.getLogger(__name__)
 
@@ -53,17 +54,8 @@ class CouchDbRouter(BackendRouter):
                   hostname: str = None,
                   port: int = None,
                   db_name: str = None,
-                  config_file: Union[str, bytes, PathLike] = None,
+                  config: ConfigData = None,
                   ) -> "CouchDbRouter":
-
-        config = {}
-        if config_file is not None:
-            self.config_file = Path(config_file)
-            try:
-                with open(self.config_file) as r:
-                    config = yaml.safe_load(r)
-            except Exception as ex:
-                logger.warning(f"Could not load config file {self.config_file}: {ex}")
 
         username = username if username is not None else config.get("couchdb", {}).get("username")
         password = password if password is not None else config.get("couchdb", {}).get("password")
