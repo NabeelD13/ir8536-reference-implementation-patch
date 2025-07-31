@@ -1,6 +1,9 @@
 name: "Operational Technology"
 description: "An ecosystem for a notional optech industry"
-port: 8302
+port: 8302  # The port number on which to listen for API calls
+#host: 0.0.0.0  # The network interface on which to bind (0.0.0.0 for all interfaces)
+#resourceLinkBaseUrl: http://host.containers.internal:8302  # The override for how resource links should be constructed
+
 
 dataBlockTypesDir: ./datablocktypes
 

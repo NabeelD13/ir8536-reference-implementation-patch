@@ -112,7 +112,7 @@ def info(request: Request) -> Dict:
     response = {
         "title": router.config_data.get("name"),
         "description": router.config_data.get("description"),
-        "baseUrl": str(request.base_url),
+        "baseUrl": str(router.base_url(request)),
         "recordCounts": meta,
     }
 
@@ -213,7 +213,7 @@ def records_create(request: Request, record: RecordTypes) -> TraceabilityLink:
         raise HTTPException(500, detail=f"Could not save data: {type(ex)} {str(ex)}")
 
     # Step 3: Create traceability link
-    link = create_traceability_link(request=request, hash=perm_hash)
+    link = router.create_traceability_link(request=request, hash=perm_hash)
     return link
 
 
@@ -252,7 +252,7 @@ def records_fetch_all_path(request: Request, event_types: str = None) -> List[Re
             _rec = TraceabilityRecord.validate_based_on_event_type(_rec_bytes.decode())
 
             # Recreate the traceability link based on the hash
-            _link = create_traceability_link(request=request, hash=_hash)
+            _link = router.create_traceability_link(request=request, hash=_hash)
 
             response.append(RecordLocationPair(record=_rec, link=_link))
     return response
@@ -287,14 +287,6 @@ def data_block_types_fetch_all_query() -> dict[str, DataBlockDefinition]:
 # ########################
 # S U P P O R T
 #
-
-def create_traceability_link(request: Request, hash: str) -> TraceabilityLink:
-    """Creates a permanent link based on the base URL for the endpoint calling it."""
-    absolute_url = urljoin(str(request.base_url), router.url_path_for("records_fetch_path", hash_value=hash))
-    return TraceabilityLink(
-        resource_link=absolute_url,
-        resource_hash=hash
-    )
 
 
 def new_path_from_hash(hash: str, event_type: str = None) -> Path:
