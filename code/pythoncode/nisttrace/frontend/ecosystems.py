@@ -12,6 +12,7 @@ Rights in Data-General Clause 52.227-14, Alt. IV (DEC 2007)
 """
 import json
 import logging
+import traceback
 from typing import Dict, Optional, Tuple, List, Iterable
 
 import pandas as pd
@@ -35,8 +36,8 @@ def run():
     handle_default_page()
 
 
-def handle_default_page():
-    selected_ecosystem, eclient = show_choose_ecosystem_widget()
+def handle_default_page(eco_urls: list[str] = None):
+    selected_ecosystem, eclient = show_choose_ecosystem_widget(eco_urls)
 
     # # Load ecosystems
     # ecosystems = await load_ecosystems()
@@ -65,9 +66,32 @@ def handle_default_page():
 #         st.session_state.selected_ecosystem = None
 #     return None, None
 
-def show_choose_ecosystem_widget() -> Tuple[Optional[EcoMeta], Optional[ApiClient]]:
-    """Lets users add ecosystems by adding the base url or port"""
+def show_choose_ecosystem_widget(eco_urls: list[str] = None) -> Tuple[Optional[EcoMeta], Optional[ApiClient]]:
+    """Lets users add ecosystems by adding the base url or port.
+    Accepts a list of recommended ecosystems to try.
+    """
     ecosystems = load_ecosystems()
+
+    def _guess_eco_from_url(_url) -> Optional[EcoMeta]:
+        eco = EcoMeta(baseurl=_url)
+        eclient = ApiClient(baseurl=eco.baseurl)
+        try:
+            eco.info = eclient.fetch_info()
+        except Exception as ex:
+            st.warning(f"Error connecting to {eclient.baseurl}: {ex} ({_url})")
+        else:
+            eco.name = eco.info.get("title")
+        return eco
+
+    # Try any ecosystems that were passed in
+    if eco_urls:
+        for _e_url in eco_urls:
+            _eco = _guess_eco_from_url(_e_url)
+            if _eco:
+                ecosystems[_eco.name] = _eco
+                save_ecosystems(ecosystems.values())
+            st.code(_eco)
+
     add_eco = st.text_input("Add an ecosystem base URL or a port number for localhost access.")
     if add_eco:
         try:
@@ -77,14 +101,8 @@ def show_choose_ecosystem_widget() -> Tuple[Optional[EcoMeta], Optional[ApiClien
             ...
         base_url = add_eco
         st.caption(f"You added {base_url}")
-        eco = EcoMeta(baseurl=base_url)
-        eclient = ApiClient(baseurl=base_url)
-        try:
-            eco.info = eclient.fetch_info()
-        except Exception as ex:
-            st.warning(f"Error connecting to {eclient.baseurl}: {ex}")
-        else:
-            eco.name = eco.info.get("title")
+        eco = _guess_eco_from_url(base_url)
+        if eco:
             ecosystems[eco.name] = eco
             save_ecosystems(ecosystems.values())
 

@@ -112,7 +112,7 @@ async def info(request: Request) -> Dict:
     response = {
         "title": router.app.title,
         "description": "A CouchDB-backed ecosystem",
-        "baseUrl": str(request.base_url),
+        "baseUrl": str(router.base_url()),
         "recordCounts": meta,
         "couchDb": couchdb_msg,
     }
@@ -199,7 +199,7 @@ async def records_create(request: Request, record: RecordTypes) -> TraceabilityL
         assert result[0] == perm_hash
 
     # Step 4: Create traceability link
-    link = create_traceability_link(request=request, hash=perm_hash)
+    link = router.create_traceability_link(request=request, hash=perm_hash)
     return link
 
 
@@ -233,7 +233,7 @@ async def records_fetch_all_path(request: Request, event_types: str = None) -> L
             for doc in db.find({'selector': {'event_type': _type}}):
                 couch_rec = CouchRecord.model_validate(doc)
                 _rec = TraceabilityRecord.validate_based_on_event_type(base64.b64decode(couch_rec.permanent_b64_bytes))
-                _link = create_traceability_link(request=request, hash=couch_rec.permanent_hash)
+                _link = router.create_traceability_link(request=request, hash=couch_rec.permanent_hash)
                 response.append(RecordLocationPair(record=_rec, link=_link))
 
         return response
@@ -243,13 +243,13 @@ async def records_fetch_all_path(request: Request, event_types: str = None) -> L
 # S U P P O R T
 #
 
-def create_traceability_link(request: Request, hash: str) -> TraceabilityLink:
-    """Creates a permanent link based on the base URL for the endpoint calling it."""
-    absolute_url = urljoin(str(request.base_url), router.url_path_for("records_fetch_path", hash_value=hash))
-    return TraceabilityLink(
-        resource_link=absolute_url,
-        resource_hash=hash
-    )
+# def create_traceability_link(request: Request, hash: str) -> TraceabilityLink:
+#     """Creates a permanent link based on the base URL for the endpoint calling it."""
+#     absolute_url = urljoin(str(request.base_url), router.url_path_for("records_fetch_path", hash_value=hash))
+#     return TraceabilityLink(
+#         resource_link=absolute_url,
+#         resource_hash=hash
+#     )
 
 
 def load_record_count_meta() -> Dict[str, int]:

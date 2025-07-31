@@ -44,12 +44,31 @@ class BackendRouter(APIRouter):
         """ """
         super().__init__()
         self.app: Optional[couchdb.Server] = None
+        self.config_data: Optional[ConfigData] = None
+
+    def base_url(self, request: Request = None):
+        base_url = self.config_data.get("resourceLinkBaseUrl")
+        if base_url is not None:
+            return base_url
+        if request is None:
+            logger.warning("Cannot determine a base URL with resourceLinkBaseUrl in "
+                           "the config file or a Request object being provided.")
+        else:
+            return request.base_url
+
+    def create_traceability_link(self, request: Request, hash: str) -> TraceabilityLink:
+        """Creates a permanent link based on the base URL for the endpoint calling it."""
+        absolute_url = urljoin(self.base_url(request), self.url_path_for("records_fetch_path", hash_value=hash))
+        return TraceabilityLink(
+            resource_link=absolute_url,
+            resource_hash=hash
+        )
 
 
 def main():
     DEFAULT_NAME = "Untitled"
     DEFAULT_DESCRIPTION = "No description"
-    DEFAULT_HOST = "0.0.0.0"
+    DEFAULT_HOST = "127.0.0.1"
     DEFAULT_PORT = 8000
 
     parser = argparse.ArgumentParser()
@@ -57,6 +76,8 @@ def main():
     parser.add_argument("-p", "--port", type=int, help="Port number")
     parser.add_argument("-n", "--name", type=str, help="Name of this ecosystem")
     parser.add_argument("-d", "--description", type=str, help="Description of this ecosystem")
+    parser.add_argument("--rsrc-link-base-url", type=str,
+                        help="Override the base URL used in creating resource links.")
     parser.add_argument("-c", "--config", type=str, help="Configuration file location")
     parser.add_argument("--data-dir", type=str,
                         help="Data directory if using file-based storage")
@@ -88,6 +109,8 @@ def main():
         config_data.set_runtime_override("/textFileBased/dataDir", args.data_dir)
     if args.data_blocks:
         config_data.set_runtime_override("dataBlockTypesDir", args.data_blocks)
+    if args.rsrc_link_base_url:
+        config_data.set_runtime_override("resourceLinkBaseUrl", args.rsrc_link_base_url)
 
     app = FastAPI(
         title=config_data.get("name"),

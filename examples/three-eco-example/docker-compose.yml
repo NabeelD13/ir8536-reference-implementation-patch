@@ -5,63 +5,57 @@ volumes:
   couchdb-data:
 
 services:
+  base:
+    build:
+      context: ../../code/pythoncode
+      dockerfile: ../../code/pythoncode/Dockerfile
+      network: "slirp4netns:allow_host_loopback=true"
+    #      network: host
+    working_dir: /app
+    volumes:
+      - ./data:/app/data
 
   web-frontend:
-    build:
-      context: ../../code/pythoncode
-      dockerfile: ../../code/pythoncode/Dockerfile
-      network: "slirp4netns:allow_host_loopback=true"
-    #      network: host
-    working_dir: /app
+    extends:
+      service: base
     ports:
       - "8300:8300"
-    command: [ "streamlit", "run", "nisttrace/frontend/Home.py", "--server.port", "8300" ]
-    volumes:
-      - ./data:/app/data
+    command: [ "streamlit", "run", "nisttrace/frontend/Home.py", "--server.port", "8300",
+               "--",  # This ends streamlit args and begins passing args to the app
+               "--eco",
+               "http://host.containers.internal:8301,http://host.containers.internal:8302,http://host.containers.internal:8303", ]
 
 
-  eco-a-micro:
-    build:
-      context: ../../code/pythoncode
-      dockerfile: ../../code/pythoncode/Dockerfile
-      network: "slirp4netns:allow_host_loopback=true"
-    #      network: host
-    working_dir: /app
+  eco-a:
+    extends:
+      service: base
     ports:
       - "8301:8301"
-    command: [ "nisttrace.backend.app", "--config", "ecoconfig.yml" ]
+    command: [ "nisttrace.backend.app", "--config", "ecoconfig.yml",
+               "--rsrc-link-base-url","http://host.containers.internal:8301" ]
     volumes:
-      - ./data:/app/data
       - ./ecoconfig-a.yml:/app/ecoconfig.yml:r
 
 
-  eco-b-micro:
-    build:
-      context: ../../code/pythoncode
-      dockerfile: ../../code/pythoncode/Dockerfile
-      network: "slirp4netns:allow_host_loopback=true"
-    #      network: host
-    working_dir: /app
+  eco-b:
+    extends:
+      service: base
     ports:
       - "8302:8302"
-    command: [ "nisttrace.backend.app", "--config", "ecoconfig.yml" ]
+    command: [ "nisttrace.backend.app", "--config", "ecoconfig.yml",
+               "--rsrc-link-base-url","http://host.containers.internal:8302" ]
     volumes:
-      - ./data:/app/data
       - ./ecoconfig-b.yml:/app/ecoconfig.yml:r
 
 
-  eco-c-micro:
-    build:
-      context: ../../code/pythoncode
-      dockerfile: ../../code/pythoncode/Dockerfile
-      network: "slirp4netns:allow_host_loopback=true"
-    #      network: host
-    working_dir: /app
+  eco-c:
+    extends:
+      service: base
     ports:
       - "8303:8303"
-    command: [ "nisttrace.backend.app", "--config", "ecoconfig.yml" ]
+    command: [ "nisttrace.backend.app", "--config", "ecoconfig.yml",
+               "--rsrc-link-base-url","http://host.containers.internal:8303" ]
     volumes:
-      - ./data:/app/data
       - ./ecoconfig-c.yml:/app/ecoconfig.yml:r
 
 

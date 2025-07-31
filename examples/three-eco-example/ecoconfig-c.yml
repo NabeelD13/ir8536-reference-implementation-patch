@@ -1,6 +1,9 @@
 name: "Critical Infrastructure"
 description: "An ecosystem for a notional critical infrastructure industry"
-port: 8303
+port: 8303  # The port number on which to listen for API calls
+#host: 0.0.0.0  # The network interface on which to bind (0.0.0.0 for all interfaces)
+#resourceLinkBaseUrl: http://host.containers.internal:8303  # The override for how resource links should be constructed
+
 
 dataBlockTypesDir: ./datablocktypes
 
