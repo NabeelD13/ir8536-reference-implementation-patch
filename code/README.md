@@ -36,7 +36,7 @@ $ python3 -m pipenv shell
 (pythoncode) $ pip install -e .
 ```
 
-### Running the Code
+### Running the Backend Code
 
 There are several things to get up and running. To run an instance of
 a backend ecosystem, use a command such as:
@@ -45,6 +45,15 @@ a backend ecosystem, use a command such as:
 $ python3 -m pipenv shell
 (pythoncode) $ nist-eco --config ecoconfig-a.yml
 ```
+
+Or alternately:
+
+```shell
+$ python3 -m pipenv shell
+(pythoncode) $ python3 nisttrace/backend/app.py --config ecoconfig-a.yml
+```
+
+### Running the Frontend Web Page
 
 To run the sample web front end, that requires launching the `streamlit`
 web server and pointing to the home page:

@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
-Ecosystems that we know about
+Some helper functions for loading and displaying
+ecosystems based on the backend in this project.
 
 NOTICE
 
@@ -37,13 +38,8 @@ def run():
 
 
 def handle_default_page(eco_urls: list[str] = None):
+    # Step 1: Show ecosystem table
     selected_ecosystem, eclient = show_choose_ecosystem_widget(eco_urls)
-
-    # # Load ecosystems
-    # ecosystems = await load_ecosystems()
-    #
-    # # Step 1: Display list
-    # selected_ecosystem = await part1_display_ecosystems(ecosystems)
 
     # Step 2: Display eco info
     if selected_ecosystem:
@@ -53,26 +49,16 @@ def handle_default_page(eco_urls: list[str] = None):
             part3_display_single_record(rec_loc)
 
 
-# def show_choose_ecosystem_widget_orig() -> Tuple[Optional[EcoMeta], Optional[ApiClient]]:
-#     ecosystems = load_ecosystems()
-#     selected_ecosystem = part1_display_ecosystems(ecosystems)
-#     if selected_ecosystem:
-#         st.session_state.selected_ecosystem = selected_ecosystem
-#         eclient = ApiClient(base_url=selected_ecosystem.base_url)
-#         st.session_state.eclient = eclient
-#         return selected_ecosystem, eclient
-#     else:
-#         st.session_state.eclient = None
-#         st.session_state.selected_ecosystem = None
-#     return None, None
-
 def show_choose_ecosystem_widget(eco_urls: list[str] = None) -> Tuple[Optional[EcoMeta], Optional[ApiClient]]:
-    """Lets users add ecosystems by adding the base url or port.
-    Accepts a list of recommended ecosystems to try.
+    """
+    Lets users add ecosystems by adding the base url or port.
+    Accepts a list of recommended ecosystems to try that we use when we're launching the Docker example
+    with three ecosystems.
     """
     ecosystems = load_ecosystems()
 
     def _guess_eco_from_url(_url) -> Optional[EcoMeta]:
+        """Try to load ecosystem data based on a base URL."""
         eco = EcoMeta(baseurl=_url)
         eclient = ApiClient(baseurl=eco.baseurl)
         try:
@@ -83,7 +69,7 @@ def show_choose_ecosystem_widget(eco_urls: list[str] = None) -> Tuple[Optional[E
             eco.name = eco.info.get("title")
         return eco
 
-    # Try any ecosystems that were passed in
+    # Try any ecosystems that were passed in as arguments
     if eco_urls:
         for _e_url in eco_urls:
             _eco = _guess_eco_from_url(_e_url)
@@ -92,6 +78,7 @@ def show_choose_ecosystem_widget(eco_urls: list[str] = None) -> Tuple[Optional[E
                 save_ecosystems(ecosystems.values())
             st.code(_eco)
 
+    # Make a text field where a user can add an ecosystem base URL.
     add_eco = st.text_input("Add an ecosystem base URL or a port number for localhost access.")
     if add_eco:
         try:
@@ -106,6 +93,7 @@ def show_choose_ecosystem_widget(eco_urls: list[str] = None) -> Tuple[Optional[E
             ecosystems[eco.name] = eco
             save_ecosystems(ecosystems.values())
 
+    # Show some stats about the selected ecosytem
     selected_ecosystem = part1_display_ecosystems(ecosystems)
     if selected_ecosystem:
         st.session_state.selected_ecosystem = selected_ecosystem
@@ -278,31 +266,5 @@ def save_ecosystems(ecos: Iterable[EcoMeta]):
         json.dump([e.model_dump() for e in ecos], f, indent=2)
 
 
-#
-#
-# async def create_user_account(user_id: str) -> AccountKeys:
-#     # Create new account
-#     acct_keys = KeyUtility.generate_new_account_keys(user_id)
-#     print(f"Adding Account for userId={acct_keys.user_id} to blockchain...")
-#     client = TendermintHttpClient()
-#     resp = await client.add_account(user_id=acct_keys.user_id,
-#                                     pub_key=acct_keys.public_signing_key_bytes,
-#                                     priv_key=acct_keys.private_signing_key_bytes,
-#                                     await_confirmation=True)
-#     if resp.success:
-#         KeyUtility.add_account_keys(keys=acct_keys, filename=ACCOUNTS_FILE)
-#
-#     if not resp.success:
-#         print(f"Error adding account: {resp.error}")
-#
-#     return acct_keys
-
-
-# def launch_eco():
-#     asyncio.get_event_loop().run_until_complete(run())
-#     # asyncio.get_event_loop().call_soon_threadsafe(run)
-
-
 if __name__ == "__main__":
-    # asyncio.run(run())
     run()
