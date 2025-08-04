@@ -2,7 +2,11 @@ name: "Micro Electronics"
 description: "An ecosystem for a notional micro electronics industry"
 port: 8301  # The port number on which to listen for API calls
 #host: 0.0.0.0  # The network interface on which to bind (0.0.0.0 for all interfaces)
-#resourceLinkBaseUrl: http://host.containers.internal:8301  # The override for how resource links should be constructed
+
+# The override for how resource links should be constructed.
+# This comes into play especially if hosted through containers or other web proxies
+# wherein Python has no way to know what the "real" hostname ought to be.
+#resourceLinkBaseUrl: http://host.containers.internal:8301
 
 dataBlockTypesDir: ./datablocktypes
 

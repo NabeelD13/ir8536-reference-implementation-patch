@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-Pydantic models for the data.
+Pydantic models for the ecosystem data. These are not strictly necessary -- just aids to help
+in Python development. The entire ecosystem can be accessed with just manually-create json
+files as well.
 
 NOTICE
 
