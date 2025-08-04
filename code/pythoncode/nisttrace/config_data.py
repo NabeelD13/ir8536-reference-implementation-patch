@@ -9,7 +9,7 @@ This is done by observing the modification date on the file on the local filesys
 whenever the modification date is newer than the last time it was read.
 
 If a config file is not provided as a backing, this class will still function by returning no values for whatever
-keys are asked of it.
+keys are asked of it, basically acting like an empty dictionary.
 """
 import logging
 import warnings
@@ -21,10 +21,6 @@ from typing import Optional, Union, Any, Dict, List
 
 import yaml
 from colorama import Fore, Style
-
-_BLUE = Fore.BLUE
-_GREEN = Fore.GREEN
-_RESET = Style.RESET_ALL
 
 __author__ = "Robert Harder"
 __email__ = "rharder@mitre.org"

@@ -5,7 +5,7 @@ This represents code that would be for implementing the traceability features
 in some kind of industry application.  We are using it in the "front end"
 web app that's sort of an exploratory tool.
 
-You could of course use any HTTP library and probably make your own client code.
+You could of course use any HTTP library and manually create json payloads as well.
 
 
 NOTICE

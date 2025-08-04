@@ -1,9 +1,17 @@
 name: "Name of Ecosystem or Industry"
 description: "An ecosystem for a notional industry"
 port: 8301
+#host: 0.0.0.0  # The network interface on which to bind (0.0.0.0 for all interfaces)
 
+# The override for how resource links should be constructed.
+# This comes into play especially if hosted through containers or other web proxies
+# wherein Python has no way to know what the "real" hostname ought to be.
+#resourceLinkBaseUrl: http://host.containers.internal:8301
+
+# This directory would hold .yml files that describe data block types in only a very basic fashion.
 dataBlockTypesDir: ./datablocktypes
 
+# Choose a storage technique below, and then add config options further down.
 #storage: couchdb
 storage: textFileBased
 

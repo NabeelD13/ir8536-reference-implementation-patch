@@ -10,7 +10,7 @@ services:
       context: ../../code/pythoncode
       dockerfile: ../../code/pythoncode/Dockerfile
       network: "slirp4netns:allow_host_loopback=true"
-    #      network: host
+      # network: host
     working_dir: /app
     volumes:
       - ./data:/app/data
