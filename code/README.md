@@ -36,6 +36,20 @@ $ python3 -m pipenv shell
 (pythoncode) $ pip install -e .
 ```
 
+On Windows you might need to use `python` instead of `python3`, depending
+on how it was set up on your machine:
+
+```dos
+c:\> cd pythoncode
+c:\> python -V 
+Python 3.12.9
+c:\> python -m pip install pipenv
+c:\> python -m pipenv lock
+c:\> python -m pipenv sync
+c:\> python -m pipenv shell
+(pythoncode) c:\> pip install -e .
+```
+
 ### Running the Backend Code
 
 There are several things to get up and running. To run an instance of
@@ -43,6 +57,7 @@ a backend ecosystem, use a command such as:
 
 ```shell
 $ python3 -m pipenv shell
+$ cd ../../examples/three-eco-examples
 (pythoncode) $ nist-eco --config ecoconfig-a.yml
 ```
 
@@ -50,8 +65,12 @@ Or alternately:
 
 ```shell
 $ python3 -m pipenv shell
+$ cd ../../examples/three-eco-examples
 (pythoncode) $ python3 nisttrace/backend/app.py --config ecoconfig-a.yml
 ```
+
+To run multiple ecosystems, open multiple command prompts, and
+launch each ecosystem separately.
 
 ### Running the Frontend Web Page
 

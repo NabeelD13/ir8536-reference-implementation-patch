@@ -20,13 +20,15 @@ import sys
 from collections import defaultdict
 from hashlib import sha256
 from pathlib import Path
-from typing import Optional, Dict, List, Annotated
+from typing import Optional, Dict, List, Annotated, Union
 from urllib.parse import urljoin
 
 import couchdb
+import starlette
 import uvicorn
 import yaml
 from fastapi import FastAPI, Response, Request, HTTPException, Query, APIRouter
+from starlette.datastructures import URL
 from starlette.responses import RedirectResponse
 
 from nisttrace.config_data import ConfigData
@@ -46,10 +48,10 @@ class BackendRouter(APIRouter):
         self.app: Optional[couchdb.Server] = None
         self.config_data: Optional[ConfigData] = None
 
-    def base_url(self, request: Request = None):
+    def base_url(self, request: Request = None) -> Optional[URL]:
         base_url = self.config_data.get("resourceLinkBaseUrl")
         if base_url is not None:
-            return base_url
+            return URL(base_url)
         if request is None:
             logger.warning("Cannot determine a base URL with resourceLinkBaseUrl in "
                            "the config file or a Request object being provided.")
@@ -58,9 +60,10 @@ class BackendRouter(APIRouter):
 
     def create_traceability_link(self, request: Request, hash: str) -> TraceabilityLink:
         """Creates a permanent link based on the base URL for the endpoint calling it."""
-        absolute_url = urljoin(self.base_url(request), self.url_path_for("records_fetch_path", hash_value=hash))
+        absolute_url = (self.url_path_for('records_fetch_path', hash_value=hash)
+                        .make_absolute_url(self.base_url(request)))
         return TraceabilityLink(
-            resource_link=absolute_url,
+            resource_link=str(absolute_url),
             resource_hash=hash
         )
 
