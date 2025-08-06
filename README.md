@@ -38,7 +38,7 @@ Cross-platform support may vary depending on local vs. containerized deployment.
 
 ### Software Dependencies
 
-- Python 3.12+
+- Python 3.9+
 - Pipenv for dependency management
 
 ### Setup Instructions

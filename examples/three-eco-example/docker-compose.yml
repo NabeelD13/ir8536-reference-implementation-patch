@@ -14,12 +14,14 @@ services:
     working_dir: /app
     volumes:
       - ./data:/app/data
+    command: [ "./venv/bin/python3", "-c", "sys.exit(0)" ]
 
   web-frontend:
     extends:
       service: base
     ports:
       - "8300:8300"
+    entrypoint: [ "./venv/bin/python3", "-m" ]
     command: [ "streamlit", "run", "nisttrace/frontend/Home.py", "--server.port", "8300",
                "--",  # This ends streamlit args and begins passing args to the app
                "--eco",
@@ -31,6 +33,7 @@ services:
       service: base
     ports:
       - "8301:8301"
+    entrypoint: [ "./venv/bin/python3", "-m" ]
     command: [ "nisttrace.backend.app", "--config", "ecoconfig.yml",
                "--rsrc-link-base-url","http://host.containers.internal:8301" ]
     volumes:
@@ -42,6 +45,7 @@ services:
       service: base
     ports:
       - "8302:8302"
+    entrypoint: [ "./venv/bin/python3", "-m" ]
     command: [ "nisttrace.backend.app", "--config", "ecoconfig.yml",
                "--rsrc-link-base-url","http://host.containers.internal:8302" ]
     volumes:
@@ -53,6 +57,7 @@ services:
       service: base
     ports:
       - "8303:8303"
+    entrypoint: [ "./venv/bin/python3", "-m" ]
     command: [ "nisttrace.backend.app", "--config", "ecoconfig.yml",
                "--rsrc-link-base-url","http://host.containers.internal:8303" ]
     volumes:

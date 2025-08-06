@@ -14,7 +14,7 @@ COPY nisttrace nisttrace/
 COPY pyproject.toml setup.cfg ./
 RUN ./venv/bin/python3 -m pip install .
 
-ENTRYPOINT [ "./venv/bin/python3", "-m" ]
-
-# This can be overridden in the compose file:
-CMD [  "nisttrace.backend.app", "-h"  ]
+#ENTRYPOINT [ "./venv/bin/python3", "-m" ]
+#
+## This can be overridden in the compose file:
+#CMD [  "nisttrace.backend.app", "-h"  ]
