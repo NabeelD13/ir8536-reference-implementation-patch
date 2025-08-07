@@ -1,6 +1,6 @@
 # Examples
 
-## Three Ecoystem Example
+## Three Ecosystem Example
 
 In the [`three-eco-example`](three-eco-example) directory are some config
 files representing having three separate ecosystems (the same ecosystems

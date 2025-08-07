@@ -214,6 +214,9 @@ def records_create(request: Request, record: RecordTypes) -> TraceabilityLink:
 
     # Step 3: Create traceability link
     link = router.create_traceability_link(request=request, hash=perm_hash)
+    logger.debug(f"After recording a new record, created traceability "
+          f"link: {json.dumps(link.model_dump_json(), indent=2)}")
+
     return link
 
 

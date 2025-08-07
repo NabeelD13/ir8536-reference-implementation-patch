@@ -30,14 +30,22 @@ $ cd code
 $ python3 -m venv venv
 $ ./venv/bin/pip install -r pythoncode/requirements.txt
 $ ./venv/bin/pip install -e pythoncode
-$ ./venv/bin/nist-eco -c examples/ecoconfig-a.yml &
-$ ./venv/bin/nist-eco -c examples/ecoconfig-b.yml &
-$ ./venv/bin/nist-eco -c examples/ecoconfig-c.yml &
+$ ./venv/bin/nist-eco -h
+```
+
+Or on Windows with the command prompt you might have some variations:
+
+```shell
+c:\…> cd code
+c:\…> python -m venv venv
+c:\…> .\venv\Scripts\pip install -r pythoncode\requirements.txt
+c:\…> .\venv\Scripts\pip install -e pythoncode
+c:\…> .\venv\Scripts\nist-eco -h
 ```
 
 ### Running the Backend Code
 
-There are several things to get up and running. 
+There are several things to get up and running.
 To run all three ecosystems in the example, use a series
 of commands such as the following:
 
@@ -48,6 +56,16 @@ $ ./venv/bin/nist-eco -c examples/ecoconfig-b.yml &
 $ ./venv/bin/nist-eco -c examples/ecoconfig-c.yml &
 ```
 
+Or on Windows with command prompt:
+
+```shell
+c:\…> cd code
+c:\…> start .\venv\Scripts\nist-eco -c examples\ecoconfig-a.yml 
+c:\…> start .\venv\Scripts\nist-eco -c examples\ecoconfig-b.yml 
+c:\…> start .\venv\Scripts\nist-eco -c examples\ecoconfig-c.yml 
+```
+
+
 ### Running the Frontend Web Page
 
 To run the sample web front end, that requires launching the `streamlit`
@@ -55,11 +73,27 @@ web server and pointing to the home page:
 
 ```shell
 $ cd code
-$ ./venv/bin/python3 -m streamlit run pythoncode/nisttrace/frontend/Home.py 
+$ ./venv/bin/streamlit run pythoncode/nisttrace/frontend/Home.py 
 ```
 
-### Using Docker
+And on Windows:
 
-We recommend you explore the `examples` folder to see an example of
-launching several ecosystems and the web front end with Docker or Podman.
+```shell
+c:\…> cd code
+c:\…> start .\venv\Scripts\streamlit run pythoncode\nisttrace\frontend\Home.py 
+```
 
+### Running Three Ecosystem Example in Docker/Podman
+
+You can launch the example in Docker/Podman, possibly with some configuration
+tweaks based on how your host computer handles some networking options.
+This document will use the language "Docker" generically rather than 
+continually saying "Docker/Podman." 
+
+From a command line, first try this:
+
+```shell
+$ cd code/examples
+$ docker compose build
+$ docker compose up
+```

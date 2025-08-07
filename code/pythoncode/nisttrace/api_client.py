@@ -61,14 +61,15 @@ class ApiClient:
                 yield r
 
     @contextmanager
-    def post(self, path: str,
+    def post(self,
+             path: str,
              params: dict = None,
              data: Any = None) -> Generator[requests.Response, None, None]:
         """Helper for executing HTTP POST requests"""
         url = urljoin(self.baseurl, path)
 
         with requests.Session() as s:
-            print(f"POSTING {data}")
+            logger.debug(f"POSTING {url} {data}")
             with s.post(url, params=params, data=data) as r:
                 yield r
 
@@ -116,6 +117,7 @@ class ApiClient:
 
         with self.post(path=endpoint, data=record.model_dump_json()) as r:
             if 200 <= r.status_code <= 299:
+                print(json.dumps(r.json(), indent=2))
                 # Create link
                 return TraceabilityLink.model_validate_json(r.text)
             else:

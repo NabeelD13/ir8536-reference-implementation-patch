@@ -76,7 +76,6 @@ def show_choose_ecosystem_widget(eco_urls: list[str] = None) -> Tuple[Optional[E
             if _eco:
                 ecosystems[_eco.name] = _eco
                 save_ecosystems(ecosystems.values())
-            st.code(_eco)
 
     # Make a text field where a user can add an ecosystem base URL.
     add_eco = st.text_input("Add an ecosystem base URL or a port number for localhost access.")
@@ -138,7 +137,7 @@ def part1_display_ecosystems(ecosystems: Dict[str, EcoMeta], suppress_choice: bo
         if e.info:
             for evt in ("make", "assemble", "ship", "receive", "employ"):
                 row[f"{evt}"] = e.info.get("recordCounts", {}).get(evt)
-                print(row)
+                # print(row)
             row["description"] = e.info.get("description")
         else:
             logger.warning(f"No info for {e.name}")

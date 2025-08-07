@@ -1,28 +1,28 @@
-volumes:
+#volumes:
   # For production, you probably want to set up a persistent volume
   # on the host machine instead of this "inside docker" volume.
-  nist-eco-data:
-  couchdb-data:
+#  nist-eco-data:
+#  couchdb-data:
 
 services:
   base:
     build:
       context: ../pythoncode
-      dockerfile: ../../pythoncode/Dockerfile
+      dockerfile: ../pythoncode/Dockerfile
       network: "slirp4netns:allow_host_loopback=true"
       # network: host
     working_dir: /app
     volumes:
       - ./data:/app/data
-    command: [ "./venv/bin/python3", "-c", "sys.exit(0)" ]
+    command: [ "./venv/bin/python3", "-c", "import sys; sys.exit(0)" ]
 
   web-frontend:
     extends:
       service: base
     ports:
       - "8300:8300"
-    entrypoint: [ "./venv/bin/python3", "-m" ]
-    command: [ "streamlit", "run", "nisttrace/frontend/Home.py", "--server.port", "8300",
+    command: [ "./venv/bin/streamlit", "run",
+               "nisttrace/frontend/Home.py", "--server.port", "8300",
                "--",  # This ends streamlit args and begins passing args to the app
                "--eco",
                "http://host.containers.internal:8301,http://host.containers.internal:8302,http://host.containers.internal:8303", ]
@@ -33,8 +33,8 @@ services:
       service: base
     ports:
       - "8301:8301"
-    entrypoint: [ "./venv/bin/python3", "-m" ]
-    command: [ "nisttrace.backend.app", "--config", "ecoconfig.yml",
+    command: [ "./venv/bin/nist-eco", "--config", "ecoconfig.yml",
+               "--host", "0.0.0.0",
                "--rsrc-link-base-url","http://host.containers.internal:8301" ]
     volumes:
       - ./ecoconfig-a.yml:/app/ecoconfig.yml:r
@@ -45,8 +45,8 @@ services:
       service: base
     ports:
       - "8302:8302"
-    entrypoint: [ "./venv/bin/python3", "-m" ]
-    command: [ "nisttrace.backend.app", "--config", "ecoconfig.yml",
+    command: [ "./venv/bin/nist-eco", "--config", "ecoconfig.yml",
+               "--host", "0.0.0.0",
                "--rsrc-link-base-url","http://host.containers.internal:8302" ]
     volumes:
       - ./ecoconfig-b.yml:/app/ecoconfig.yml:r
@@ -57,8 +57,8 @@ services:
       service: base
     ports:
       - "8303:8303"
-    entrypoint: [ "./venv/bin/python3", "-m" ]
-    command: [ "nisttrace.backend.app", "--config", "ecoconfig.yml",
+    command: [ "./venv/bin/nist-eco", "--config", "ecoconfig.yml",
+               "--host", "0.0.0.0",
                "--rsrc-link-base-url","http://host.containers.internal:8303" ]
     volumes:
       - ./ecoconfig-c.yml:/app/ecoconfig.yml:r

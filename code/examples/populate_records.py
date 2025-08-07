@@ -114,7 +114,7 @@ You can also enter just a port number, if you mean that the ecosystem API reside
             suggested_port = resp + 1
             url = f"http://localhost:{resp}"
             eco_urls.append(url)
-            print(f"\tAssuming {url}")
+            print(f"  Assuming {url}")
 
         except ValueError:
             eco_urls.append(resp)
@@ -164,11 +164,11 @@ def step2_make_chip(eco1_url: str) -> dict:
     }
     resp = requests.post(urljoin(eco1_url, "/records/create"), json=chip_make_record)
     if 200 > resp.status_code or resp.status_code >= 300:
-        print(f"\tError posting record to ecosystem: "
+        print(f"  Error posting record to ecosystem: "
               f"{resp.status_code} {json.dumps(resp.json(), indent=2)}", file=sys.stderr)
         sys.exit(resp.status_code)
     chip_link = resp.json()
-    print(f"\tSuccessfully posted chip: {chip_link['resourceLink']}")
+    print(f"  Successfully posted chip: {chip_link['resourceLink']}")
 
     # Step 2: Ship it to OpTech
     ship_record = {
@@ -201,10 +201,10 @@ def step2_make_chip(eco1_url: str) -> dict:
     }
     resp = requests.post(urljoin(eco1_url, "/records/create"), json=ship_record)
     if 200 > resp.status_code or resp.status_code >= 300:
-        print(f"\tError posting record to ecosystem: {resp.status_code} {resp.text}", file=sys.stderr)
+        print(f"  Error posting record to ecosystem: {resp.status_code} {resp.text}", file=sys.stderr)
         sys.exit(resp.status_code)
     shipment_link = resp.json()
-    print(f"\tSuccessfully posted shipment: {shipment_link['resourceLink']}")
+    print(f"  Successfully posted shipment: {shipment_link['resourceLink']}")
     return shipment_link
 
 
@@ -221,7 +221,7 @@ def step3_make_control_panel(eco2_url: str, chip_shipped_link: dict) -> dict:
         print(f"Error fetching traceability link: {resp.status_code} {resp.text}", file=sys.stderr)
         sys.exit(resp.status_code)
     chip_shipped_record = resp.json()
-    print(f"\tSuccessfully fetched shipment link from {chip_shipped_link['resourceLink']}")
+    print(f"  Successfully fetched shipment link from {chip_shipped_link['resourceLink']}")
 
     # Step 2: Make our own Receive record inside our ecosystem
     receive_record = {
@@ -234,10 +234,10 @@ def step3_make_control_panel(eco2_url: str, chip_shipped_link: dict) -> dict:
     }
     resp = requests.post(urljoin(eco2_url, "/records/create"), json=receive_record)
     if 200 > resp.status_code or resp.status_code >= 300:
-        print(f"\tError posting record to ecosystem: {resp.status_code} {resp.text}", file=sys.stderr)
+        print(f"  Error posting record to ecosystem: {resp.status_code} {resp.text}", file=sys.stderr)
         sys.exit(resp.status_code)
     receive_link = resp.json()
-    print(f"\tSuccessfully posted receive record: {receive_link['resourceLink']}")
+    print(f"  Successfully posted receive record: {receive_link['resourceLink']}")
 
     # Step 3: Make firmware to go with the chip
     firmware_make_record = {
@@ -247,10 +247,10 @@ def step3_make_control_panel(eco2_url: str, chip_shipped_link: dict) -> dict:
     }
     resp = requests.post(urljoin(eco2_url, "/records/create"), json=firmware_make_record)
     if 200 > resp.status_code or resp.status_code >= 300:
-        print(f"\tError posting record to ecosystem: {resp.status_code} {resp.text}", file=sys.stderr)
+        print(f"  Error posting record to ecosystem: {resp.status_code} {resp.text}", file=sys.stderr)
         sys.exit(resp.status_code)
     firmware_link = resp.json()
-    print(f"\tSuccessfully posted firmware record: {firmware_link['resourceLink']}")
+    print(f"  Successfully posted firmware record: {firmware_link['resourceLink']}")
 
     # Step 4: Assemble chip and firmware into one
     control_panel_asy_record = {
@@ -260,10 +260,10 @@ def step3_make_control_panel(eco2_url: str, chip_shipped_link: dict) -> dict:
     }
     resp = requests.post(urljoin(eco2_url, "/records/create"), json=control_panel_asy_record)
     if 200 > resp.status_code or resp.status_code >= 300:
-        print(f"\tError posting record to ecosystem: {resp.status_code} {resp.text}", file=sys.stderr)
+        print(f"  Error posting record to ecosystem: {resp.status_code} {resp.text}", file=sys.stderr)
         sys.exit(resp.status_code)
     control_panel_asy_link = resp.json()
-    print(f"\tSuccessfully posted control panel assembly record: {control_panel_asy_link['resourceLink']}")
+    print(f"  Successfully posted control panel assembly record: {control_panel_asy_link['resourceLink']}")
 
     # Step 5: Ship control panel to critical infrastructure
     ship_control_panel_record = {
@@ -295,10 +295,10 @@ def step3_make_control_panel(eco2_url: str, chip_shipped_link: dict) -> dict:
     }
     resp = requests.post(urljoin(eco2_url, "/records/create"), json=ship_control_panel_record)
     if 200 > resp.status_code or resp.status_code >= 300:
-        print(f"\tError posting record to ecosystem: {resp.status_code} {resp.text}", file=sys.stderr)
+        print(f"  Error posting record to ecosystem: {resp.status_code} {resp.text}", file=sys.stderr)
         sys.exit(resp.status_code)
     ship_control_panel_link = resp.json()
-    print(f"\tSuccessfully posted control panel shipment: {ship_control_panel_link['resourceLink']}")
+    print(f"  Successfully posted control panel shipment: {ship_control_panel_link['resourceLink']}")
     return ship_control_panel_link
 
 
@@ -314,7 +314,7 @@ def step4_employ_control_panel(eco_url: str, control_panel_shipped_link: dict) -
         print(f"Error fetching traceability link: {resp.status_code} {resp.text}", file=sys.stderr)
         sys.exit(resp.status_code)
     control_panel_shipped_record = resp.json()
-    print(f"\tSuccessfully fetched shipment link from {control_panel_shipped_link['resourceLink']}")
+    print(f"  Successfully fetched shipment link from {control_panel_shipped_link['resourceLink']}")
 
     # Step 2: Make our own Receive record inside our ecosystem
     receive_record = {
@@ -327,10 +327,10 @@ def step4_employ_control_panel(eco_url: str, control_panel_shipped_link: dict) -
     }
     resp = requests.post(urljoin(eco_url, "/records/create"), json=receive_record)
     if 200 > resp.status_code or resp.status_code >= 300:
-        print(f"\tError posting record to ecosystem: {resp.status_code} {resp.text}", file=sys.stderr)
+        print(f"  Error posting record to ecosystem: {resp.status_code} {resp.text}", file=sys.stderr)
         sys.exit(resp.status_code)
     receive_link = resp.json()
-    print(f"\tSuccessfully posted receive record: {receive_link['resourceLink']}")
+    print(f"  Successfully posted receive record: {receive_link['resourceLink']}")
 
     # Step 3: Employ the control panel
     employ_control_panel_record = {
@@ -344,10 +344,10 @@ def step4_employ_control_panel(eco_url: str, control_panel_shipped_link: dict) -
     }
     resp = requests.post(urljoin(eco_url, "/records/create"), json=employ_control_panel_record)
     if 200 > resp.status_code or resp.status_code >= 300:
-        print(f"\tError posting record to ecosystem: {resp.status_code} {resp.text}", file=sys.stderr)
+        print(f"  Error posting record to ecosystem: {resp.status_code} {resp.text}", file=sys.stderr)
         sys.exit(resp.status_code)
     employ_link = resp.json()
-    print(f"\tSuccessfully posted employ record: {employ_link['resourceLink']}")
+    print(f"  Successfully posted employ record: {employ_link['resourceLink']}")
     return employ_link
 
 
@@ -365,23 +365,23 @@ def recurse_records(link: dict, level: int):
 
     resp = requests.get(link['resourceLink'])
     if 200 > resp.status_code or resp.status_code >= 300:
-        print(f"{'\t' * level}Error retrieving record from {link['resourceLink']}: {resp.status_code} {resp.text}")
+        print(f"{'  ' * level}Error retrieving record from {link['resourceLink']}: {resp.status_code} {resp.text}")
         sys.exit(resp.status_code)
     record = resp.json()
 
     # Print some info, different depending on record type
     if record['eventType'] == "make":
-        print(f"{'\t' * level}'{record['eventType']}': "
+        print(f"{'  ' * level}'{record['eventType']}': "
               f"{record.get('organizationId')} made '{record.get('productId')}'")
 
     elif record['eventType'] == "receive":
-        print(f"{'\t' * level}'{record['eventType']}': "
+        print(f"{'  ' * level}'{record['eventType']}': "
               f"{record.get('organizationId')} "
               f"received shipment from: {record.get('receiveDataBlock', {}).get('sender', {}).get('recipient')}")
         recurse_records(record.get('receiveEventLink'), level=level + 1)
 
     elif record['eventType'] == "ship":
-        print(f"{'\t' * level}'{record['eventType']}': "
+        print(f"{'  ' * level}'{record['eventType']}': "
               f"{record.get('organizationId')} "
               f"shipped item "
               f"to: {record.get('shipDataBlock', {}).get('destination', {}).get('recipient')}")
@@ -389,14 +389,14 @@ def recurse_records(link: dict, level: int):
 
     elif record['eventType'] == "employ":
         print(
-            f"{'\t' * level}'{record['eventType']}': {record.get('organizationId')} "
+            f"{'  ' * level}'{record['eventType']}': {record.get('organizationId')} "
             f"employed {record.get('employId')}: {record.get('employDataBlock')}")
         for sub_link in record.get("employComponentEventLinks", []):
             recurse_records(sub_link, level=level + 1)
 
     elif record['eventType'] == "assemble":
         asy_links = record.get('assembleComponentEventLinks', [])
-        print(f"{'\t' * level}'{record['eventType']}': {record.get('organizationId')} "
+        print(f"{'  ' * level}'{record['eventType']}': {record.get('organizationId')} "
               f"assembled {record.get('assembleId')} "
               f"from {len(asy_links)} components:")
         for sub_link in asy_links:
