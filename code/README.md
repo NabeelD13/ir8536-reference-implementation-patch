@@ -26,51 +26,27 @@ Here are instructions to set up a Python environment at the command line.
 To set up in an IDE, adapt these instructions according to your IDE procedures.
 
 ```shell
-$ cd pythoncode
-$ python3 -V 
-Python 3.12.9
-$ python3 -m pip install pipenv
-$ python3 -m pipenv lock
-$ python3 -m pipenv sync
-$ python3 -m pipenv shell
-(pythoncode) $ pip install -e .
-```
-
-On Windows you might need to use `python` instead of `python3`, depending
-on how it was set up on your machine:
-
-```dos
-c:\> cd pythoncode
-c:\> python -V 
-Python 3.12.9
-c:\> python -m pip install pipenv
-c:\> python -m pipenv lock
-c:\> python -m pipenv sync
-c:\> python -m pipenv shell
-(pythoncode) c:\> pip install -e .
+$ cd code
+$ python3 -m venv venv
+$ ./venv/bin/pip install -r pythoncode/requirements.txt
+$ ./venv/bin/pip install -e pythoncode
+$ ./venv/bin/nist-eco -c examples/ecoconfig-a.yml &
+$ ./venv/bin/nist-eco -c examples/ecoconfig-b.yml &
+$ ./venv/bin/nist-eco -c examples/ecoconfig-c.yml &
 ```
 
 ### Running the Backend Code
 
-There are several things to get up and running. To run an instance of
-a backend ecosystem, use a command such as:
+There are several things to get up and running. 
+To run all three ecosystems in the example, use a series
+of commands such as the following:
 
 ```shell
-$ python3 -m pipenv shell
-$ cd ../../examples/three-eco-examples
-(pythoncode) $ nist-eco --config ecoconfig-a.yml
+$ cd code
+$ ./venv/bin/nist-eco -c examples/ecoconfig-a.yml &
+$ ./venv/bin/nist-eco -c examples/ecoconfig-b.yml &
+$ ./venv/bin/nist-eco -c examples/ecoconfig-c.yml &
 ```
-
-Or alternately:
-
-```shell
-$ python3 -m pipenv shell
-$ cd ../../examples/three-eco-examples
-(pythoncode) $ python3 nisttrace/backend/app.py --config ecoconfig-a.yml
-```
-
-To run multiple ecosystems, open multiple command prompts, and
-launch each ecosystem separately.
 
 ### Running the Frontend Web Page
 
@@ -78,8 +54,8 @@ To run the sample web front end, that requires launching the `streamlit`
 web server and pointing to the home page:
 
 ```shell
-$ python3 -m pipenv shell
-(pythoncode) $ streamlit run nisttrace/frontend/Home.py
+$ cd code
+$ ./venv/bin/python3 -m streamlit run pythoncode/nisttrace/frontend/Home.py 
 ```
 
 ### Using Docker

@@ -7,8 +7,8 @@ volumes:
 services:
   base:
     build:
-      context: ../../code/pythoncode
-      dockerfile: ../../code/pythoncode/Dockerfile
+      context: ../pythoncode
+      dockerfile: ../../pythoncode/Dockerfile
       network: "slirp4netns:allow_host_loopback=true"
       # network: host
     working_dir: /app
