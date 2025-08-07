@@ -1,0 +1,7 @@
+fastapi [standard]
+toml
+couchdb
+streamlit
+datamodel-code-generator
+streamlit-agraph
+colorama
