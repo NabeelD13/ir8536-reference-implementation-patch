@@ -1,4 +1,4 @@
-# Code Directory for Meta-Framework Reference Implementation
+# Code Directory for Reference Implementation
 
 This directory contains reference code that you can use to see how
 multiple ecosystems can communicate with each other.
