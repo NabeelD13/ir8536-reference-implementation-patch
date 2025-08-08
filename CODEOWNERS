@@ -6,5 +6,6 @@
 # The sequence matters: later patterns take precedence.
 
 # FILES  OWNERS
-*        @michael-pease
-*       @rharder-mitre
+*       @michael-pease
+*       @robert-harder-mitre
+*       @harvey-reed-mitre
