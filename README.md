@@ -22,7 +22,6 @@ This repository includes:
 - `/docs/source/` — Sphinx-based documentation and implementation guidance.
 - `/specs/` — JSON Schemas, data model definitions, and traceability event structure mappings based on NIST IR 8536.
 - `/code/` — Core implementation code for traceability record generation, linkage, and validation.
-- `/examples/` — Sample traceability records and metadata demonstrating end-to-end chain construction.
 
 ---
 
@@ -39,21 +38,12 @@ Cross-platform support may vary depending on local vs. containerized deployment.
 ### Software Dependencies
 
 - Python 3.9+
-- Pipenv for dependency management
 
 ### Setup Instructions
 
-```bash
-# Clone the repository
-git clone https://github.com/usnistgov/ir8536-internal.git
-cd ir8536-reference-implementation
+For detailed setup instructions, see the
+[README.md](code/README.md) file in the code directory.
 
-# (Option 1) Install via Poetry
-poetry install
-
-# (Option 2) Install via pip
-pip install -r requirements.txt
-```
 
 ---
 
@@ -70,6 +60,7 @@ pip install -r requirements.txt
 ## Related Materials
 
 -
+
 🔗 [NIST IR 8536 – Manufacturing Supply Chain Traceability](https://csrc.nist.gov/publications/detail/nistir/8536/draft)
 -
 🔗 [NCCoE Project Overview](https://www.nccoe.nist.gov/projects/manufacturing-supply-chain-traceability-using-blockchain-related-technologies)
@@ -119,7 +110,8 @@ in [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
 
 We welcome contributions from the community, including issue reports, feature suggestions, and documentation feedback.
 
-- To propose changes or report issues, please use one of our [GitHub issue templates](https://github.com/usnistgov/ir8536-reference-implementation/issues/new/choose).
+- To propose changes or report issues, please use one of
+  our [GitHub issue templates](https://github.com/usnistgov/ir8536-reference-implementation/issues/new/choose).
 - See [`CONTRIBUTING.md`](CONTRIBUTING.md) for contribution guidance and project collaboration norms.
 
 ---

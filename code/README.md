@@ -5,14 +5,15 @@ multiple ecosystems can communicate with each other.
 
 ## Structure of the `code` directory
 
-- `ecosystem-x.yml` — Example config file for running an ecosystem backend.
-- `pythoncode` — The code on which the ecosystem backends
+- [`examples`](examples) — Example configurations and code
+- [`pythoncode`](pythoncode) — The code on which the ecosystem backends
   and dashboard are based.
 
 ## Developer Setup
 
-Inside the `pythoncode` folder you will find what most IDEs would consider
-the root of a project, with typical Python files like `Pipfile`, `pyproject.toml`,
+Inside the [`pythoncode`](pythoncode) folder you will find what most IDEs would consider
+the root of a project, with typical Python files 
+like `requirements.txt`, `pyproject.toml`,
 and `setup.cfg`. There is also a `Dockerfile`, which can be used if you
 want to deploy the software in a container.
 
@@ -90,10 +91,11 @@ tweaks based on how your host computer handles some networking options.
 This document will use the language "Docker" generically rather than 
 continually saying "Docker/Podman." 
 
-From a command line, first try this:
+From a command line, try this:
 
 ```shell
 $ cd code/examples
 $ docker compose build
 $ docker compose up
 ```
+

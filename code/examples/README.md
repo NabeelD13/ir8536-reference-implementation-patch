@@ -2,26 +2,20 @@
 
 ## Three Ecosystem Example
 
-In the [`three-eco-example`](three-eco-example) directory are some config
-files representing having three separate ecosystems (the same ecosystems
+Here are three configuration files representing
+three separate ecosystems (the same ecosystems
 discussed in the NIST Traceability document) and a basic web front end.
 The front end is not a general purpose dashboard or utility meant for
 an end user -- just some examples of how to access ecosystems.
 
-### Running Three Ecosystem Example in Docker/Podman
+Detailed instructions are in the [`code/README.md`](../README.md)
+file, which includes both installation and execution instructions.
 
-You can launch the example in Docker/Podman, possibly with some configuration
-tweaks based on how your host computer handles some networking options.
-This document will use the language "Docker" generically rather than 
-continually saying "Docker/Podman." 
+## Populate Records
 
-From a command line, first try this:
-
-```shell
-$ docker compose build
-$ docker compose up
-```
-
+The [`populate_records.py`](populate_records.py) file contains an example of posting
+records without any special software -- just Python and manually-created
+JSON data.
 
 
 
