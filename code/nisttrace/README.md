@@ -12,8 +12,8 @@ version to be easier to work with. That version writes JSON files to disk
 and uses a simple naming convention to help retrieve data based on hash values.
 
 For instructions on installing and running the code, see
-the [`README.md`](../../../README.md) file that is in
-the [`code`](../../..) directory.
+the [`README.md`](../README.md) file that is in
+the [`code`](..) directory.
 
 # NOTICE
 

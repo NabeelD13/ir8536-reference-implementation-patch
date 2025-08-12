@@ -17,7 +17,7 @@ from typing import Optional
 
 from pydantic import Field
 
-from nisttrace.ecosystem_models import BaseSchema
+from code.nisttrace.ecosystem_models import BaseSchema
 
 logger = logging.getLogger(__name__)
 

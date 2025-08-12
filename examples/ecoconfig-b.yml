@@ -1,23 +1,24 @@
-name: "Micro Electronics"
-description: "An ecosystem for a notional micro electronics industry"
-port: 8301  # The port number on which to listen for API calls
+name: "Operational Technology"
+description: "An ecosystem for a notional optech industry"
+port: 8302  # The port number on which to listen for API calls
 #host: 127.0.0.1  # The network interface on which to bind (0.0.0.0 for all interfaces)
 
 # The override for how resource links should be constructed.
 # This comes into play especially if hosted through containers or other web proxies
 # wherein Python has no way to know what the "real" hostname ought to be.
-#resourceLinkBaseUrl: http://host.containers.internal:8301
+#resourceLinkBaseUrl: http://host.containers.internal:8302
+
 
 dataBlockTypesDir: ./datablocktypes
 
-#storage: couchdb
+#storage: couchDb
 storage: textFileBased
 
 textFileBased:
-  dataDir: "./data/eco-a-micro-files"  # Relative to this config file
+  dataDir: "./ecoconfig-data/eco-b-optech-files"  # Relative to this config file
 
-couchdb:
+couchDb:
   username: "admin"
-  password: "changeme"
+  password: "A25CE71E8FF8976E55"
   hostname: "localhost"
   dbName: "db-eco-a"

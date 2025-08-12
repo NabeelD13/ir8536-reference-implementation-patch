@@ -12,29 +12,18 @@ Rights in Data-General Clause 52.227-14, Alt. IV (DEC 2007)
 © 2025 The MITRE Corporation.
 """
 import argparse
-import base64
-import json
 import logging
-import re
-import sys
-from collections import defaultdict
-from hashlib import sha256
 from pathlib import Path
-from typing import Optional, Dict, List, Annotated, Union
-from urllib.parse import urljoin
+from typing import Optional
 
 import couchdb
-import starlette
 import uvicorn
 import yaml
-from fastapi import FastAPI, Response, Request, HTTPException, Query, APIRouter
+from fastapi import FastAPI, Request, APIRouter
 from starlette.datastructures import URL
-from starlette.responses import RedirectResponse
 
-from nisttrace.config_data import ConfigData
-from nisttrace.ecosystem_models import TraceabilityLink, TraceabilityRecord, EventTypeMapping, \
-    RecordLocationPair
-from ecosystem_models import DataBlockDefinition
+from .config_data import ConfigData
+from .ecosystem_models import TraceabilityLink, DataBlockDefinition
 
 logger = logging.getLogger(__name__)
 
@@ -140,28 +129,28 @@ def main():
         config_data.set_runtime_override("resourceLinkBaseUrl", args.rsrc_link_base_url)
 
     app = FastAPI(
-        title=config_data.get("name"),
+        title=config_data.get("name", "Untitled"),
         description=config_data.get("description"),
         version="0.1.0",
     )
 
     # Run CouchDB version
     if config_data.get("storage") == "couchdb":
-        from nisttrace.backend.router_couchdb_based import router as couchdb_router
+        from .router_couchdb_based import router as couchdb_router
         couchdb_router.app = app
         couchdb_router.configure(config=config_data)
         app.include_router(couchdb_router)
 
     # Run Text-file version
     elif config_data.get("storage") == "textFileBased" or not config_data.get("storage"):
-        from nisttrace.backend.router_text_based import router as text_router
+        from .router_text_based import router as text_router
 
         text_router.app = app
         text_router.configure(config=config_data)
         app.include_router(text_router)
 
     print(f"Starting {config_data.get('name')}")
-    uvicorn.run(app, host=config_data.get('host'), port=config_data.get('port'))
+    uvicorn.run(app, host=config_data.get('host'), port=config_data.get('port', 8000))
 
 
 if __name__ == "__main__":

@@ -206,4 +206,4 @@ vendor/pkg/
 pyenv
 Vagrantfile
 
-code/examples/data/
+examples/data/

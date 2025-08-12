@@ -6,8 +6,8 @@ ecosystems (those using the endpoints in
 the [`backend`](../backend) examples in this project).
 
 For instructions on installing and running the code, see
-the [`README.md`](../../../README.md) file that is in
-the [`code`](../../..) directory.
+the [`README.md`](../../README.md) file that is in
+the [`code`](../..) directory.
 
 # NOTICE
 

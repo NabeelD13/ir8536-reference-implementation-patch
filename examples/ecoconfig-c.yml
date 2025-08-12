@@ -1,12 +1,12 @@
-name: "Operational Technology"
-description: "An ecosystem for a notional optech industry"
-port: 8302  # The port number on which to listen for API calls
+name: "Critical Infrastructure"
+description: "An ecosystem for a notional critical infrastructure industry"
+port: 8303  # The port number on which to listen for API calls
 #host: 127.0.0.1  # The network interface on which to bind (0.0.0.0 for all interfaces)
 
 # The override for how resource links should be constructed.
 # This comes into play especially if hosted through containers or other web proxies
 # wherein Python has no way to know what the "real" hostname ought to be.
-#resourceLinkBaseUrl: http://host.containers.internal:8302
+#resourceLinkBaseUrl: http://host.containers.internal:8303
 
 
 dataBlockTypesDir: ./datablocktypes
@@ -15,7 +15,7 @@ dataBlockTypesDir: ./datablocktypes
 storage: textFileBased
 
 textFileBased:
-  dataDir: "./data/eco-b-optech-files"  # Relative to this config file
+  dataDir: "./ecoconfig-data/eco-c-crit-files"  # Relative to this config file
 
 couchDb:
   username: "admin"

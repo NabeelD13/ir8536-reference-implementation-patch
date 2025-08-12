@@ -5,7 +5,7 @@ multiple ecosystems can communicate with each other.
 
 ## Structure of the `code` directory
 
-- [`examples`](examples) — Example configurations and code
+- [`examples`](../examples) — Example configurations and code
 - [`pythoncode`](pythoncode) — The code on which the ecosystem backends
   and dashboard are based.
 
@@ -46,7 +46,7 @@ c:\…> .\venv\Scripts\nist-eco -h
 
 ## Examples
 
-The [`examples`](examples) directory contains three configuration
+The [`examples`](../examples) directory contains three configuration
 files representing the same ecosystems discussed in the
 NIST Traceability document.
 
