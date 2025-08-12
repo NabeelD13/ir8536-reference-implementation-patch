@@ -15,10 +15,5 @@ Please note that **this codebase is not production-grade** and is intended for p
 
 ## 🧰 How to Contribute
 
-1. **Open an Issue**  
+### **Open an Issue**  
    Use the [GitHub issue templates](https://github.com/usnistgov/ir8536-reference-implementation/issues/new/choose) to propose a feature, report a bug, or request publication tracking.
-
-2. **Fork and Branch**  
-   Create a fork and branch from `main` for your changes:
-   ```bash
-   git checkout -b your-feature-name

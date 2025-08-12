@@ -74,5 +74,4 @@ make html
 ## 📬 Contact
 
 Maintained by Michael Pease  
-NIST EL, Systems Integration Division  
 michael.pease@nist.gov
