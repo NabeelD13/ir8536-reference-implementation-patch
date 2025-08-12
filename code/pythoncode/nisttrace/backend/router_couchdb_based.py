@@ -15,21 +15,18 @@ import json
 import logging
 from contextlib import contextmanager
 from hashlib import sha256
-from os import PathLike
 from pathlib import Path
-from typing import Optional, Dict, Annotated, List, Union
-from urllib.parse import urljoin
+from typing import Optional, Dict, Annotated, List
 
 import couchdb
-import toml
-import yaml
 from fastapi import Response, Request, HTTPException, Query
 from pydantic import BaseModel, Field
 from starlette.responses import RedirectResponse
 
-from .app import BackendRouter
 from nisttrace.pydantic_models import TraceabilityLink, TraceabilityRecord, EventTypeMapping, \
     RecordLocationPair, RecordTypes
+from pydantic_models import DataBlockDefinition
+from .app import BackendRouter
 from ..config_data import ConfigData
 
 logger = logging.getLogger(__name__)
@@ -237,6 +234,12 @@ async def records_fetch_all_path(request: Request, event_types: str = None) -> L
                 response.append(RecordLocationPair(record=_rec, link=_link))
 
         return response
+
+
+@router.get("/datablocktypes/fetch-all")
+def data_block_types_fetch_all_query() -> dict[str, DataBlockDefinition]:
+    """Find all the data block types that this ecosystem supports, and return their definitions."""
+    return router.load_data_block_definitions()
 
 
 # ########################

@@ -12,7 +12,7 @@ multiple ecosystems can communicate with each other.
 ## Developer Setup
 
 Inside the [`pythoncode`](pythoncode) folder you will find what most IDEs would consider
-the root of a project, with typical Python files 
+the root of a project, with typical Python files
 like `requirements.txt`, `pyproject.toml`,
 and `setup.cfg`. There is also a `Dockerfile`, which can be used if you
 want to deploy the software in a container.
@@ -47,8 +47,8 @@ c:\…> .\venv\Scripts\nist-eco -h
 ## Examples
 
 The [`examples`](examples) directory contains three configuration
-files representing the same ecosystems discussed in the 
-NIST Traceability document.  
+files representing the same ecosystems discussed in the
+NIST Traceability document.
 
 ### Running the Three Example Backend Ecosystems
 
@@ -73,8 +73,8 @@ c:\…> start .\venv\Scripts\nist-eco -c examples\ecoconfig-c.yml
 
 ### Running the Frontend Web Page
 
-The sample web front end gives a demonstration of populating 
-all three ecosystems with products. This is based on the 
+The sample web front end gives a demonstration of populating
+all three ecosystems with products. This is based on the
 storyline discussed in the NIST Traceability document.
 
 To run the sample web front end, launch the `streamlit`
@@ -94,7 +94,7 @@ c:\…> start .\venv\Scripts\streamlit run pythoncode\nisttrace\frontend\Home.py
 
 ### Command Line Populating the Ecosystems
 
-The file [`populate_records.py`](populate_records.py) 
+The file [`populate_records.py`](populate_records.py)
 is a command line version of pouplating the same records as
 demonstrated in the web front end. It uses a minimal amount
 of surrounding software (web libraries, etc) to more clearly
@@ -107,7 +107,7 @@ $ ./venv/bin/python3 populate_records.py
 ```
 
 If you have the three backends running on `localhost` ports
-8301, 8302, and 8303, you can just hit `Return` through the 
+8301, 8302, and 8303, you can just hit `Return` through the
 prompts in the `populate_records.py` script.
 
 ```console
@@ -155,13 +155,12 @@ Employ link: http://localhost:8303/records/fetch/87F0AA8B37DBF5AAD5D810EE8B3FD5F
 
 ```
 
-
 ### Running Three Ecosystem and Web Example in Docker/Podman
 
 You can launch the example in Docker/Podman, possibly with some configuration
 tweaks based on how your host computer handles some networking options.
-This document will use the language "Docker" generically rather than 
-continually saying "Docker/Podman." 
+This document will use the language "Docker" generically rather than
+continually saying "Docker/Podman."
 
 From a command line, try this:
 

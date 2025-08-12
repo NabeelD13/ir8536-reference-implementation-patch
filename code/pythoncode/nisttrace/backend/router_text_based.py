@@ -264,27 +264,8 @@ def records_fetch_all_path(request: Request, event_types: str = None) -> List[Re
 @router.get("/datablocktypes/fetch-all")
 def data_block_types_fetch_all_query() -> dict[str, DataBlockDefinition]:
     """Find all the data block types that this ecosystem supports, and return their definitions."""
-    result: dict[str, DataBlockDefinition] = {}
-    type_dir = router.config_data.get("dataBlockTypesDir")
-    type_dir = router.base_dir / type_dir if type_dir is not None else router.base_dir
-    if type_dir.is_dir():
-        for candidate_file in type_dir.glob("*.yml"):
-            try:
-                with open(candidate_file) as f:
-                    data = yaml.safe_load(f)
+    return router.load_data_block_definitions()
 
-                if isinstance(data, dict):
-                    # Build dictionary, adding the name field as we go
-                    for name, defn in data.items():
-                        model = DataBlockDefinition.model_validate(defn)
-                        model.name = name
-                        result[name] = model
-
-            except Exception as ex:
-                logger.warning(f"Error while attempting to load data block type definitions "
-                               f"from {candidate_file}: {type(ex)} {str(ex)}")
-
-    return result
 
 
 # ########################

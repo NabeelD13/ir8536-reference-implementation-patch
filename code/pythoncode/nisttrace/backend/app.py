@@ -34,6 +34,7 @@ from starlette.responses import RedirectResponse
 from nisttrace.config_data import ConfigData
 from nisttrace.pydantic_models import TraceabilityLink, TraceabilityRecord, EventTypeMapping, \
     RecordLocationPair
+from pydantic_models import DataBlockDefinition
 
 logger = logging.getLogger(__name__)
 
@@ -66,6 +67,29 @@ class BackendRouter(APIRouter):
             resource_link=str(absolute_url),
             resource_hash=hash
         )
+
+    def load_data_block_definitions(self) -> dict[str, DataBlockDefinition]:
+        """Find all the data block types that this ecosystem supports, and return their definitions."""
+        result: dict[str, DataBlockDefinition] = {}
+        type_dir = self.config_data.get_directory_relative_to_config_file("dataBlockTypesDir") or Path()
+        if type_dir.is_dir():
+            for candidate_file in type_dir.glob("*.yml"):
+                try:
+                    with open(candidate_file) as f:
+                        data = yaml.safe_load(f)
+
+                    if isinstance(data, dict):
+                        # Build dictionary, adding the name field as we go
+                        for name, defn in data.items():
+                            model = DataBlockDefinition.model_validate(defn)
+                            model.name = name
+                            result[name] = model
+
+                except Exception as ex:
+                    logger.warning(f"Error while attempting to load data block type definitions "
+                                   f"from {candidate_file}: {type(ex)} {str(ex)}")
+
+        return result
 
 
 def main():
