@@ -23,7 +23,7 @@ from fastapi import Response, Request, HTTPException, Query
 from pydantic import BaseModel, Field
 from starlette.responses import RedirectResponse
 
-from nisttrace.pydantic_models import TraceabilityLink, TraceabilityRecord, EventTypeMapping, \
+from nisttrace.ecosystem_models import TraceabilityLink, TraceabilityRecord, EventTypeMapping, \
     RecordLocationPair, RecordTypes
 from ecosystem_models import DataBlockDefinition
 from .app import BackendRouter

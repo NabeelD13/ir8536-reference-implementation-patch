@@ -20,7 +20,7 @@ import pandas as pd
 import streamlit as st
 
 from nisttrace.api_client import EcoMeta, ApiClient
-from nisttrace.pydantic_models import RecordLocationPair
+from nisttrace.ecosystem_models import RecordLocationPair
 
 logger = logging.getLogger(__name__)
 

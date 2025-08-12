@@ -27,22 +27,17 @@ This repository includes:
 
 ## Installation and Technical Requirements
 
-### Supported Operating Systems
+### Requirements
 
-- Ubuntu 22.04 LTS
-- macOS 13+
-- Windows 11 (via WSL2 or Docker)
-
-Cross-platform support may vary depending on local vs. containerized deployment.
-
-### Software Dependencies
-
-- Python 3.9+
+This software is purely Python-based, so it will run on many
+platforms. It has been tested on Windows, Mac, and Linux (RHEL and Ubuntu).
+It was developed with Python v3.9, and should be easily
+compatible with later versions.
 
 ### Setup Instructions
 
 For detailed setup instructions, see the
-[README.md](code/README.md) file in the code directory.
+[README.md](code/README.md) file in the `code/` directory.
 
 
 ---

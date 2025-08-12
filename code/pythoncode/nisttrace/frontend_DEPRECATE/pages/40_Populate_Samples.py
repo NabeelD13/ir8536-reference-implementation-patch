@@ -26,7 +26,7 @@ from nisttrace.datablocktypes.ship_datablock import ShipmentDataBlock
 from nisttrace.datablocktypes.wafer_datablock import WaferDataBlock
 from nisttrace.frontend.ecosystems import show_all_ecosystem_widget
 from nisttrace.frontend.graph import show_graph
-from nisttrace.pydantic_models import RecordLocationPair, MakeRecord, ShipRecord, ReceiveRecord, \
+from nisttrace.ecosystem_models import RecordLocationPair, MakeRecord, ShipRecord, ReceiveRecord, \
     AssembleRecord, EmployRecord
 
 logger = logging.getLogger(__name__)
