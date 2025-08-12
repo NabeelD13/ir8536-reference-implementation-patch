@@ -25,7 +25,7 @@ from starlette.responses import RedirectResponse
 
 from nisttrace.pydantic_models import TraceabilityLink, TraceabilityRecord, EventTypeMapping, \
     RecordLocationPair, RecordTypes
-from pydantic_models import DataBlockDefinition
+from ecosystem_models import DataBlockDefinition
 from .app import BackendRouter
 from ..config_data import ConfigData
 

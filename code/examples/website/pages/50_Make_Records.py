@@ -17,7 +17,7 @@ import pandas as pd
 import streamlit as st
 
 from ecosystems import show_choose_ecosystem_widget
-from nisttrace.pydantic_models import MakeRecord, TraceabilityLink
+from ecosystem_models import MakeRecord, TraceabilityLink
 
 logger = logging.getLogger(__name__)
 

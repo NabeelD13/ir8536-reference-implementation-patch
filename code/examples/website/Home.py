@@ -16,7 +16,7 @@ import logging
 
 import streamlit as st
 
-from nisttrace.api_client import ApiClient
+from api_client import ApiClient
 import ecosystems
 
 logger = logging.getLogger(__name__)

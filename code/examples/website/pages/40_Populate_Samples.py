@@ -26,7 +26,7 @@ from datablocktypes.ship_datablock import ShipmentDataBlock
 from datablocktypes.wafer_datablock import WaferDataBlock
 from ecosystems import show_all_ecosystem_widget
 from graph import show_graph
-from pydantic_models import RecordLocationPair, MakeRecord, ShipRecord, ReceiveRecord, \
+from ecosystem_models import RecordLocationPair, MakeRecord, ShipRecord, ReceiveRecord, \
     AssembleRecord, EmployRecord
 
 logger = logging.getLogger(__name__)

@@ -34,7 +34,7 @@ from starlette.responses import RedirectResponse
 from nisttrace.config_data import ConfigData
 from nisttrace.pydantic_models import TraceabilityLink, TraceabilityRecord, EventTypeMapping, \
     RecordLocationPair
-from pydantic_models import DataBlockDefinition
+from ecosystem_models import DataBlockDefinition
 
 logger = logging.getLogger(__name__)
 

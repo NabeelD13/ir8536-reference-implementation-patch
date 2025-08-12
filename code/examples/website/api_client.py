@@ -29,7 +29,7 @@ from urllib.parse import urljoin
 import requests
 from pydantic import BaseModel, Field
 
-from pydantic_models import TraceabilityRecord, TraceabilityLink, RecordLocationPair, DataBlockDefinition
+from ecosystem_models import TraceabilityRecord, TraceabilityLink, RecordLocationPair, DataBlockDefinition
 
 logger = logging.getLogger(__name__)
 

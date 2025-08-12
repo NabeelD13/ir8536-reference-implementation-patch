@@ -13,14 +13,13 @@ Rights in Data-General Clause 52.227-14, Alt. IV (DEC 2007)
 """
 import json
 import logging
-import traceback
 from typing import Dict, Optional, Tuple, List, Iterable
 
 import pandas as pd
 import streamlit as st
 
-from nisttrace.api_client import EcoMeta, ApiClient
-from nisttrace.pydantic_models import RecordLocationPair
+from api_client import EcoMeta, ApiClient
+from ecosystem_models import RecordLocationPair
 
 logger = logging.getLogger(__name__)
 

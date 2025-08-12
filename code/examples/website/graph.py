@@ -16,8 +16,8 @@ from typing import List, Tuple, Optional
 import streamlit as st
 from streamlit_agraph import agraph, Node, Edge, Config
 
-from nisttrace.api_client import ApiClient
-from nisttrace.pydantic_models import  RecordLocationPair, TraceabilityRecord
+from api_client import ApiClient
+from ecosystem_models import  RecordLocationPair, TraceabilityRecord
 from ecosystems import show_choose_ecosystem_widget
 
 logger = logging.getLogger(__name__)
