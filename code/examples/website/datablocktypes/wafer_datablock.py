@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Data block type for id=wafer
+This is an example of making a Pydantic model manually based on the wafer.yml file.
 
 
 NOTICE

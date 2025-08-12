@@ -1,0 +1,15 @@
+software:
+  eventTypes: [ make, assemble]
+  properties:
+    name:
+      description: "Name of the software"
+      type: string
+    version:
+      description: "Version of the software"
+      type: number
+    supplier:
+      description: "Supplier/creator name"
+      type: string
+    license:
+      description: "License type"
+      type: string

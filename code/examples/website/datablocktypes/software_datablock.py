@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Data block type for id=software
+This is an example of making a Pydantic model manually based on the software.yml file.
 
 
 NOTICE

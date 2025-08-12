@@ -20,7 +20,6 @@ from pathlib import Path, PurePosixPath
 from typing import Optional, Union, Any, Dict, List
 
 import yaml
-from colorama import Fore, Style
 
 __author__ = "Robert Harder"
 __email__ = "rharder@mitre.org"

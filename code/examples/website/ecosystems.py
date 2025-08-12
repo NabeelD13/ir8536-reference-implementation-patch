@@ -241,11 +241,11 @@ def local_fetch_traceability_records(eco: EcoMeta,
 
 def load_ecosystems() -> Dict[str, EcoMeta]:
     try:
-        with open("ecosystems.json", "r") as f:
+        with open("ecosystems_cache.json", "r") as f:
             data = json.load(f)
             ecos = [EcoMeta(**x) for x in data]
     except Exception as ex:
-        logger.warning(f"Could not open ecosystems.json: {ex}")
+        logger.warning(f"Could not open ecosystems_cache.json: {ex}")
         ecos = []
 
     # Fetch info for each ecosystem
@@ -261,7 +261,7 @@ def load_ecosystems() -> Dict[str, EcoMeta]:
 
 
 def save_ecosystems(ecos: Iterable[EcoMeta]):
-    with open('ecosystems.json', 'w') as f:
+    with open('ecosystems_cache.json', 'w') as f:
         json.dump([e.model_dump() for e in ecos], f, indent=2)
 
 
