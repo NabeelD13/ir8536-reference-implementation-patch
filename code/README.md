@@ -148,17 +148,3 @@ Employ link: http://localhost:8303/records/fetch/87F0AA8B37DBF5AAD5D810EE8B3FD5F
 
 ```
 
-### Running Three Ecosystem and Web Example in Docker/Podman
-
-You can launch the example in Docker/Podman, possibly with some configuration
-tweaks based on how your host computer handles some networking options.
-This document will use the language "Docker" generically rather than
-continually saying "Docker/Podman."
-
-From a command line, try this:
-
-```shell
-$ cd code/examples
-$ docker compose build
-$ docker compose up
-```
