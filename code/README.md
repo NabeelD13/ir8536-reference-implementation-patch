@@ -1,21 +1,14 @@
-# Code Directory for Reference Implementation
+# Read Me for `code/`
 
-This directory contains reference code that you can use to see how
-multiple ecosystems can communicate with each other.
-
-## Structure of the `code` directory
-
-- [`examples`](../examples) — Example configurations and code
-- [`pythoncode`](pythoncode) — The code on which the ecosystem backends
-  and dashboard are based.
+This is the software project folder for the ecosystem backends.
+It is a Python project with typical associated files.
 
 ## Developer Setup
 
-Inside the [`pythoncode`](pythoncode) folder you will find what most IDEs would consider
+Inside this folder you will find what most IDEs would consider
 the root of a project, with typical Python files
 like `requirements.txt`, `pyproject.toml`,
-and `setup.cfg`. There is also a `Dockerfile`, which can be used if you
-want to deploy the software in a container.
+and `setup.cfg`. 
 
 The `nisttrace` folder is the top level Python package, that is, a class
 such as `TextRouter` is fully qualified as
