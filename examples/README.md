@@ -50,9 +50,26 @@ c:\…>  .\venv\Scripts\pip install -r requirements.txt
 c:\…>  .\venv\Scripts\streamlit run website\Home.py 
 ```
 
-(SHOW SOME WEB SCREENSHOTS HERE)
+
+#### Loading Known Ecosystems
+
+When you first launch the web page, you will need to tell it
+where your ecosystems are, in other words, what are the endpoints
+where it can find those ecosystems.  Probably you have three
+ecosystems running locally on a sequence of ports.  If you followed
+the example above, type `8301` in the first text field and hit `Enter`
+or click outside the box. The web page will try to add the ecosystem
+that you have running at `http://localhost:8301`.  Do the same for
+`8302` and `8303`. It should look like this:
 
 !["Homepage with three ecosystems loaded"](readme-images/homepage.png "Home Page")
+
+#### Populating Sample Data
+
+If you click on the `Populate Samples` link on the left side
+of the web page, you will have the option to fill the three
+ecosystems with the example given in the original NIST Traceability
+document:
 
 !["Populate sample data beginning to work"](readme-images/populate1.png "Populate Sample Data")
 
