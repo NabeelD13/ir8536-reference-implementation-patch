@@ -75,6 +75,23 @@ document:
 
 !["Populate sample data graph view"](readme-images/populate2.png "Populate Sample Data Graph")
 
+#### Creating a Make Record Manually
+
+If you click on the `Make Record` link on the left side
+of the web page, you can manually create a Make record in whichever
+ecosystem you select.
+
+Below we are creating an ACME Super-Genius chip:
+
+!["Selected ecosystem where you will create a Make record"](readme-images/make1.png "Selected Ecosystem")
+
+!["Beginning to fill our ACME super genious record"](readme-images/make2.png "Beginning to Fill Out Record")
+
+!["The chip datablock type has suggested fields"](readme-images/make3.png "Datablock Type for Chip")
+
+!["The resulting JSON record in the ecosystem"](readme-images/make4.png "Resulting JSON Record")
+
+
 
 ### Command Line Populating the Ecosystems
 
