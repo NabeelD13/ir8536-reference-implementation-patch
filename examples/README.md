@@ -91,6 +91,24 @@ Below we are creating an ACME Super-Genius chip:
 
 !["The resulting JSON record in the ecosystem"](readme-images/make4.avif "Resulting JSON Record")
 
+```json
+{
+  "recordId": "b9ad3e7d-f1cc-4c32-9bb4-25adca0e91e6",
+  "eventOccurrenceTimestamp": "2025-08-13T18:37:58.862734Z",
+  "eventRecordedTimestamp": "2025-08-13T18:37:58.862738Z",
+  "organizationId": "ACME",
+  "organizationUnitId": "Fab Dept",
+  "eventType": "make",
+  "productId": "Genius-2000",
+  "makeTypeId": "chip",
+  "makeDataBlock": {
+    "arch": "coyote",
+    "speed": 0.999,
+    "units": "roadrunnermax"
+  },
+  "makeSupplementalLinks": []
+}
+```
 
 
 ### Command Line Populating the Ecosystems
