@@ -62,7 +62,7 @@ or click outside the box. The web page will try to add the ecosystem
 that you have running at `http://localhost:8301`.  Do the same for
 `8302` and `8303`. It should look like this:
 
-!["Homepage with three ecosystems loaded"](readme-images/homepage.png "Home Page")
+!["Homepage with three ecosystems loaded"](readme-images/homepage.avif "Home Page")
 
 #### Populating Sample Data
 
@@ -71,9 +71,9 @@ of the web page, you will have the option to fill the three
 ecosystems with the example given in the original NIST Traceability
 document:
 
-!["Populate sample data beginning to work"](readme-images/populate1.png "Populate Sample Data")
+!["Populate sample data beginning to work"](readme-images/populate1.avif "Populate Sample Data")
 
-!["Populate sample data graph view"](readme-images/populate2.png "Populate Sample Data Graph")
+!["Populate sample data graph view"](readme-images/populate2.avif "Populate Sample Data Graph")
 
 #### Creating a Make Record Manually
 
@@ -83,13 +83,13 @@ ecosystem you select.
 
 Below we are creating an ACME Super-Genius chip:
 
-!["Selected ecosystem where you will create a Make record"](readme-images/make1.png "Selected Ecosystem")
+!["Selected ecosystem where you will create a Make record"](readme-images/make1.avif "Selected Ecosystem")
 
-!["Beginning to fill our ACME super genious record"](readme-images/make2.png "Beginning to Fill Out Record")
+!["Beginning to fill our ACME super genious record"](readme-images/make2.avif "Beginning to Fill Out Record")
 
-!["The chip datablock type has suggested fields"](readme-images/make3.png "Datablock Type for Chip")
+!["The chip datablock type has suggested fields"](readme-images/make3.avif "Datablock Type for Chip")
 
-!["The resulting JSON record in the ecosystem"](readme-images/make4.png "Resulting JSON Record")
+!["The resulting JSON record in the ecosystem"](readme-images/make4.avif "Resulting JSON Record")
 
 
 
