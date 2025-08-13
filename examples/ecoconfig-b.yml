@@ -15,7 +15,7 @@ dataBlockTypesDir: ./datablocktypes
 storage: textFileBased
 
 textFileBased:
-  dataDir: "./ecoconfig-data/eco-b-optech-files"  # Relative to this config file
+  dataDir: "./eco-data/eco-b-optech-files"  # Relative to this config file
 
 couchDb:
   username: "admin"

@@ -1,0 +1,5 @@
+toml
+streamlit
+datamodel-code-generator
+streamlit-agraph
+colorama
