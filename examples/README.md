@@ -8,26 +8,26 @@ NIST Traceability document.
 
 To run all three ecosystems in the example, you will actually
 be running the main codebase that resides in the
-[`code/`](../code) directory.  Refer to the
-[`code/README.md`](../code/README.md) file 
+[`code/`](../code) directory. Refer to the
+[`code/README.md`](../code/README.md) file
 for installation instructions.
 
 Use a series of commands such as the following:
 
 ```shell
 $ cd examples
-$ ../code/venv/bin/nisteco -c examples/ecoconfig-a.yml &
-$ ../code/venv/bin/nisteco -c examples/ecoconfig-b.yml &
-$ ../code/venv/bin/nisteco -c examples/ecoconfig-c.yml &
+$ ../code/venv/bin/nisteco -c ecoconfig-a.yml &
+$ ../code/venv/bin/nisteco -c ecoconfig-b.yml &
+$ ../code/venv/bin/nisteco -c ecoconfig-c.yml &
 ```
 
 Or on Windows with command prompt:
 
 ```shell
 c:\…> cd examples
-c:\…> start ..\code\venv\Scripts\nisteco -c examples\ecoconfig-a.yml 
-c:\…> start ..\code\venv\Scripts\nisteco -c examples\ecoconfig-b.yml 
-c:\…> start ..\code\venv\Scripts\nisteco -c examples\ecoconfig-c.yml 
+c:\…> start ..\code\venv\Scripts\nisteco -c ecoconfig-a.yml 
+c:\…> start ..\code\venv\Scripts\nisteco -c ecoconfig-b.yml 
+c:\…> start ..\code\venv\Scripts\nisteco -c ecoconfig-c.yml 
 ```
 
 ### Running the Dashboard Web Page
@@ -35,7 +35,6 @@ c:\…> start ..\code\venv\Scripts\nisteco -c examples\ecoconfig-c.yml
 Instructions for running the dashboard web page are in the
 [`README.md`](dashboard/README.md) file in the
 [`dashboard/`](dashboard) directory.
-
 
 ### Command Line Populating the Ecosystems
 
@@ -46,14 +45,6 @@ of surrounding software (web libraries, etc) to more clearly
 demonstrate how to access the ecosystems with simple RESTful
 calls and manually-created JSON records.
 
-If you already created a Python environment above, you can reuse
-the `venv` Python environment.  
-
-```shell
-$ cd examples
-$ ./venv/bin/python3 populate_records.py
-```
-
 The only external dependency
 in this [`populate_records.py`](populate_records.py) file
 is the common `requests` package, so if you already have
@@ -62,6 +53,16 @@ be able to just do this:
 
 ```shell
 $ cd examples
+$ python3 populate_records.py
+```
+
+Otherwise you could either use the other `venv/` folders as with
+the other examples in this README file, or you could add the
+`requests` package to your system Python installation:
+
+```shell
+$ cd examples
+$ python3 -m pip install requests
 $ python3 populate_records.py
 ```
 
@@ -114,3 +115,10 @@ Employ link: http://localhost:8303/records/fetch/87F0AA8B37DBF5AAD5D810EE8B3FD5F
 
 ```
 
+# NOTICE
+
+This software (or technical data) was produced for the U. S.
+Government under contract SB-1341-14-CQ-0010, and is subject to the
+Rights in Data-General Clause 52.227-14, Alt. IV (DEC 2007)
+
+© 2025 The MITRE Corporation.

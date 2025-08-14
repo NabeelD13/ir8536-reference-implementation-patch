@@ -150,7 +150,8 @@ def main():
         app.include_router(text_router)
 
     print(f"Starting {config_data.get('name')}")
-    uvicorn.run(app, host=config_data.get('host'), port=config_data.get('port', 8000))
+    uvicorn.run(app, host=config_data.get('host', DEFAULT_HOST),
+                port=config_data.get('port', DEFAULT_PORT))
 
 
 if __name__ == "__main__":
