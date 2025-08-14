@@ -36,3 +36,5 @@ c:\…> .\venv\Scripts\pip install -r requirements.txt
 c:\…> .\venv\Scripts\pip install -e .
 c:\…> .\venv\Scripts\nisteco -h
 ```
+
+(running an example)
