@@ -10,9 +10,9 @@ the root of a project, with typical Python files
 like `requirements.txt`, `pyproject.toml`,
 and `setup.cfg`. 
 
-The `nisttrace` folder is the top level Python package, that is, a class
+The `ecosystem` folder is the top level Python package, that is, a class
 such as `TextRouter` is fully qualified as
-`nisttrace.backend.router_text_based.TextRouter`
+`ecosystem.router_text_based.TextRouter`
 
 ### Python Setup
 

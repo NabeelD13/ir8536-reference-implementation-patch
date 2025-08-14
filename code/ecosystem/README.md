@@ -13,7 +13,7 @@ and uses a simple naming convention to help retrieve data based on hash values.
 
 For instructions on installing and running the code, see
 the [`README.md`](../README.md) file that is in
-the [`code`](..) directory.
+the [`code/`](..) directory.
 
 # NOTICE
 

@@ -2,6 +2,24 @@
 """
 Ecosystem backed by a CouchDB database.
 
+
+If you need to fire up a CouchDB database, you might try using a Docker compose file like so:
+
+volumes:
+  couchdb_data:
+
+services:
+  couchdb:
+    image: couchdb:latest
+    ports:
+      - "5984:5984"
+    environment:
+      - COUCHDB_USER=admin
+      - COUCHDB_PASSWORD=changeme
+    volumes:
+      - couchdb_data:/opt/couchdb/data
+
+
 NOTICE
 
 This software (or technical data) was produced for the U. S.
@@ -25,9 +43,9 @@ from starlette.responses import RedirectResponse
 
 from ecosystem_models import TraceabilityLink, TraceabilityRecord, EventTypeMapping, \
     RecordLocationPair, RecordTypes
-from ecosystem_models import DataBlockDefinition
-from app import BackendRouter
-from config_data import ConfigData
+from .ecosystem_models import DataBlockDefinition
+from .app import BackendRouter
+from .config_data import ConfigData
 
 logger = logging.getLogger(__name__)
 
@@ -53,6 +71,12 @@ class CouchDbRouter(BackendRouter):
                   db_name: str = None,
                   config: ConfigData = None,
                   ) -> "CouchDbRouter":
+        if config is not None:
+            # Use the passed config options
+            self.config_data = config
+        if self.config_data is None:
+            # Make sure we at least don't have a None value
+            self.config_data = ConfigData()
 
         username = username if username is not None else config.get("couchdb", {}).get("username")
         password = password if password is not None else config.get("couchdb", {}).get("password")

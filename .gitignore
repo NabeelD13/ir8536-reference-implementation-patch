@@ -207,3 +207,6 @@ pyenv
 Vagrantfile
 
 examples/data/
+eco-data/
+ecosystems_cache.json
+

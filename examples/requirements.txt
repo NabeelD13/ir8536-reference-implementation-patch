@@ -1,5 +1,3 @@
-toml
+# Requirements file for examples/ directory
 streamlit
-datamodel-code-generator
 streamlit-agraph
-colorama
