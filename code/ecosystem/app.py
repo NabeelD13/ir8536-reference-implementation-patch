@@ -39,7 +39,7 @@ class BackendRouter(APIRouter):
         self.config_data: Optional[ConfigData] = None
 
     def base_url(self, request: Request = None) -> Optional[URL]:
-        base_url = self.config_data.get("resourceLinkBaseUrl")
+        base_url = self.config_data.get("resourceLinkBaseUrl") if self.config_data else None
         if base_url is not None:
             return URL(base_url)
         if request is None:

@@ -1,7 +1,3 @@
+# Requirements file for the main ecosystem codebase
 fastapi [standard]
-toml
-couchdb
-streamlit
-datamodel-code-generator
-streamlit-agraph
-colorama
+couchdb # Optional, only if using the CouchDB examples

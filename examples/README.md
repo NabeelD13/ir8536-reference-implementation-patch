@@ -6,8 +6,13 @@ NIST Traceability document.
 
 ### Running the Three Example Backend Ecosystems
 
-To run all three ecosystems in the example, use a series
-of commands such as the following:
+To run all three ecosystems in the example, you will actually
+be running the main codebase that resides in the
+[`code/`](../code) directory.  Refer to the
+[`code/README.md`](../code/README.md) file 
+for installation instructions.
+
+Use a series of commands such as the following:
 
 ```shell
 $ cd examples

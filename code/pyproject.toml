@@ -1,8 +1,8 @@
 [project]
-name = "nisttrace"
+name = "ecosystem"
 version = "1.0.1"
-description = "NIST Traceability"
-keywords = ["nist", "traceability"]
+description = "NIST Ecosystem Traceability"
+keywords = ["nist", "traceability", "ecosystem"]
 authors = [
     { name = "Robert Harder", email = "rharder@mitre.org" },
 ]
@@ -17,7 +17,7 @@ dynamic = ["dependencies"]
 "Homepage" = "https://github.com/usnistgov/ir8536-internal"
 
 [project.scripts]
-nisteco = "nisttrace.backend.app:main"
+nisteco = "ecosystem.app:main"
 
 [build-system]
 requires = [
@@ -32,6 +32,6 @@ build-backend = "setuptools.build_meta"
 [tool.setuptools-pipfile]
 
 [tool.setuptools.packages.find]
-where = ["nistrace"]
+where = ["ecosystem"]
 
 
