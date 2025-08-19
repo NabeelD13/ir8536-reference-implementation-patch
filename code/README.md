@@ -22,7 +22,6 @@ To set up in an IDE, adapt these instructions according to your IDE procedures.
 ```shell
 $ cd code
 $ python3 -m venv venv
-$ ./venv/bin/pip install -r requirements.txt
 $ ./venv/bin/pip install -e .
 $ ./venv/bin/nisteco
 ```
@@ -39,7 +38,6 @@ Or on Windows with the command prompt you might have some variations:
 ```shell
 c:\…> cd code
 c:\…> python -m venv venv
-c:\…> .\venv\Scripts\pip install -r requirements.txt
 c:\…> .\venv\Scripts\pip install -e .
 c:\…> .\venv\Scripts\nisteco 
 ```

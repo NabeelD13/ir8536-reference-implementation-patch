@@ -1,7 +1,8 @@
 # Ecosystem Backend API in Python
 
-This directory has two examples of a backend ecosystem API, each of
-which launches through the [`app.py`](app.py) script.
+This directory has two reference implementations of a 
+backend ecosystem API, each of which launches through 
+the [`app.py`](app.py) script.
 
 - [`router_text_based.py`](router_text_based.py)
 - [`router_couchdb_based.py`](router_couchdb_based.py)
@@ -12,7 +13,7 @@ version to be easier to work with. That version writes JSON files to disk
 and uses a simple naming convention to help retrieve data based on hash values.
 
 For instructions on installing and running the code, see
-the [`README.md`](../README.md) file that is in
+the [`README.md`](../README.md#developer-setup) file that is in
 the [`code/`](..) directory.
 
 # NOTICE

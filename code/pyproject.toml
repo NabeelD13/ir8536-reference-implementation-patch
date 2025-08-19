@@ -26,12 +26,13 @@ requires = [
     "pipenv",
     "setuptools_scm>=1.15",
     "setuptools_scm_git_archive>=1.0",
-#    "setuptools-pipfile"
 ]
 build-backend = "setuptools.build_meta"
-[tool.setuptools-pipfile]
 
 [tool.setuptools.packages.find]
 where = ["ecosystem"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
 
 
