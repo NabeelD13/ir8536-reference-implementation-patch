@@ -10,6 +10,9 @@ When third-party software is included, please add entries in the following forma
 
 ---
 
+### TODO: Rob add the four items from the two requirements.txt
+### ALSO note to self, do readme in the datablock folder
+
 **Library Name**: [Name of library]  
 **Source**: [URL to repository or website]  
 **License**: [Type of license, e.g., MIT, BSD-3-Clause, Apache-2.0]  

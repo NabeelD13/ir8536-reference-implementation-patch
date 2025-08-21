@@ -39,7 +39,7 @@ Instructions for running the dashboard web page are in the
 ### Command Line Populating the Ecosystems
 
 The file [`populate_records.py`](populate_records.py)
-is a command line version of pouplating the same records as
+is a command line version of populating the same records as
 demonstrated in the web dashboard. It uses a minimal amount
 of surrounding software (web libraries, etc) to more clearly
 demonstrate how to access the ecosystems with simple RESTful
@@ -56,7 +56,7 @@ $ cd examples
 $ python3 populate_records.py
 ```
 
-Otherwise you could either use the other `venv/` folders as with
+Otherwise, you could either use the other `venv/` folders as with
 the other examples in this README file, or you could add the
 `requests` package to your system Python installation:
 

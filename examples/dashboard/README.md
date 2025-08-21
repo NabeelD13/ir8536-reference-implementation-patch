@@ -30,7 +30,7 @@ c:\…>  .\venv\Scripts\pip install -r requirements.txt
 c:\…>  .\venv\Scripts\streamlit run Home.py 
 ```
 
-#### Loading Known Ecosystems
+#### Loading Known Ecosystems on the Web Page
 
 When you first launch the web page, you will need to tell it
 where your ecosystems are, in other words, what are the endpoints

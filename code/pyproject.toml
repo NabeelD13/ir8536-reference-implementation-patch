@@ -5,6 +5,8 @@ description = "NIST Ecosystem Traceability"
 keywords = ["nist", "traceability", "ecosystem"]
 authors = [
     { name = "Robert Harder", email = "rharder@mitre.org" },
+    { name = "CHANGE TO ALL THREE OF US", email = "rharder@mitre.org" },
+    { name = "Robert Harder", email = "rharder@mitre.org" },
 ]
 readme = "README.md"
 requires-python = ">=3.9"
