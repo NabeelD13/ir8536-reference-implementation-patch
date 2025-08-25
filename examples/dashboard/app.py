@@ -11,13 +11,9 @@ Rights in Data-General Clause 52.227-14, Alt. IV (DEC 2007)
 © 2025 The MITRE Corporation.
 """
 import argparse
-import json
 import logging
 
 import streamlit as st
-
-from api_client import ApiClient
-import ecosystems
 
 logger = logging.getLogger(__name__)
 
@@ -28,17 +24,16 @@ __email__ = "rharder@mitre.org"
 def main():
     st.set_page_config(page_title="NIST Traceability Demo", layout="wide")
 
-    st.header("NIST Traceability Demo")
-    st.subheader("Ecosystems")
-    ecosystems.handle_default_page(eco_urls=parse_args().eco)
+    # Load any ecosystems that came in on the command line
+    st.session_state.command_line_ecosystems = parse_args().eco
+    st.switch_page("pages/view_records.py")
 
-    st.write("Testing Area:")
-    api_client = ApiClient()
-    _hash = st.text_input("Enter a hash value")
-    if _hash:
-        rec_loc = api_client.fetch_record(_hash)
-        # st.json(rec_loc.model_dump_json(),expanded=True)
-        st.json(json.loads(rec_loc.model_dump_json(by_alias=True)), expanded=True)
+
+def menu():
+    with st.sidebar:
+        st.page_link(page="pages/view_records.py", label="View Records")
+        st.page_link(page="pages/populate_records.py", label="Populate Records")
+        st.page_link(page="pages/inactive_manual_records.py", label="Manual Records")
 
 
 def parse_args() -> argparse.Namespace:
@@ -52,6 +47,8 @@ def parse_args() -> argparse.Namespace:
     # split it based on commas, and we'll consider that OK too.
     if args.eco and len(args.eco) == 1:
         args.eco = args.eco[0].split(",")
+    else:
+        args.eco = []
 
     return args
 

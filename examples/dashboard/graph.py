@@ -13,12 +13,10 @@ Rights in Data-General Clause 52.227-14, Alt. IV (DEC 2007)
 import logging
 from typing import List, Tuple, Optional
 
-import streamlit as st
 from streamlit_agraph import agraph, Node, Edge, Config
 
 from api_client import ApiClient
-from ecosystem_models import  RecordLocationPair, TraceabilityRecord
-from ecosystems import show_choose_ecosystem_widget
+from ecosystem_models import RecordLocationPair, TraceabilityRecord
 
 logger = logging.getLogger(__name__)
 
@@ -26,47 +24,11 @@ __author__ = "Robert Harder, PhD"
 __email__ = "rharder@mitre.org"
 
 
-async def page():
-    st.set_page_config(page_title="Graph of Objects")
-    st.caption("Using streamlit-agraph package")
-
-    # Option 1: Displaying Single Transaction
-    # if "tx" in st.query_params:
-    #     st.header("Inspect Transaction")
-    #     await create_node(tx_hash=st.query_params.tx)
-    # else:
-    await handle_default_page()
-
-
-async def handle_default_page():
-    selected_ecosystem, eclient = await show_choose_ecosystem_widget()
-    if not selected_ecosystem or not eclient:
-        return
-    else:
-        try:
-            await eclient.fetch_info()
-        except Exception as ex:
-            st.error(ex)
-            return
-        if selected_ecosystem != st.session_state.get("previous_ecosystem"):
-            st.session_state.flow_state = None
-            st.session_state.previous_ecosystem = selected_ecosystem
-
-    nodes = []
-    edges = []
-    resp: FetchRecordsResponse = await eclient.fetch_traceability_records()
-    await show_graph(resp.rec_loc_pairs, client=eclient)
-
-
-def show_graph(records: List[RecordLocationPair], client: ApiClient) -> Optional[RecordLocationPair]:
+def show_graph(records: List[RecordLocationPair]) -> Optional[RecordLocationPair]:
     """Given a list of traceability records, track down all components and make a graph"""
 
     nodes = []
     edges = []
-
-    # _nodes, _edges = await create_node(record_location=records[-1])
-    # nodes.extend(_nodes)
-    # edges.extend(_edges)
 
     for _rec_loc in records:
         _nodes, _edges = create_node(record_location=_rec_loc)
@@ -137,77 +99,16 @@ def create_node(record_location: RecordLocationPair = None) -> Tuple[List[Node],
     links = record_location.record.component_event_links
     if links:
         for _trac_link in record_location.record.component_event_links:
-            _rec: TraceabilityRecord =  api_client.fetch_from_traceability_link(_trac_link)
+            _rec: TraceabilityRecord = api_client.fetch_from_traceability_link(_trac_link)
             if _rec:
                 _edge = Edge(
                     source=_trac_link.resource_hash,
                     target=record_location.link.resource_hash,
                 )
                 edges.append(_edge)
-                _n, _e =  create_node(RecordLocationPair(record=_rec, link=_trac_link))
+                _n, _e = create_node(RecordLocationPair(record=_rec, link=_trac_link))
                 nodes.extend(_n)
                 edges.extend(_e)
 
     return nodes, edges
 
-
-# async def create_node(record_location: RecordLocationPair = None) -> Tuple[List[Node], List[Edge]]:
-#     nodes = []
-#     edges = []
-#     # Retrieve object data
-#     # trace_rec: TraceabilityRecord = record_location.record
-#     trace_rec = record_location.record
-#
-#     if trace_rec.event_type.lower() == "make":
-#         _nodes, _edges = await create_make_node(record_location)
-#         nodes.extend(_nodes)
-#         edges.extend(_edges)
-#
-#     elif trace_rec.event_type.lower() == "assemble":
-#         _nodes, _edges = await create_assemble_node(record_location)
-#         nodes.extend(_nodes)
-#         edges.extend(_edges)
-#
-#     return nodes, edges
-
-#
-# async def create_make_node(record_location: RecordLocationPair) -> Tuple[List[Node], List[Edge]]:
-#     assert record_location.record.event_type == "make"
-#     mak = record_location.record
-#     return [Node(
-#         id=record_location.link.resource_hash,
-#         label=f"{mak.product_id}",
-#     )], []
-#
-#
-# async def create_assemble_node(record_location: RecordLocationPair) -> Tuple[List[Node], List[Edge]]:
-#     assert record_location.record.event_type == "assemble"
-#     # trac: TraceabilityRecord = record_location.record
-#     asy: AssembleRecord = record_location.record
-#     nodes: List[Node] = []
-#     edges: List[Edge] = []
-#     nodes.append(Node(
-#         id=record_location.link.resource_hash,
-#         label=f"{asy.assemble_id}",
-#         color="green",
-#     ))
-#     api_client = ApiClient()
-#     # Go into each item within
-#     for _trac_link in asy.assemble_component_event_links:
-#         _rec: TraceabilityRecord = await api_client.fetch_from_traceability_link(_trac_link)
-#         if _rec:
-#             _edge = Edge(
-#                 source=_trac_link.resource_hash,
-#                 target=record_location.link.resource_hash,
-#             )
-#             edges.append(_edge)
-#             _n, _e = await create_node(RecordLocationPair(record=_rec, link=_trac_link))
-#             nodes.extend(_n)
-#             edges.extend(_e)
-#
-#     return nodes, edges
-
-
-if __name__ == "__main__":
-    # asyncio.run(page())
-    page()

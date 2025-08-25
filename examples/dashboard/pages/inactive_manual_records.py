@@ -16,6 +16,7 @@ import logging
 import pandas as pd
 import streamlit as st
 
+from app import menu
 from ecosystems import show_choose_ecosystem_widget
 from ecosystem_models import MakeRecord, TraceabilityLink
 
@@ -27,7 +28,8 @@ __email__ = "rharder@mitre.org"
 
 def page():
     st.set_page_config(page_title="Make Records")
-    st.header("MakeRecords Already in Blockchain")
+    menu()
+    st.header("Make Records Already in Ecosystem")
 
     selected_ecosystem, eclient = show_choose_ecosystem_widget()
     if not selected_ecosystem or not eclient:
@@ -137,7 +139,7 @@ def page():
                             try:
                                 field_value = float(field_value)
                             except ValueError:
-                                ...
+                                pass
                     meta_block_pairs[field_name] = field_value
                 else:
                     print(f"Ignoring metablock line: {line}")
