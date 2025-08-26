@@ -1,6 +1,6 @@
-# Read Me for `examples/`
+# README for `examples/`
 
-This `examples`directory contains three configuration
+This `examples/` directory contains three configuration
 files representing the same ecosystems discussed in the
 NIST Traceability document.
 

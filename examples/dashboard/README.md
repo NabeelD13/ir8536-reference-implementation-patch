@@ -1,4 +1,6 @@
-# Ecosystem Dashboard Web Page in Python
+# README for `examples/dashboard/`
+
+## Ecosystem Dashboard Web Page in Python
 
 This directory has a simple website that demonstrates some of the ways
 to access and populate ecosystems. It can show basic stats on several
@@ -18,7 +20,7 @@ web server and point to the home page:
 $ cd examples/dashboard
 $ python3 -m venv venv
 $ ./venv/bin/pip install -r requirements.txt
-$ ./venv/bin/streamlit run Home.py 
+$ ./venv/bin/streamlit run app.py 
 ```
 
 And on Windows:
@@ -27,10 +29,10 @@ And on Windows:
 c:\…>  cd examples/dashboard
 c:\…>  python -m venv venv
 c:\…>  .\venv\Scripts\pip install -r requirements.txt
-c:\…>  .\venv\Scripts\streamlit run Home.py 
+c:\…>  .\venv\Scripts\streamlit run app.py 
 ```
 
-#### Loading Known Ecosystems on the Web Page
+#### Loading the  Web Page
 
 When you first launch the web page, you will need to tell it
 where your ecosystems are, in other words, what are the endpoints
@@ -41,53 +43,41 @@ or click outside the box. The web page will try to add the ecosystem
 that you have running at `http://localhost:8301`. Do the same for
 `8302` and `8303`. It should look like this:
 
-!["Homepage with three ecosystems loaded"](readme-images/homepage.avif "Home Page")
+!["Homepage with three ecosystems loaded"](readme-images/view1.avif "Home Page")
 
-#### Populating Sample Data
+#### View Records in an Ecosystem
 
-If you click on the `Populate Samples` link on the left side
+If you click the selection box in the left column of the table,
+you will see the records that are already in that ecosystem.
+You can view the raw JSON record as well as the traceability link:
+
+!["Selecting a record within an ecosystem"](readme-images/view2.avif "Select Record")
+
+If you scroll further down you will see a directed graph showing
+a traceability chain ending in the record you selected:
+
+!["Traceability chain leading to a record"](readme-images/view3.avif "Traceability Chain")
+
+#### Populate Records in All Three Ecosystems
+
+If you click on the `Populate Records` link on the left side
 of the web page, you will have the option to fill the three
 ecosystems with the example given in the original NIST Traceability
 document:
 
-!["Populate sample data beginning to work"](readme-images/populate1.avif "Populate Sample Data")
+!["Populate records page"](readme-images/populate1.avif "Populate Records")
 
-!["Populate sample data graph view"](readme-images/populate2.avif "Populate Sample Data Graph")
+!["Begin populating records"](readme-images/populate2.avif "Begin Populating Records")
 
-#### Creating a Make Record Manually
+You can view the JSON record for any of the records that are created:
 
-If you click on the `Make Record` link on the left side
-of the web page, you can manually create a Make record in whichever
-ecosystem you select.
+!["View JSON records"](readme-images/populate3.avif "View JSON Records")
 
-Below we are creating an ACME Super-Genius chip:
+And at the end you will see a directed graph illustrating the
+complete traceability chain of the sample records.
 
-!["Selected ecosystem where you will create a Make record"](readme-images/make1.avif "Selected Ecosystem")
+!["Traceability chain of sample records"](readme-images/populate4.avif "Traceability Chain")
 
-!["Beginning to fill our ACME super genious record"](readme-images/make2.avif "Beginning to Fill Out Record")
-
-!["The chip datablock type has suggested fields"](readme-images/make3.avif "Datablock Type for Chip")
-
-!["The resulting JSON record in the ecosystem"](readme-images/make4.avif "Resulting JSON Record")
-
-```json
-{
-  "recordId": "b9ad3e7d-f1cc-4c32-9bb4-25adca0e91e6",
-  "eventOccurrenceTimestamp": "2025-08-13T18:37:58.862734Z",
-  "eventRecordedTimestamp": "2025-08-13T18:37:58.862738Z",
-  "organizationId": "ACME",
-  "organizationUnitId": "Fab Dept",
-  "eventType": "make",
-  "productId": "Genius-2000",
-  "makeTypeId": "chip",
-  "makeDataBlock": {
-    "arch": "coyote",
-    "speed": 0.999,
-    "units": "roadrunnermax"
-  },
-  "makeSupplementalLinks": []
-}
-```
 
 # NOTICE
 

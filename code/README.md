@@ -1,4 +1,4 @@
-# Read Me for `code/`
+# README for `code/`
 
 This is the software project folder for the ecosystem backends.
 It is a Python project with typical associated files.
@@ -10,7 +10,7 @@ the root of a project, with typical Python files
 like `requirements.txt`, `pyproject.toml`,
 and `setup.cfg`.
 
-The `ecosystem` folder is the top level Python package, that is, a class
+The [`ecosystem/`](ecosystem/) folder is the top level Python package, that is, a class
 such as `TextRouter` is fully qualified as
 `ecosystem.router_text_based.TextRouter`
 

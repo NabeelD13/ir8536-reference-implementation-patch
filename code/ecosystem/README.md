@@ -1,11 +1,14 @@
-# Ecosystem Backend API in Python
+# README for `code/ecosystem/`
+
+## Ecosystem Backend API in Python
 
 This directory has two reference implementations of a 
 backend ecosystem API, each of which launches through 
 the [`app.py`](app.py) script.
 
-- [`router_text_based.py`](router_text_based.py)
-- [`router_couchdb_based.py`](router_couchdb_based.py)
+- [`app.py`](app.py)
+  - [`router_text_based.py`](router_text_based.py)
+  - [`router_couchdb_based.py`](router_couchdb_based.py)
 
 Each uses the same HTTP endpoints to make it easy to swap them out.
 During development and experimentation, you may find the text file-based

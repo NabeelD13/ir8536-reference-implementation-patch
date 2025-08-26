@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Populate some data.
+Populate Records from the example in the document.
 
 
 NOTICE
@@ -40,9 +40,9 @@ for hush in ("PIL", "urllib3", "sqlitedict", "spaceutils", "astrostandards"):
 
 
 def run():
-    st.set_page_config(page_title="Populate Some Data")
+    st.set_page_config(page_title="Populate Records")
     menu()
-    st.header("Populate Some Data")
+    st.header("Populate Records")
 
     eco_clients = show_all_ecosystem_widget()
     eco_clients_online: List[Tuple[EcoMeta, ApiClient]] = [c for c in eco_clients if c[1].check_online()]

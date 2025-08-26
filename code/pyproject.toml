@@ -4,8 +4,8 @@ version = "1.0.1"
 description = "NIST Ecosystem Traceability"
 keywords = ["nist", "traceability", "ecosystem"]
 authors = [
-    { name = "Robert Harder", email = "rharder@mitre.org" },
-    { name = "CHANGE TO ALL THREE OF US", email = "rharder@mitre.org" },
+    { name = "Michael Pease", email = "michael.pease@nist.gov" },
+    { name = "Harvey Reed", email = "hreed@mitre.org" },
     { name = "Robert Harder", email = "rharder@mitre.org" },
 ]
 readme = "README.md"
