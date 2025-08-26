@@ -33,7 +33,7 @@ def menu():
     with st.sidebar:
         st.page_link(page="pages/view_records.py", label="View Records")
         st.page_link(page="pages/populate_records.py", label="Populate Records")
-        st.page_link(page="pages/inactive_manual_records.py", label="Manual Records")
+        # st.page_link(page="pages/inactive_manual_records.py", label="Manual Records")
 
 
 def parse_args() -> argparse.Namespace:
