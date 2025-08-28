@@ -4,7 +4,7 @@ This `examples/` directory contains three configuration
 files representing the same ecosystems discussed in the
 NIST Traceability document.
 
-### Running the Three Example Backend Ecosystems
+## Running the Three Example Backend Ecosystems
 
 To run all three ecosystems in the example, you will actually
 be running the main codebase that resides in the

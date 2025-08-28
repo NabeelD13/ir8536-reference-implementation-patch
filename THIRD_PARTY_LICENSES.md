@@ -3,8 +3,6 @@
 This project may depend on third-party libraries or software modules. This file serves as a placeholder to document the
 licenses of those components.
 
-
-
 ---
 
 **Library Name**: FastAPI  
