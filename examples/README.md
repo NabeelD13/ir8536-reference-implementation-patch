@@ -114,11 +114,3 @@ Employ link: http://localhost:8303/records/fetch/87F0AA8B37DBF5AAD5D810EE8B3FD5F
 				'make': Operational Technology OT-001 made 'firmware-f8cd6cd2'
 
 ```
-
-# NOTICE
-
-This software (or technical data) was produced for the U. S.
-Government under contract SB-1341-14-CQ-0010, and is subject to the
-Rights in Data-General Clause 52.227-14, Alt. IV (DEC 2007)
-
-© 2025 The MITRE Corporation.

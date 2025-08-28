@@ -1,16 +1,10 @@
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Pydantic models for the ecosystem record-keeping data.
 These are not strictly necessary -- just aids to help in Python development.
 The entire ecosystem can be accessed with just manually-create json files as well.
 
-NOTICE
-
-This software (or technical data) was produced for the U. S.
-Government under contract SB-1341-14-CQ-0010, and is subject to the
-Rights in Data-General Clause 52.227-14, Alt. IV (DEC 2007)
-
-© 2025 The MITRE Corporation.
 """
 import json
 import logging

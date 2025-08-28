@@ -1,15 +1,9 @@
+#!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
 Some helper functions for loading and displaying
 ecosystems based on the backend in this project.
 
-NOTICE
-
-This software (or technical data) was produced for the U. S.
-Government under contract SB-1341-14-CQ-0010, and is subject to the
-Rights in Data-General Clause 52.227-14, Alt. IV (DEC 2007)
-
-© 2025 The MITRE Corporation.
 """
 import json
 import logging
@@ -27,25 +21,6 @@ __author__ = "Robert Harder, PhD"
 __email__ = "rharder@mitre.org"
 
 
-# def run():
-#     st.set_page_config(page_title="Ecosystems")
-#
-#     st.header("Ecosystems")
-#     st.caption("Information about the ecosystems we know about.")
-#
-#     handle_default_page()
-
-
-# def handle_default_page(eco_urls: list[str] = None):
-#     # Step 1: Show ecosystem table
-#     selected_ecosystem, eclient = show_choose_ecosystem_widget(eco_urls)
-#
-#     # Step 2: Display eco info
-#     if selected_ecosystem:
-#         rec_loc = part2_display_single_ecosystem(selected_ecosystem)
-#         if rec_loc:
-#             st.session_state.eclient = ApiClient(baseurl=selected_ecosystem.baseurl)
-#             part3_display_single_record(rec_loc)
 
 
 def show_choose_ecosystem_widget(
@@ -173,89 +148,6 @@ def part1_display_ecosystems(ecosystems: Dict[str, EcoMeta], suppress_choice: bo
             eco = EcoMeta(name=row["name"], baseurl=row["baseUrl"])
             return eco
 
-#
-# def part2_display_single_ecosystem(selected_ecosystem) -> Optional[RecordLocationPair]:
-#     try:
-#         info = ApiClient(baseurl=selected_ecosystem.baseurl).fetch_info()
-#     except Exception as ex:
-#         st.error(f"{selected_ecosystem.name} ecosystem's API ({selected_ecosystem.baseurl}) "
-#                  f"does not seem to be responding: {ex}")
-#         return
-#     # with st.expander(f"Metadata about {selected_ecosystem.name}", expanded=False):
-#     #     st.code(json.dumps(info, indent=2))
-#
-#     # Get all the records in the database
-#     rec_locs = local_fetch_traceability_records(selected_ecosystem)
-#
-#     loc_by_record_id = {p.record.record_id: p for p in rec_locs}
-#     df = pd.json_normalize([r.model_dump() for r in rec_locs])
-#     df = pd.DataFrame([r.record.model_dump() for r in rec_locs])
-#     if not df.empty:
-#         df = df.sort_values(by='eventOccurrenceTimestamp')
-#     column_config = {
-#         "link.resource_link": st.column_config.LinkColumn(),
-#     }
-#     new_order = ['event_type'] + [col for col in df.columns if col != 'event_type']
-#     # print(new_order)
-#     st.write("Choose a record from the ecosystem:")
-#     event = st.dataframe(
-#         df,
-#         hide_index=True,
-#         column_order=new_order,
-#         on_select="rerun",
-#         selection_mode='single-row',
-#         column_config=column_config,
-#     )
-#     rows = event.selection.rows
-#     filtered_df = df.iloc[rows]
-#     for index, row in filtered_df.iterrows():
-#         loc = loc_by_record_id.get(row.get("recordId"))
-#         return loc
-#
-#
-# def part3_display_single_record(rec_loc: RecordLocationPair):
-#
-#     tab1, tab2 = st.tabs([f"View *{rec_loc.record.event_type}* Record", "View Traceability Link"])
-#     with tab1:
-#         st.json(json.loads(rec_loc.record.model_dump_json(by_alias=True)), expanded=True)
-#         st.link_button(label=f"View *{rec_loc.record.event_type}* record in another tab",
-#                        url=rec_loc.link.resource_link)
-#     with tab2:
-#         st.json(json.loads(rec_loc.link.model_dump_json(by_alias=True)), expanded=True)
-#
-#
-#     # Display Traceability link table
-#     if rec_loc.record.event_type in ("assemble", "ship", "receive", "employ"):
-#         st.write("Traceability Links:")
-#         links = rec_loc.record.component_event_links
-#         df = pd.DataFrame(pd.json_normalize(data=[l.model_dump() for l in links]))
-#         st.dataframe(df,
-#                      use_container_width=True,
-#                      hide_index=True,
-#                      column_config={
-#                          "resource_link": st.column_config.LinkColumn(),
-#                      })
-#
-#     # Display External link table
-#     st.write("Supplemental Links:")
-#     links = rec_loc.record.supplemental_links
-#     df = pd.DataFrame(pd.json_normalize(data=[l.model_dump() for l in links]))
-#     st.dataframe(df,
-#                  use_container_width=True,
-#                  hide_index=True,
-#                  column_config={
-#                      "resource_link": st.column_config.LinkColumn(),
-#                  })
-#
-#
-# def local_fetch_traceability_records(eco: EcoMeta,
-#                                      event_type: str = None
-#                                      ) -> List[RecordLocationPair]:
-#     api_client = ApiClient(baseurl=eco.baseurl)
-#     resp = api_client.fetch_all_records(event_type)
-#     return resp
-
-
 def load_ecosystems() -> Dict[str, EcoMeta]:
     try:
         with open("ecosystems_cache.json", "r") as f:
@@ -281,6 +173,3 @@ def save_ecosystems(ecos: Iterable[EcoMeta]):
     with open('ecosystems_cache.json', 'w') as f:
         json.dump([e.model_dump() for e in ecos], f, indent=2)
 
-
-# if __name__ == "__main__":
-#     run()
