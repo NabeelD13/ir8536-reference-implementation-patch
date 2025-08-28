@@ -14,9 +14,6 @@ from ecosystem_models import RecordLocationPair, TraceabilityRecord
 
 logger = logging.getLogger(__name__)
 
-__author__ = "Robert Harder, PhD"
-__email__ = "rharder@mitre.org"
-
 
 def show_graph(records: List[RecordLocationPair]) -> Optional[RecordLocationPair]:
     """Given a list of traceability records, track down all components and make a graph"""
@@ -105,4 +102,3 @@ def create_node(record_location: RecordLocationPair = None) -> Tuple[List[Node],
                 edges.extend(_e)
 
     return nodes, edges
-

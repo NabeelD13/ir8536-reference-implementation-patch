@@ -19,9 +19,6 @@ from ecosystem_models import RecordLocationPair
 
 logger = logging.getLogger(__name__)
 
-__author__ = "Robert Harder, PhD"
-__email__ = "rharder@mitre.org"
-
 
 def main():
     st.set_page_config(page_title="NIST Traceability Demo", layout="wide")

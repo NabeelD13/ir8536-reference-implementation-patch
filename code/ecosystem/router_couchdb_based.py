@@ -36,14 +36,11 @@ from starlette.responses import RedirectResponse
 
 from ecosystem_models import TraceabilityLink, TraceabilityRecord, EventTypeMapping, \
     RecordLocationPair, RecordTypes
-from .ecosystem_models import DataBlockDefinition
 from .app import BackendRouter
 from .config_data import ConfigData
+from .ecosystem_models import DataBlockDefinition
 
 logger = logging.getLogger(__name__)
-
-__author__ = "Robert Harder, PhD"
-__email__ = "rharder@mitre.org"
 
 
 class CouchDbRouter(BackendRouter):

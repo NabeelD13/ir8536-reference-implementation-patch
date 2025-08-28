@@ -19,9 +19,6 @@ EventTypesHint = Literal["make", "assemble", "ship", "receive", "employ"]  # Typ
 
 logger = logging.getLogger(__name__)
 
-__author__ = "Robert Harder, PhD"
-__email__ = "rharder@mitre.org"
-
 
 class BaseSchema(BaseModel):
     model_config = ConfigDict(

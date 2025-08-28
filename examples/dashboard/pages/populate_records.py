@@ -22,11 +22,6 @@ from ecosystems import show_all_ecosystem_widget
 from graph import show_graph
 
 logger = logging.getLogger(__name__)
-
-__author__ = "Robert Harder, PhD"
-__email__ = "rharder@mitre.org"
-
-logger = logging.getLogger(__name__)
 logging.basicConfig(level=logging.DEBUG)
 for hush in ("PIL", "urllib3", "sqlitedict", "spaceutils", "astrostandards"):
     logging.getLogger(hush).setLevel(logging.WARNING)

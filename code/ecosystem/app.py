@@ -21,9 +21,6 @@ from .ecosystem_models import TraceabilityLink, DataBlockDefinition
 
 logger = logging.getLogger(__name__)
 
-__author__ = "Robert Harder, PhD"
-__email__ = "rharder@mitre.org"
-
 
 class BackendRouter(APIRouter):
     def __init__(self, ):

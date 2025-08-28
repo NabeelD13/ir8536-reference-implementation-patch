@@ -11,13 +11,10 @@ import pandas as pd
 import streamlit as st
 
 from app import menu
-from ecosystems import show_choose_ecosystem_widget
 from ecosystem_models import MakeRecord, TraceabilityLink
+from ecosystems import show_choose_ecosystem_widget
 
 logger = logging.getLogger(__name__)
-
-__author__ = "Robert Harder, PhD"
-__email__ = "rharder@mitre.org"
 
 
 def page():

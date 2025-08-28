@@ -21,9 +21,6 @@ from typing import Optional, Union, Any, Dict, List
 
 import yaml
 
-__author__ = "Robert Harder, PhD"
-__email__ = "rharder@mitre.org"
-
 logger = logging.getLogger(__name__)
 
 

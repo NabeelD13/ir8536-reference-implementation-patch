@@ -13,14 +13,8 @@ import pandas as pd
 import streamlit as st
 
 from api_client import EcoMeta, ApiClient
-from ecosystem_models import RecordLocationPair
 
 logger = logging.getLogger(__name__)
-
-__author__ = "Robert Harder, PhD"
-__email__ = "rharder@mitre.org"
-
-
 
 
 def show_choose_ecosystem_widget(
@@ -148,6 +142,7 @@ def part1_display_ecosystems(ecosystems: Dict[str, EcoMeta], suppress_choice: bo
             eco = EcoMeta(name=row["name"], baseurl=row["baseUrl"])
             return eco
 
+
 def load_ecosystems() -> Dict[str, EcoMeta]:
     try:
         with open("ecosystems_cache.json", "r") as f:
@@ -172,4 +167,3 @@ def load_ecosystems() -> Dict[str, EcoMeta]:
 def save_ecosystems(ecos: Iterable[EcoMeta]):
     with open('ecosystems_cache.json', 'w') as f:
         json.dump([e.model_dump() for e in ecos], f, indent=2)
-

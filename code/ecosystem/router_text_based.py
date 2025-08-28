@@ -24,9 +24,6 @@ from .ecosystem_models import TraceabilityLink, TraceabilityRecord, EventTypeMap
 
 logger = logging.getLogger(__name__)
 
-__author__ = "Robert Harder, PhD"
-__email__ = "rharder@mitre.org"
-
 
 class TextRouter(BackendRouter):
     def __init__(self, ):
@@ -206,7 +203,7 @@ def records_create(request: Request, record: RecordTypes) -> TraceabilityLink:
     # Step 3: Create traceability link
     link = router.create_traceability_link(request=request, hash=perm_hash)
     logger.debug(f"After recording a new record, created traceability "
-          f"link: {json.dumps(link.model_dump_json(), indent=2)}")
+                 f"link: {json.dumps(link.model_dump_json(), indent=2)}")
 
     return link
 
@@ -256,7 +253,6 @@ def records_fetch_all_path(request: Request, event_types: str = None) -> List[Re
 def data_block_types_fetch_all_query() -> dict[str, DataBlockDefinition]:
     """Find all the data block types that this ecosystem supports, and return their definitions."""
     return router.load_data_block_definitions()
-
 
 
 # ########################

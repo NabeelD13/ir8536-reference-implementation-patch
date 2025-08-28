@@ -15,7 +15,6 @@ import time
 from contextlib import contextmanager
 from hashlib import sha256
 from http import HTTPStatus
-from pprint import pprint
 from typing import List, Any, Union, Optional, Dict, Generator
 from urllib.parse import urljoin
 
@@ -25,9 +24,6 @@ from pydantic import BaseModel, Field
 from ecosystem_models import TraceabilityRecord, TraceabilityLink, RecordLocationPair, DataBlockDefinition
 
 logger = logging.getLogger(__name__)
-
-__author__ = "Robert Harder, PhD"
-__email__ = "rharder@mitre.org"
 
 
 class EcoMeta(BaseModel):

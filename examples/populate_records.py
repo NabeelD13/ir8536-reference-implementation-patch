@@ -65,9 +65,6 @@ from urllib.parse import urljoin
 
 import requests
 
-__author__ = "Robert Harder, PhD"
-__email__ = "rharder@mitre.org"
-
 logger = logging.getLogger(__name__)
 
 
