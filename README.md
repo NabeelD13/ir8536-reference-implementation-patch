@@ -38,7 +38,8 @@ compatible with other versions.
 For detailed setup instructions, see the
 [README.md](code/README.md) file in the `code/` directory.
 
-
+!["Homepage with three ecosystems loaded"](examples/dashboard/readme-images/view1.avif "Home Page")
+*The home page of the web dashboard in the [`examples/`](examples/) folder*
 ---
 
 ## Contact Information
