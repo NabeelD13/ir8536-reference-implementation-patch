@@ -36,6 +36,8 @@ Instructions for running the dashboard web page are in the
 [`README.md`](dashboard/README.md) file in the
 [`dashboard/`](dashboard) directory.
 
+!["Homepage with three ecosystems loaded"](dashboard/readme-images/view1.avif "Home Page")
+
 ### Command Line Populating the Ecosystems
 
 The file [`populate_records.py`](populate_records.py)
