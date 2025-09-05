@@ -19,9 +19,8 @@ configuration-driven, enabling easy customization of ecosystems, identity provid
 
 This repository includes:
 
-- `/docs/source/` — Sphinx-based documentation and implementation guidance.
-- `/specs/` — JSON Schemas, data model definitions, and traceability event structure mappings based on NIST IR 8536.
-- `/code/` — Core implementation code for traceability record generation, linkage, and validation.
+- `code/` — Core implementation code for traceability record generation, linkage, and validation.
+- `examples/` — Multi-ecosystem example and web dashboard
 
 ---
 
@@ -32,7 +31,7 @@ This repository includes:
 This software is purely Python-based, so it will run on many
 platforms. It has been tested on Windows, Mac, and Linux (RHEL and Ubuntu).
 It was developed with Python v3.9, and should be easily
-compatible with later versions.
+compatible with other versions.
 
 ### Setup Instructions
 
@@ -54,8 +53,6 @@ For detailed setup instructions, see the
 
 ## Related Materials
 
--
-
 🔗 [NIST IR 8536 – Manufacturing Supply Chain Traceability](https://csrc.nist.gov/publications/detail/nistir/8536/draft)
 -
 🔗 [NCCoE Project Overview](https://www.nccoe.nist.gov/projects/manufacturing-supply-chain-traceability-using-blockchain-related-technologies)
@@ -69,7 +66,9 @@ Documentation and experimental guidance will be maintained under `/docs/` and ma
 When referencing this repository or the Meta-Framework, please cite:
 
 ```
-National Institute of Standards and Technology. (2024). Reference Implementation for Meta-Framework: Supply Chain Traceability (NIST IR 8536). https://github.com/usnistgov/ir8536-reference-implementation
+National Institute of Standards and Technology. 
+(2024). Reference Implementation for Meta-Framework: Supply Chain Traceability (NIST IR 8536). 
+https://github.com/usnistgov/ir8536-reference-implementation
 ```
 
 A DOI will be provided once assigned.
