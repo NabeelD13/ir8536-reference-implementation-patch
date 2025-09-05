@@ -40,7 +40,7 @@ For detailed setup instructions, see the
 
 !["Homepage with three ecosystems loaded"](examples/dashboard/readme-images/view1.avif "Home Page")
 
-*The home page of the web dashboard in the [`examples/`](examples/) folder*
+<center>The home page of the web dashboard in the [`examples/`](examples/) folder</center>
 
 ---
 
