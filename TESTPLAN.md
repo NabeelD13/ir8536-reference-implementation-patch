@@ -46,8 +46,15 @@ web dashboard. Everything worked as expected and passed.
 
 These tests were conducted on the following platforms and Python versions:
 
-- Mac (Apple Silicon), Python versions 3.9 and 3.13
+- MacOS Sequoia (Apple Silicon), Python versions 3.9 and 3.13
 - Linux (RedHat 7.9), Python versions 3.6 and 3.9
 - Linux (Ubuntu 22.04), Python versions 3.9 and 3.13
 - Windows 11, Python version 3.12
 
+
+| Platform                   | v3.6 | v3.9 | v3.12 | v3.13 |
+|----------------------------|:----:|:----:|:-----:|:-----:|
+| MacOS 15.6 (Apple Silicon) |      |  ✓   |       |   ✓   |
+| Linux (RHEL 7.9)           |  ✓   |  ✓   |       |       |
+| Linux (Ubuntu 22.04)       |      |  ✓   |       |   ✓   |
+| Windows 11                 |      |      |   ✓   |       |
