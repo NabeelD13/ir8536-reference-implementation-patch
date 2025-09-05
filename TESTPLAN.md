@@ -12,7 +12,7 @@ the output in the README files.
 Below are the detailed steps to take, taken from the various
 README files:
 
-**Instructions**
+### Instructions
 
 - Install the backend software according to the instructions in the
   [`code/README.md`](code/README.md) file.
@@ -42,7 +42,13 @@ README files:
 
 We followed the instructions above to install the backend
 code, launch the three-ecosystem examples, and run the
-web dashboard. Everything worked as expected and passed.
+web dashboard.
+
+### Results
+
+Everything worked as expected and passed.
+
+### Platforms Tested
 
 These tests were conducted on the following platforms and Python versions:
 
@@ -50,7 +56,6 @@ These tests were conducted on the following platforms and Python versions:
 - Linux (RedHat 7.9), Python versions 3.6 and 3.9
 - Linux (Ubuntu 22.04), Python versions 3.9 and 3.13
 - Windows 11, Python version 3.12
-
 
 | Platform                   | v3.6 | v3.9 | v3.12 | v3.13 |
 |----------------------------|:----:|:----:|:-----:|:-----:|
