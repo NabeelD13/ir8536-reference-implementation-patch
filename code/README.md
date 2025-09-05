@@ -41,3 +41,9 @@ c:\…> python -m venv venv
 c:\…> .\venv\Scripts\pip install -e .
 c:\…> .\venv\Scripts\nisteco 
 ```
+
+## Examples
+
+To run the examples, please see the
+[`README.md`](../examples/README.md) file
+in the `examples/` directory.
