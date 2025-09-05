@@ -48,3 +48,5 @@ c:\…> .\venv\Scripts\nisteco
 To run the examples, please see the
 [`README.md`](../examples/README.md) file
 in the `../examples/` directory.
+
+!["Homepage with three ecosystems loaded"](examples/dashboard/readme-images/view1.avif "Home Page")
