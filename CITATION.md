@@ -2,7 +2,7 @@
 
 To cite this software:
 
-```
+```bibtex
 @misc{NIST_IR_8536_RI,
   author       = {National Institute of Standards and Technology},
   title        = {Reference Implementation for Meta-Framework: Supply Chain Traceability},
