@@ -8,8 +8,8 @@ NIST Traceability document.
 
 To run all three ecosystems in the example, you will actually
 be running the main codebase that resides in the
-[`code/`](../code) directory. Refer to the
-[`code/README.md`](../code/README.md#developer-setup) file
+[`../code/`](../code) directory. Refer to the
+[`../code/README.md`](../code/README.md#developer-setup) file
 for installation instructions.
 
 Use a series of commands such as the following:

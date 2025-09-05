@@ -6,13 +6,14 @@ It is a Python project with typical associated files.
 ## Developer Setup
 
 Inside this folder you will find what most IDEs would consider
-the root of a project, with typical Python files
-like `requirements.txt`, `pyproject.toml`,
-and `setup.cfg`.
+the root of a project, with typical Python files like
+[`requirements.txt`](requirements.txt),
+[`pyproject.toml`](pyproject.toml), and
+[`setup.cfg`](setup.cfg).
 
 The [`ecosystem/`](ecosystem/) folder is the top level Python package, that is, a class
 such as `TextRouter` is fully qualified as
-`ecosystem.router_text_based.TextRouter`
+[`ecosystem.router_text_based.TextRouter`](ecosystem/router_text_based.py)
 
 ### Python Setup
 
