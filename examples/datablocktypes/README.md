@@ -26,8 +26,11 @@ chip:
 ```
 
 These definitions could be used if creating a record 
-interactively with a user(not the normal use case) or
-as a validation check before accepting records into an
-ecosystem.  There are many fine data definition languages
-available.
+interactively with a user (not the normal use case) or
+as an automated validation check before accepting records into an
+ecosystem.  
+
+There are many fine data definition languages available.  
+The one used above was just invented for this project
+to help illustrate the potential of the data block types.
 
