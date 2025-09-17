@@ -1,26 +1,76 @@
 # Meta-Framework Reference Implementation
 
-## Purpose and Maturity
+## Purpose Overview
 
-This repository provides a reference implementation of the Meta-Framework for manufacturing supply chain traceability,
-as described in [NIST IR 8536](https://csrc.nist.gov/publications/detail/nistir/8536/draft). The implementation supports
-laboratory research, prototyping, and experimentation with traceability chain construction, event recording, and data
-validation across independently governed and heterogeneous data repositories. It is designed to be modular and
-configuration-driven, enabling easy customization of ecosystems, identity providers, and data flows.
-
+This repository provides the reference implementation (RI) / minimum viable product (MVP) for investigating and exploring the concepts and ideas presented in the [NIST IR 8536: Supply Chain Meta-Framework for Manufacturing Traceability](https://csrc.nist.gov/pubs/ir/8536/2pd) publication. NIST and MITRE jointly developed the RI/MVP to demonstrate and investigate supply chain traceability across multiple independently governed ecosystems.
 
 > **Maturity Level:** Early-stage research artifact  
-> This codebase is not production-grade software. It is intended for experimentation, community feedback, and
-> demonstration of concepts from the Meta-Framework.
+> This code is for research, prototyping, and experimentation only.  It is not production-grade software.
+
+## Project Goals
+
+The goals of this RI are to:
+
+- Demonstrate multi-ecosystem traceability.
+- Validate the data model, traceability link, and data integrity from NIST IR 8536.
+- Support cybersecurity, interoperability, and governance experimentation.
+
+The implementation focuses on laboratory experimentation, with modular, configuration-driven components that allow ecosystems and workflows to be customized.
 
 ---
 
-## Repository Contents
+## Repository Structure
 
-This repository includes:
+```
+/code
+  Core Python implementation for creating and managing ecosystems.
+  ↳ /ecosystem – project files supporting ecosystem definition and traceability APIs.
+  ↳ [See code/README.md and code/ecosystem/README.md]
 
-- `code/` — Core implementation code for traceability record generation, linkage, and validation.
-- `examples/` — Multi-ecosystem example and web dashboard
+/examples
+  Configurations and scripts for the three example ecosystems from IR 8536.
+  ↳ /dashboard – lightweight Python web server for viewing traceability records.
+       ↳ /datablocktypes – definitions of record/block types for the dashboard.
+       ↳ /pages – UI views for browsing ecosystem records.
+  ↳ /datablocktypes – shared traceability block type definitions.
+  ↳ [See examples/README.md, examples/dashboard/README.md, etc.]
+
+populate_records.py
+  Demonstration script to insert Make, Ship, Receive, Assemble, and Employ records
+  into ecosystems and link them using traceability metadata.
+```
+
+---
+
+## Cross-Reference: Records and Code Mapping
+
+The *populate_records.py* script demonstrates how to generate and submit supply chain events defined in NIST IR 8536 §4 (Interaction Diagrams). Each event corresponds to an ecosystem role and interaction type from the IR.
+
+| IR 8536 Interaction |	Ecosystem Role	| Example Event | Code Artifact |
+| ------------------- | --------------- | ------------- | ------------- |
+| §4.1.1 – Make Record<br/>§4.1.2 – Ship Record | Microelectronics Manufacturer (ME-001) |	make<br/>ship	| populate_records.py #Step 2<br/>function: step2_make_chip |
+| §4.1.3 – Receive Record<br/>§4.1.4 – Assemble Record | OT Integrator (OT-001) | receive<br/>assemble | populate_records.py #Step 3<br/>function: step3_make_control_panel |
+| §4.1.5 – Employ Record | Critical Infrastructure Acquirer (CI-001) | employ | populate_records.py #Step 4<br/>function: step4_employ_control_panel |
+
+> Running populate_records.py will stitch together traceability links across ecosystems, producing a chain consistent with Figures 10–14 in NIST IR 8536.
+
+---
+
+## Architecture (High-Level)
+The RI currently implements the minimum viable product (MVP) described in NIST IR 8536 Figure 4 below. The RI offers three example ecosystems: a Microelectronics manufacturer (ME-001), an Operational Technology Integrator (OT-001), and an Acquirer (CI-001).
+
+![Figure 4 from NIST IR 8536: A complex supply chain diagram with horizontal depiction of value chain events, supply chain traceability events, and representation of traceability events as recorded in Ecosystems with Trusted Data Repositories specific to industries.  Vertically, Manufacturers and an Acquirer are shown as being members of Ecosystems.  Members have accessibility to traceability records through trace back actions.](images/IR8536Figure4.png)
+ 
+These ecosystems are established within the RI minimum viable product (MVP) with:
+
+-	**Manufacturer Roles and Ecosystem Implementations:** Microelectronics Manufacturer role (Ecosystem-A), OT Integrator role (Ecosystem-B), and Critical Infrastructure Acquirer role (Ecosystem-C)
+-	**Traceability Records:** Record key supply chain events in traceability records such as Make → Ship → Receive → Assemble → Employ
+-	**Trusted Data Repository:** NIST IR 8536 is technology agnostic. This RI currently defaults to text files for the trusted data repository and includes NoSQL as an option. 
+-	**Dashboard:** Lightweight Python web server for viewing ecosystem records and traceability links.
+
+The following figure graphically shows the RI/MVP example components provided.
+
+![Figure showing three independent ecosystems supporting the ME-001, OT-001, and CI-001 entites and the components such as API and data repositories stored/provided by each ecosystem along with a separate dashboard/admin interface for monitoring the environment](images/mvp_architecture.png)
 
 ---
 
@@ -50,15 +100,21 @@ For detailed setup instructions, see the
 **Group**: Cybersecurity for Smart Manufacturing Systems  
 **Email**: michael.pease@nist.gov
 
+**Developer**: Dr. Robert W Harder  
+**Organization**: MITRE  
+**Email**: rharder@mitre.org
+
+**Documentation and Design**: Harvey G Reed  
+**Organization**: MITRE  
+**Email**: hreed@mitre.org
+
 ---
 
 ## Related Materials
 
-🔗 [NIST IR 8536 – Manufacturing Supply Chain Traceability](https://csrc.nist.gov/publications/detail/nistir/8536/draft)
--
-🔗 [NCCoE Project Overview](https://www.nccoe.nist.gov/projects/manufacturing-supply-chain-traceability-using-blockchain-related-technologies)
 
-Documentation and experimental guidance will be maintained under `/docs/` and may also be published to GitHub Pages.
+- [NIST IR 8536 – Manufacturing Supply Chain Traceability](https://csrc.nist.gov/pubs/ir/8536/2pd)
+- [NCCoE Project Overview](https://www.nccoe.nist.gov/projects/manufacturing-supply-chain-traceability-using-blockchain-related-technologies)
 
 ---
 
@@ -96,10 +152,7 @@ in [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
 
 ## Planned Enhancements
 
-- Scenario execution and visualization tools
-- Pluggable backend integration for ecosystems (e.g., CouchDB, Ethereum, IPFS)
-- Expanded IAM management capabilities via config-driven and GUI-based tools
-- Dynamic ecosystem/service discovery in the dashboard
+Please see the [`project backlog`](./BACKLOG.md) for a list of suggested enhancements and their current status.
 
 ## How to Contribute
 
