@@ -1,0 +1,12 @@
+wafer:
+  eventTypes: [ make, assemble]
+  properties:
+    material:
+      description: "The wafer material"
+      type: string
+    size:
+      description: "The size of the wafer, in some units"
+      type: number
+    units:
+      description: "The units used to describe the size, eg, mm"
+      type: string

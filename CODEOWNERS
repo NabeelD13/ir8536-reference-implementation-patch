@@ -6,4 +6,6 @@
 # The sequence matters: later patterns take precedence.
 
 # FILES  OWNERS
-*        @usnistgov/opensource-team
+*       @michael-pease
+*       @robert-harder-mitre
+*       @harvey-reed-mitre

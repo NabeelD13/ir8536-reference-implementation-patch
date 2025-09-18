@@ -1,0 +1,50 @@
+# README for `code/`
+
+This is the software project folder for the ecosystem backends.
+It is a Python project with typical associated files.
+
+## Developer Setup
+
+Inside this folder you will find what most IDEs would consider
+the root of a project, with typical Python files like
+[`requirements.txt`](requirements.txt),
+[`pyproject.toml`](pyproject.toml), and
+[`setup.cfg`](setup.cfg).
+
+The [`ecosystem/`](ecosystem/) folder is the top level Python package, that is, a class
+such as `TextRouter` is fully qualified as
+[`ecosystem.router_text_based.TextRouter`](ecosystem/router_text_based.py)
+
+### Python Setup
+
+Here are instructions to set up a Python environment at the command line.
+To set up in an IDE, adapt these instructions according to your IDE procedures.
+
+```shell
+$ cd code
+$ python3 -m venv venv
+$ ./venv/bin/pip install -e .
+$ ./venv/bin/nisteco
+```
+
+Some options to try:
+
+```shell
+$ ./venv/bin/nisteco -h
+$ ./venv/bin/nisteco -c ecoconfig-example.yml
+```
+
+Or on Windows with the command prompt you might have some variations:
+
+```shell
+c:\…> cd code
+c:\…> python -m venv venv
+c:\…> .\venv\Scripts\pip install -e .
+c:\…> .\venv\Scripts\nisteco 
+```
+
+## Examples
+
+To run the examples, please see the
+[`README.md`](../examples/README.md) file
+in the `../examples/` directory.

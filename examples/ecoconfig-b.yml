@@ -1,0 +1,24 @@
+name: "Operational Technology"
+description: "An ecosystem for a notional optech industry"
+port: 8302  # The port number on which to listen for API calls
+#host: 127.0.0.1  # The network interface on which to bind (0.0.0.0 for all interfaces)
+
+# The override for how resource links should be constructed.
+# This comes into play especially if hosted through containers or other web proxies
+# wherein Python has no way to know what the "real" hostname ought to be.
+#resourceLinkBaseUrl: http://host.containers.internal:8302
+
+
+dataBlockTypesDir: ./datablocktypes
+
+#storage: couchDb
+storage: textFileBased
+
+textFileBased:
+  dataDir: "./eco-data/eco-b-optech-files"  # Relative to this config file
+
+couchDb:
+  username: "admin"
+  password: "A25CE71E8FF8976E55"
+  hostname: "localhost"
+  dbName: "db-eco-a"

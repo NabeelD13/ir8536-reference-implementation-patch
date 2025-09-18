@@ -1,152 +1,176 @@
-# NIST Open-Source Software Repository Template
+# Meta-Framework Reference Implementation
 
-Use of GitHub by NIST employees for government work is subject to
-the [Rules of Behavior for GitHub][gh-rob]. This is the
-recommended template for NIST employees, since it contains
-required files with approved text. For details, please consult
-the Office of Data & Informatics' [Quickstart Guide to GitHub at
-NIST][gh-odi].
+## Purpose Overview
 
-Please click on the green **Use this template** button above to
-create a new repository under the [usnistgov][gh-nst]
-organization for your own open-source work. Please do not "fork"
-the repository directly, and do not create the templated
-repository under your individual account.
+This repository provides the reference implementation (RI) / minimum viable product (MVP) for investigating and exploring the concepts and ideas presented in the [NIST IR 8536: Supply Chain Meta-Framework for Manufacturing Traceability](https://csrc.nist.gov/pubs/ir/8536/2pd) publication. NIST and MITRE jointly developed the RI/MVP to demonstrate and investigate supply chain traceability across multiple independently governed ecosystems.
 
-The key files contained in this repository -- which will also
-appear in templated copies -- are listed below, with some things
-to know about each.
+> **Maturity Level:** Early-stage research artifact  
+> This code is for research, prototyping, and experimentation only.  It is not production-grade software.
 
----
+## Project Goals
 
-## README
+The goals of this RI are to:
 
-Each repository will contain a plain-text [README file][wk-rdm],
-preferably formatted using [GitHub-flavored Markdown][gh-mdn] and
-named `README.md` (this file) or `README`.
+- Demonstrate multi-ecosystem traceability.
+- Validate the data model, traceability link, and data integrity from NIST IR 8536.
+- Support experimentation with cybersecurity, interoperability, and governance.
 
-Per the [GitHub ROB][gh-rob] and [NIST Suborder 1801.02][nist-s-1801-02],
-your README should contain:
+The implementation focuses on laboratory experimentation, with modular, configuration-driven components that allow ecosystems and workflows to be customized.
 
-1. Software or Data description
-   - Statements of purpose and maturity
-   - Description of the repository contents
-   - Technical installation instructions, including operating
-     system or software dependencies
-1. Contact information
-   - PI name, NIST OU, Division, and Group names
-   - Contact email address at NIST
-   - Details of mailing lists, chatrooms, and discussion forums,
-     where applicable
-1. Related Material
-   - URL for associated project on the NIST website or other Department
-     of Commerce page, if available
-   - References to user guides if stored outside of GitHub
-1. Directions on appropriate citation with example text
-1. References to any included non-public domain software modules,
-   and additional license language if needed, *e.g.* [BSD][li-bsd],
-   [GPL][li-gpl], or [MIT][li-mit]
+## Disclaimers / Disclosures
 
-The more detailed your README, the more likely our colleagues
-around the world are to find it through a Web search. For general
-advice on writing a helpful README, please review
-[*Making Readmes Readable*][18f-guide] from 18F and Cornell's
-[*Guide to Writing README-style Metadata*][cornell-meta].
+### Product Disclaimer
+Certain equipment, instruments, software, or materials are identified in this paper in order to specify the experimental procedure adequately.  Such identification is not intended to imply recommendation or endorsement of any product or service by NIST, nor is it intended to imply that the materials or equipment identified are necessarily the best available for the purpose.
 
-## LICENSE
+### Funding
+This effort is funded by the U.S. National Institute of Standards and Technology (NIST).
 
-Each repository will contain a plain-text file named `LICENSE.md`
-or `LICENSE` that is phrased in compliance with the Public Access
-to NIST Research [*Copyright, Fair Use, and Licensing Statement
-for SRD, Data, and Software*][nist-open], which provides
-up-to-date official language for each category in a blue box.
-
-- The version of [LICENSE.md](LICENSE.md) included in this
-  repository is approved for use.
-- Updated language on the [Licensing Statement][nist-open] page
-  supersedes the copy in this repository. You may transcribe the
-  language from the appropriate "blue box" on that page into your
-  README.
-
-If your repository includes any software or data that is licensed
-by a third party, create a separate file for third-party licenses
-(`THIRD_PARTY_LICENSES.md` is recommended) and include copyright
-and licensing statements in compliance with the conditions of
-those licenses.
-
-## CODEOWNERS
-
-This template repository includes a file named
-[CODEOWNERS](CODEOWNERS), which visitors can view to discover
-which GitHub users are "in charge" of the repository. More
-crucially, GitHub uses it to assign reviewers on pull requests.
-GitHub documents the file (and how to write one) [here][gh-cdo].
-
-***Please update that file*** to point to your own account or
-team, so that the [Open-Source Team][gh-ost] doesn't get spammed
-with spurious review requests. *Thanks!*
-
-## CODEMETA
-
-Project metadata is captured in `CODEMETA.yaml`, used by the NIST
-Software Portal to sort your work under the appropriate thematic
-homepage. ***Please update this file*** with the appropriate
-"theme" and "category" for your code/data/software. The Tier 1
-themes are:
-
-- [Advanced communications](https://www.nist.gov/advanced-communications)
-- [Bioscience](https://www.nist.gov/bioscience)
-- [Buildings and Construction](https://www.nist.gov/buildings-construction)
-- [Chemistry](https://www.nist.gov/chemistry)
-- [Electronics](https://www.nist.gov/electronics)
-- [Energy](https://www.nist.gov/energy)
-- [Environment](https://www.nist.gov/environment)
-- [Fire](https://www.nist.gov/fire)
-- [Forensic Science](https://www.nist.gov/forensic-science)
-- [Health](https://www.nist.gov/health)
-- [Information Technology](https://www.nist.gov/information-technology)
-- [Infrastructure](https://www.nist.gov/infrastructure)
-- [Manufacturing](https://www.nist.gov/manufacturing)
-- [Materials](https://www.nist.gov/materials)
-- [Mathematics and Statistics](https://www.nist.gov/mathematics-statistics)
-- [Metrology](https://www.nist.gov/metrology)
-- [Nanotechnology](https://www.nist.gov/nanotechnology)
-- [Neutron research](https://www.nist.gov/neutron-research)
-- [Performance excellence](https://www.nist.gov/performance-excellence)
-- [Physics](https://www.nist.gov/physics)
-- [Public safety](https://www.nist.gov/public-safety)
-- [Resilience](https://www.nist.gov/resilience)
-- [Standards](https://www.nist.gov/standards)
-- [Transportation](https://www.nist.gov/transportation)
+### Use of Generative AI
+The test provided in README and other files within the repository was edited with the assistance of NIST Enterprise subscription to Grammarly, which includes Generative AI tools, developed by Grammarly Inc. Grammarly was used to refine language, improve clarity, and enhance readability in accordance with the authors’ instructions. All content, scientific claims, and conclusions have been reviewed and verified by the authors to ensure accuracy and originality.
 
 ---
 
-[usnistgov/opensource-repo][gh-osr] is developed and maintained
-by the [opensource-team][gh-ost], principally:
+## Architecture (High-Level)
+The RI currently implements the minimum viable product (MVP) described in NIST IR 8536 Figure 4 below. The RI offers three example ecosystems: a Microelectronics manufacturer (ME-001), an Operational Technology Integrator (OT-001), and an Acquirer (CI-001).
 
-- Gretchen Greene, @GRG2
-- Yannick Congo, @faical-yannick-congo
-- Trevor Keller, @tkphd
+![Figure 4 from NIST IR 8536: A complex supply chain diagram with horizontal depiction of value chain events, supply chain traceability events, and representation of traceability events as recorded in Ecosystems with Trusted Data Repositories specific to industries.  Vertically, Manufacturers and an Acquirer are shown as being members of Ecosystems.  Members have accessibility to traceability records through trace back actions.](images/IR8536Figure4.png)
+ 
+These ecosystems are established within the RI minimum viable product (MVP) with:
 
-Please reach out with questions and comments.
+-	**Manufacturer Roles and Ecosystem Implementations:** Microelectronics Manufacturer role (Ecosystem-A), OT Integrator role (Ecosystem-B), and Critical Infrastructure Acquirer role (Ecosystem-C)
+-	**Traceability Records:** Record key supply chain events in traceability records such as Make → Ship → Receive → Assemble → Employ
+-	**Trusted Data Repository:** NIST IR 8536 is technology agnostic. This RI currently defaults to text files for the trusted data repository and includes NoSQL as an option. 
+-	**Dashboard:** Lightweight Python web server for viewing ecosystem records and traceability links.
 
-<!-- References -->
+The following figure graphically shows the RI/MVP example components provided.
 
-[18f-guide]: https://github.com/18F/open-source-guide/blob/18f-pages/pages/making-readmes-readable.md
-[cornell-meta]: https://data.research.cornell.edu/content/readme
-[gh-cdo]: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
-[gh-mdn]: https://github.github.com/gfm/
-[gh-nst]: https://github.com/usnistgov
-[gh-odi]: https://odiwiki.nist.gov/ODI/GitHub.html
-[gh-osr]: https://github.com/usnistgov/opensource-repo/
-[gh-ost]: https://github.com/orgs/usnistgov/teams/opensource-team
-[gh-rob]: https://odiwiki.nist.gov/pub/ODI/GitHub/GHROB.pdf
-[gh-tpl]: https://github.com/usnistgov/carpentries-development/discussions/3
-[li-bsd]: https://opensource.org/licenses/bsd-license
-[li-gpl]: https://opensource.org/licenses/gpl-license
-[li-mit]: https://opensource.org/licenses/mit-license
-[nist-code]: https://code.nist.gov
-[nist-disclaimer]: https://www.nist.gov/open/license
-[nist-s-1801-02]: https://inet.nist.gov/adlp/directives/review-data-intended-publication
-[nist-open]: https://www.nist.gov/open/license#software
-[wk-rdm]: https://en.wikipedia.org/wiki/README
+![Figure showing three independent ecosystems supporting the ME-001, OT-001, and CI-001 entites and the components such as API and data repositories stored/provided by each ecosystem along with a separate dashboard/admin interface for monitoring the environment](images/mvp_architecture.png)
+
+---
+
+## Repository Structure
+
+```
+/code
+  Core Python implementation for creating and managing ecosystems.
+  ↳ /ecosystem – project files supporting ecosystem definition and traceability APIs.
+  ↳ [See code/README.md and code/ecosystem/README.md]
+
+/examples
+  Configurations and scripts for the three example ecosystems from IR 8536.
+  ↳ /dashboard – lightweight Python web server for viewing traceability records.
+       ↳ /datablocktypes – definitions of record/block types for the dashboard.
+       ↳ /pages – UI views for browsing ecosystem records.
+  ↳ /datablocktypes – shared traceability block type definitions.
+  ↳ [See examples/README.md, examples/dashboard/README.md, etc.]
+
+populate_records.py
+  Demonstration script to insert Make, Ship, Receive, Assemble, and Employ records
+  into ecosystems and link them using traceability metadata.
+```
+
+---
+
+## Cross-Reference: Records and Code Mapping
+
+The *populate_records.py* script demonstrates how to generate and submit supply chain events defined in NIST IR 8536 §4 (Interaction Diagrams). Each event corresponds to an ecosystem role and interaction type from the IR.
+
+| IR 8536 Interaction |	Ecosystem Role	| Example Event | Code Artifact |
+| ------------------- | --------------- | ------------- | ------------- |
+| §4.1.1 – Make Record<br/>§4.1.2 – Ship Record | Microelectronics Manufacturer (ME-001) |	make<br/>ship	| populate_records.py #Step 2<br/>function: step2_make_chip |
+| §4.1.3 – Receive Record<br/>§4.1.4 – Assemble Record | OT Integrator (OT-001) | receive<br/>assemble | populate_records.py #Step 3<br/>function: step3_make_control_panel |
+| §4.1.5 – Employ Record | Critical Infrastructure Acquirer (CI-001) | employ | populate_records.py #Step 4<br/>function: step4_employ_control_panel |
+
+> Running populate_records.py will stitch together traceability links across ecosystems, producing a chain consistent with Figures 10–14 in NIST IR 8536.
+
+---
+
+## Installation and Technical Requirements
+
+### Requirements
+
+This software is purely Python-based, so it will run on many
+platforms. It has been tested on Windows, Mac, and Linux (RHEL and Ubuntu).
+It was developed with Python v3.9, and should be easily
+compatible with other versions.
+
+### Setup Instructions
+
+For detailed setup instructions, see the
+[README.md](code/README.md) file in the `code/` directory.
+
+!["Homepage with three ecosystems loaded"](examples/dashboard/readme-images/view1.avif "Home Page")
+
+---
+
+## Contact Information
+
+**Project Lead**: Michael Pease  
+**Organization**: National Institute of Standards and Technology (NIST)  
+**Division**: Engineering Laboratory – Systems Integration Division  
+**Group**: Cybersecurity for Smart Manufacturing Systems  
+**Email**: michael.pease@nist.gov
+
+**Developer**: Dr. Robert W Harder  
+**Organization**: MITRE  
+**Email**: rharder@mitre.org
+
+**Documentation and Design**: Harvey G Reed  
+**Organization**: MITRE  
+**Email**: hreed@mitre.org
+
+---
+
+## Related Materials
+
+
+- [NIST IR 8536 – Manufacturing Supply Chain Traceability](https://csrc.nist.gov/pubs/ir/8536/2pd)
+- [NCCoE Project Overview](https://www.nccoe.nist.gov/projects/manufacturing-supply-chain-traceability-using-blockchain-related-technologies)
+
+---
+
+## Citation Guidance
+
+When referencing this repository or the Meta-Framework, please cite:
+
+```
+Pease M., Harder R., Reed H. (2024). Reference Implementation for Meta-Framework: Supply Chain Traceability (NIST IR 8536). 
+https://github.com/usnistgov/ir8536-reference-implementation
+```
+
+A DOI will be provided once assigned.
+
+---
+
+## Licensing
+
+This project is released under the NIST Public Domain License. See [LICENSE](LICENSE.md) for details.
+
+If this repository includes third-party dependencies, their licensing terms will be documented
+in [`THIRD_PARTY_LICENSES.md`](THIRD_PARTY_LICENSES.md).
+
+---
+
+## Repository Metadata
+
+- Maintainers and code reviewers are listed in [`CODEOWNERS`](CODEOWNERS).
+- Project metadata is available in [`CODEMETA.yaml`](CODEMETA.yaml), classifying this work under:
+    - **Themes**: Manufacturing > Supply Chain
+    - **Categories**: Simulation, Tools
+
+---
+
+## Planned Enhancements
+
+Please see the [`project backlog`](./BACKLOG.md) for a list of suggested enhancements and their current status.
+
+## How to Contribute
+
+We welcome contributions from the community, including issue reports, feature suggestions, and documentation feedback.
+
+- To propose changes or report issues, please use one of
+  our [GitHub issue templates](https://github.com/usnistgov/ir8536-reference-implementation/issues/new/choose).
+- See [`CONTRIBUTING.md`](CONTRIBUTING.md) for contribution guidance and project collaboration norms.
+
+---
+

@@ -1,0 +1,3 @@
+# Requirements file for the main ecosystem codebase
+fastapi [standard]
+couchdb # Optional, only if using the CouchDB examples

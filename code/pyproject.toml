@@ -1,0 +1,40 @@
+[project]
+name = "ecosystem"
+version = "1.0.1"
+description = "NIST Ecosystem Traceability"
+keywords = ["nist", "traceability", "ecosystem"]
+authors = [
+    { name = "Michael Pease", email = "michael.pease@nist.gov" },
+    { name = "Harvey Reed", email = "hreed@mitre.org" },
+    { name = "Robert Harder", email = "rharder@mitre.org" },
+]
+readme = "README.md"
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Python :: 3",
+]
+dynamic = ["dependencies"]
+
+[project.urls]
+"Homepage" = "https://github.com/usnistgov/ir8536-internal"
+
+[project.scripts]
+nisteco = "ecosystem.app:main"
+
+[build-system]
+requires = [
+    "setuptools>=64.0",
+    "wheel",
+    "pipenv",
+    "setuptools_scm>=1.15",
+    "setuptools_scm_git_archive>=1.0",
+]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["ecosystem"]
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+
