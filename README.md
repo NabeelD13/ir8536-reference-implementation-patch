@@ -17,6 +17,17 @@ The goals of this RI are to:
 
 The implementation focuses on laboratory experimentation, with modular, configuration-driven components that allow ecosystems and workflows to be customized.
 
+## Disclaimers / Disclosures
+
+### Product Disclaimer
+Certain equipment, instruments, software, or materials are identified in this paper in order to specify the experimental procedure adequately.  Such identification is not intended to imply recommendation or endorsement of any product or service by NIST, nor is it intended to imply that the materials or equipment identified are necessarily the best available for the purpose.
+
+### Funding
+This effort is funded by the U.S. National Institute of Standards and Technology (NIST).
+
+### Use of Generative AI
+The test provided in README and other files within the repository was edited with the assistance of NIST Enterprise subscription to Grammarly, which includes Generative AI tools, developed by Grammarly Inc. Grammarly was used to refine language, improve clarity, and enhance readability in accordance with the authors’ instructions. All content, scientific claims, and conclusions have been reviewed and verified by the authors to ensure accuracy and originality.
+
 ---
 
 ## Architecture (High-Level)
@@ -123,8 +134,7 @@ For detailed setup instructions, see the
 When referencing this repository or the Meta-Framework, please cite:
 
 ```
-National Institute of Standards and Technology. 
-(2024). Reference Implementation for Meta-Framework: Supply Chain Traceability (NIST IR 8536). 
+Pease M., Harder R., Reed H. (2024). Reference Implementation for Meta-Framework: Supply Chain Traceability (NIST IR 8536). 
 https://github.com/usnistgov/ir8536-reference-implementation
 ```
 
