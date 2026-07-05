@@ -39,7 +39,7 @@ These ecosystems are established within the RI minimum viable product (MVP) with
 
 -	**Manufacturer Roles and Ecosystem Implementations:** Microelectronics Manufacturer role (Ecosystem-A), OT Integrator role (Ecosystem-B), and Critical Infrastructure Acquirer role (Ecosystem-C)
 -	**Traceability Records:** Record key supply chain events in traceability records such as Make → Ship → Receive → Assemble → Employ
--	**Trusted Data Repository:** NIST IR 8536 is technology agnostic. This RI currently defaults to text files for the trusted data repository and includes NoSQL as an option. 
+-	**Trusted Data Repository:** NIST IR 8536 is technology neutral. This RI currently defaults to text files for the trusted data repository and includes NoSQL as an option. 
 -	**Dashboard:** Lightweight Python web server for viewing ecosystem records and traceability links.
 
 The following figure graphically shows the RI/MVP example components provided.
