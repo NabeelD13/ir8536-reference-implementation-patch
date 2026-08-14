@@ -16,7 +16,7 @@ classifiers = [
 dynamic = ["dependencies"]
 
 [project.urls]
-"Homepage" = "https://github.com/usnistgov/ir8536-internal"
+"Homepage" = "https://github.com/usnistgov/ir8536-reference-implementation"
 
 [project.scripts]
 nisteco = "ecosystem.app:main"

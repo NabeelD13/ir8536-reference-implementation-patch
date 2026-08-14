@@ -11,4 +11,4 @@ To cite this software:
 }
 ```
 
-If a DOI is later issued, please update this citation to reflect that persistent identifier.
+Note: If a DOI is later issued, this will be updated to reflect the persistent identifier.

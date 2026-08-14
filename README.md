@@ -39,7 +39,7 @@ These ecosystems are established within the RI minimum viable product (MVP) with
 
 -	**Manufacturer Roles and Ecosystem Implementations:** Microelectronics Manufacturer role (Ecosystem-A), OT Integrator role (Ecosystem-B), and Critical Infrastructure Acquirer role (Ecosystem-C)
 -	**Traceability Records:** Record key supply chain events in traceability records such as Make → Ship → Receive → Assemble → Employ
--	**Trusted Data Repository:** NIST IR 8536 is technology agnostic. This RI currently defaults to text files for the trusted data repository and includes NoSQL as an option. 
+-	**Trusted Data Repository:** NIST IR 8536 is technology neutral. This RI currently defaults to text files for the trusted data repository and includes NoSQL as an option. 
 -	**Dashboard:** Lightweight Python web server for viewing ecosystem records and traceability links.
 
 The following figure graphically shows the RI/MVP example components provided.
@@ -48,7 +48,7 @@ The following figure graphically shows the RI/MVP example components provided.
 
 ---
 
-## Repository Structure
+## Repository Structure (Technical)
 
 ```
 /code
@@ -68,7 +68,6 @@ populate_records.py
   Demonstration script to insert Make, Ship, Receive, Assemble, and Employ records
   into ecosystems and link them using traceability metadata.
 ```
-
 ---
 
 ## Cross-Reference: Records and Code Mapping
@@ -103,13 +102,23 @@ For detailed setup instructions, see the
 
 ---
 
+## Documentation
+
+For a deep dive into the technical architecture, data schemas, and governance considerations of this reference implementation, please see our [Technical Documentation.](./docs/README.md)
+
 ## Contact Information
 
 **Project Lead**: Michael Pease  
 **Organization**: National Institute of Standards and Technology (NIST)  
-**Division**: Engineering Laboratory – Systems Integration Division  
-**Group**: Cybersecurity for Smart Manufacturing Systems  
+**Division**: Information Technology Laboratory – Applied Cybersecurity Division
+**Group**: Cybersecurity and Privacy Applications Group  
 **Email**: michael.pease@nist.gov
+
+**Researcher**: Evan Wallace
+**Organization**: National Institute of Standards and Technology (NIST)  
+**Division**: Engineering Laboratory – Systems Integration Division
+**Group**: Process Engineering Group  
+**Email**: evan.wallace@nist.gov
 
 **Developer**: Dr. Robert W Harder  
 **Organization**: MITRE  
@@ -123,9 +132,7 @@ For detailed setup instructions, see the
 
 ## Related Materials
 
-
-- [NIST IR 8536 – Manufacturing Supply Chain Traceability](https://csrc.nist.gov/pubs/ir/8536/2pd)
-- [NCCoE Project Overview](https://www.nccoe.nist.gov/projects/manufacturing-supply-chain-traceability-using-blockchain-related-technologies)
+- [NCCoE Project Overview and Link to Latest NIST IR 8536](https://www.nccoe.nist.gov/projects/supply-chain-traceability-principles-manufacturing-meta-framework)
 
 ---
 
