@@ -2,7 +2,7 @@
 
 ## Purpose Overview
 
-This repository provides the reference implementation (RI) / minimum viable product (MVP) for investigating and exploring the concepts and ideas presented in the [NIST IR 8536: Supply Chain Meta-Framework for Manufacturing Traceability](https://csrc.nist.gov/pubs/ir/8536/2pd) publication. NIST and MITRE jointly developed the RI/MVP to demonstrate and investigate supply chain traceability across multiple independently governed ecosystems.
+This repository provides the reference implementation (RI) / minimum viable product (MVP) for investigating and exploring the concepts and ideas presented in the [NIST IR 8536: Supply Chain Principles: A Manufacturing Meta-Framework](https://www.nccoe.nist.gov/projects/supply-chain-traceability-principles-manufacturing-meta-framework) publication. NIST and MITRE jointly developed the RI/MVP to demonstrate and investigate supply chain traceability across multiple independently governed ecosystems.
 
 > **Maturity Level:** Early-stage research artifact  
 > This code is for research, prototyping, and experimentation only.  It is not production-grade software.
