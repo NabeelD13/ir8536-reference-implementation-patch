@@ -6,7 +6,7 @@ To cite this software:
 @misc{NIST_IR_8536_RI,
   author       = {National Institute of Standards and Technology},
   title        = {Reference Implementation for Meta-Framework: Supply Chain Traceability},
-  year         = 2024,
+  year         = 2026,
   url          = {https://github.com/usnistgov/ir8536-reference-implementation}
 }
 ```
