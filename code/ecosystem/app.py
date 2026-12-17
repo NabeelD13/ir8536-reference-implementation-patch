@@ -10,7 +10,6 @@ import logging
 from pathlib import Path
 from typing import Optional
 
-import couchdb
 import uvicorn
 import yaml
 from fastapi import FastAPI, Request, APIRouter
@@ -26,7 +25,7 @@ class BackendRouter(APIRouter):
     def __init__(self, ):
         """ """
         super().__init__()
-        self.app: Optional[couchdb.Server] = None
+        self.app: Optional[FastAPI] = None
         self.config_data: Optional[ConfigData] = None
 
     def base_url(self, request: Request = None) -> Optional[URL]:

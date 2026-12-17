@@ -4,21 +4,21 @@ port: 8303  # The port number on which to listen for API calls
 #host: 127.0.0.1  # The network interface on which to bind (0.0.0.0 for all interfaces)
 
 # The override for how resource links should be constructed.
-# This comes into play especially if hosted through containers or other web proxies
+# This comes into play especially when hosted through containers or other web proxies
 # wherein Python has no way to know what the "real" hostname ought to be.
 #resourceLinkBaseUrl: http://host.containers.internal:8303
 
 
 dataBlockTypesDir: ./datablocktypes
 
-#storage: couchDb
+#storage: couchdb
 storage: textFileBased
 
 textFileBased:
   dataDir: "./eco-data/eco-c-crit-files"  # Relative to this config file
 
-couchDb:
+couchdb:
   username: "admin"
   password: "A25CE71E8FF8976E55"
   hostname: "localhost"
-  dbName: "db-eco-a"
+  dbName: "db-eco-c"

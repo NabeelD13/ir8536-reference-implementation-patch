@@ -53,8 +53,7 @@ class TextRouter(BackendRouter):
                 path = self.config_data.base_directory / "data"
                 logger.warning(f"No data directory specified - using directory: {path.resolve()}")
                 self._data_dir = path
-        else:
-            self._data_dir.mkdir(parents=True, exist_ok=True)
+        self._data_dir.mkdir(parents=True, exist_ok=True)
         return self._data_dir
 
 
@@ -84,7 +83,7 @@ def health_check():
             _ = router.data_dir
             return {"detail": {"status": "ok"}}
         except Exception as _:
-            raise HTTPException(401, {"status": "degraded"})
+            raise HTTPException(status_code=503, detail={"status": "degraded"})
 
     return pretend_extensive_health_check()
 
@@ -176,7 +175,7 @@ def records_create(request: Request, record: RecordTypes) -> TraceabilityLink:
         ...
         # Do some validating here
         if record.event_type not in EventTypeMapping:  # eg, not 'make' or 'assemble' etc
-            raise HTTPException(401,
+            raise HTTPException(400,
                                 {"msg": f"Invalid eventType field: {record.event_type}",
                                  "record": json.loads(record.model_dump_json(by_alias=True)),
                                  })
@@ -193,7 +192,7 @@ def records_create(request: Request, record: RecordTypes) -> TraceabilityLink:
     try:
         file_raw = new_path_from_hash(hash=perm_hash, event_type=record.event_type).resolve()
     except Exception as ex:
-        raise HTTPException(status_code=401, detail=str(ex))
+        raise HTTPException(status_code=400, detail=str(ex))
     try:
         with open(file_raw, "wb") as f:
             f.write(perm_bytes)
@@ -224,8 +223,8 @@ def records_fetch_all_path(request: Request, event_types: str = None) -> List[Re
     Returns all records of all types or just the requested types (comma-separated list).
     This is helpful during development, but in production the idea is that a query
     cannot just return all records.
-    Possibly a layer of features could be added to view an organization's own records, but
-    that is not addressed here.
+    Possibly a layer of features could be added to view an organization's own records, but this
+    is not addressed here.
     """
     logger.warning(f"This endpoint {request.url.path} should probably be removed in production.")
 

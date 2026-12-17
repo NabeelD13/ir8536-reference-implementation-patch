@@ -21,7 +21,10 @@ from urllib.parse import urljoin
 import requests
 from pydantic import BaseModel, Field
 
-from ecosystem_models import TraceabilityRecord, TraceabilityLink, RecordLocationPair, DataBlockDefinition
+try:
+    from .ecosystem_models import TraceabilityRecord, TraceabilityLink, RecordLocationPair, DataBlockDefinition
+except ImportError:
+    from ecosystem_models import TraceabilityRecord, TraceabilityLink, RecordLocationPair, DataBlockDefinition
 
 logger = logging.getLogger(__name__)
 
@@ -53,13 +56,14 @@ class ApiClient:
     def post(self,
              path: str,
              params: dict = None,
-             data: Any = None) -> Generator[requests.Response, None, None]:
+             data: Any = None,
+             headers: dict = None) -> Generator[requests.Response, None, None]:
         """Helper for executing HTTP POST requests"""
         url = urljoin(self.baseurl, path)
 
         with requests.Session() as s:
             logger.debug(f"POSTING {url} {data}")
-            with s.post(url, params=params, data=data) as r:
+            with s.post(url, params=params, data=data, headers=headers) as r:
                 yield r
 
     def check_online(self) -> bool:
@@ -104,7 +108,7 @@ class ApiClient:
             time.sleep(induce_delay_for_demo)
         endpoint = urljoin(self.baseurl, "records/create")
 
-        with self.post(path=endpoint, data=record.model_dump_json()) as r:
+        with self.post(path=endpoint, data=record.model_dump_json(), headers={"Content-Type": "application/json"}) as r:
             if 200 <= r.status_code <= 299:
                 print(json.dumps(r.json(), indent=2))
                 # Create link
